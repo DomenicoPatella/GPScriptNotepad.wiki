@@ -46,8 +46,8 @@ Scriptlet | Rackspace |  
 
 </html>
 
-###  Global Scope “Gig File Script ”
-By global scope we mean that the script operates at a higher level .  This script for example can intercept all system events , and it can eventually redirect or filter the flow of MIDI / SYSEX /OSC messages coming to the program .
+##  Gig Script
+This script operates at a higher level , can intercept all system events , and it can eventually redirect or filter the flow of MIDI / SYSEX /OSC messages coming to the program.
 The GiG File script cannot access widgets or plugins that are present in the  Rackspace  
 An important concept to understand is that if callback functions are inserted on MIIDI events in this context , the message will no longer be forwarded in the underlying scripts 
 
@@ -59,7 +59,7 @@ Priority order
 This means for example , that in a Rackspace, plugins connected to the MIDI block will not receive messages if callbacks are present at level  GiG Script or Rackspace  
 
 
-## Global Rackspace 
+## Global Rackspace Script
 
 _There is a single Global Rackspace script available. The  global rackspace can respond to many events including changes in rackspace, variation, songs and song parts. It can also respond to certain global events such as a notification when a gigfile has finished loading. You can open this script editor by pressign CMD/Ctrl-Shift-5 or by clicking Global Rackspace Script Editor from the Windows menu._
 <https://gigperformer.com/docs_5_0/LanguageManual/different-kinds-of-scripts.html> 
@@ -67,7 +67,7 @@ _There is a single Global Rackspace script available. The  global rackspace can 
 As well as the GiG file script, the global rackspace script can handle all system events and redirect or filter MIDI messages.The global rackspace script can access all widgets and plugins in its scope, but it cannot, for example, refer to widgets and plugins in the local rackspace.
 
 
-## Current Rackspace 
+## Current Rackspace Script
 The script is referred to the current rackspace , and its lifecycle is related to the activation or deactivation of the rackspace . It accesses local widgets and plugins . Scriptlet blocks can be inserted in this context .
 
 
