@@ -148,22 +148,23 @@ SysexEvent | SysexMessage | Y | Y | Y | Y | N
 
 ## MIDI/NOTE Callback
 
-Gpscript prevede una funzione  generica  ` MidiEvent ` che utilizza una struttura  MidiMessage per elaborare ogni tipo di messaggio MIDI  ad esclusione delle note. Una altra funzione generica  ` NoteEvent  `  che utilizza una struttura NoteMessage risponde per ogni tipo di messaggio contenente solo  note
+Gpscript provides a generic ` MidiEvent ` function that uses a `MidiMessage` object to process any type of MIDI message excluding notes.
+ Another generic function ` NoteEvent ` that uses a  `NoteMessage` object responds for any type of message containing only notes
 
-Se vogliamo  elaborare  un messaggio MIDI  specifico abbiamo le callback  
-ControlChangeEvent
-PitchBendEvent
-AfterTouchEvent
-PolytouchEvent
-ProgramChangeEvent
+If we want to process a specific MIDI message, we have callbacks  
+`ControlChangeEvent`
+`PitchBendEvent`
+`AfterTouchEvent`
+`PolytouchEvent`
+`ProgramChangeEvent`
 
-Se vogliamo elaborare un messaggio MIDI che contiene le note abbiamo le callback 
-NoteOnEvent
-NoteOffEvent
+If we want to process a MIDI message containing notes, we have the callbacks 
+`NoteOnEvent`
+`NoteOffEvent`
 
-La funzione SysexEvent risponde esclusivamente a messaggi di tipo SysexMessage
+The SysexEvent function only responds to messages of type `SysexMessage`
 
-Le funzioni MidiEvent /NoteEvent vengono attivate solo se non sono presenti callback specifiche 
+`MidiEvent`and `NoteEvent` functions are only activated if there are no specific callbacks 
 
 ```
 /******************************************************
@@ -195,11 +196,10 @@ On SysexEvent(s : SysexMessage) from touch
 	Print ("GiG Script SysexEvent")	
 End
 ```
-La clausola from è necessaria per intercettare gli eventi inviati dal quel specifico device 
-Questa clausola è omessa negli scriptlet , la sorgente midi 
+The from clause is needed to intercept events sent from that specific device 
 
-Questa forma non è presente negl scriptlet perché la sorgente MIDI è implicita nel collegamento al blocco MIDI in fase di wiring
-In questo caso la funzione omette la clausola from
+This signature `from `  is not present in scriptlets because the MIDI source is implicit in the connection to the MIDI block during wiring
+
 
 ```
 On NoteEvent(m : NoteMessage) 
