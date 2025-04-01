@@ -105,3 +105,89 @@ MidiOutBlock | N | Y | Y | N | N
 </html>
 
 
+Riepilogo  visibilità  funzioni callback negli Script
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=OneNote.File>
+<meta name=Generator content="Microsoft OneNote 15">
+</head>
+
+<body lang=it style='font-family:Calibri;font-size:11.0pt'>
+<!--StartFragment-->
+
+<div style='direction:ltr'>
+
+
+Event | Type of Message | GiG | Global | Current | Scriptlet | Song
+-- | -- | -- | -- | -- | -- | --
+MidiEvent | MidiMessage | Y | Y | Y | Y | N
+NoteEvent | NoteMessage | Y | Y | Y | Y | N
+  |   |   |   |   |   |  
+NoteOnEvent | NoteMessage | Y | Y | Y | Y | N
+NoteOffEvent | NoteMessage | Y | Y | Y | Y | N
+ControlChangeEvent | ControlChangeMessage | Y | Y | Y | Y | N
+PitchBendEvent | PitchBendMessage | Y | Y | Y | Y | N
+AfterTouchEvent | AfterTouchMessage | Y | Y | Y | Y | N
+PolytouchEvent | PolyTouchMessage | Y | Y | Y | Y | N
+ProgramChangeEvent | ProgramChangeMessage | Y | Y | Y | Y | N
+SysexEvent | SysexMessage | Y | Y | Y | Y | N
+
+
+
+</div>
+
+<!--EndFragment-->
+</body>
+
+</html>
+
+MIDI/NOTE Callback
+
+Gpscript prevede una funzione  generica  ` MidiEvent ` che utilizza una struttura  MidiMessagerisponde  per elaborare ogni tipo di messaggio MIDI  ad esclusione delle note    
+
+Una altra funzione generica  ` NoteEvent  `  che utilizza una struttura NoteMessage risponde per ogni tipo di messaggio contenente solo  note 
+
+Se vogliamo  elaborare  un messaggio MIDI  specifico abbiamo le callback  
+ControlChangeEvent
+PitchBendEvent
+AfterTouchEvent
+PolytouchEvent
+ProgramChangeEvent
+
+
+Se vogliamo elaborare un messaggio MIDI che contiene le note abbiamo le callback 
+NoteOnEvent
+NoteOffEvent
+
+
+La funzione SysexEvent risponde esclusivamente a messaggi di tipo SysexMessage
+
+Le funzioni MidiEvent /NoteEvent vengono attivate solo se non sono presenti callback specifiche 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
