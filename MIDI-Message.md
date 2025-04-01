@@ -68,6 +68,7 @@ These blocks can be insert in  Global Rackspace or Current Rackspace
 Both MIDI blocks and the associated callback functions can be inserted according to the scope of the script
 
 
+MIDI block summary
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
 xmlns="http://www.w3.org/TR/REC-html40">
@@ -80,12 +81,6 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
 <body lang=it style='font-family:Calibri;font-size:11.0pt'>
 <!--StartFragment-->
-
-<p style='margin:0in;font-family:Calibri;font-size:11.0pt'>Riepilogo Tabelle
-validità<span style='mso-spacerun:yes'>  </span>blocchi MIDI</p>
-
-<p style='margin:0in;font-family:Calibri;font-size:11.0pt'>&nbsp;</p>
-
 <div style='direction:ltr'>
 
 
@@ -105,7 +100,7 @@ MidiOutBlock | N | Y | Y | N | N
 </html>
 
 
-Riepilogo  visibilità  funzioni callback negli Script
+Summary of MIDI callback functions in Scripts
 
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
