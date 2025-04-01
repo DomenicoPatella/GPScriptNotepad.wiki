@@ -11,7 +11,10 @@ The types of Midi blocks are as follows.
 It is created with the alias name in the rig manager. 
 In this example, “touch” represents the alias of the **TouchOSC Brige** controller.
 
-Note
-Controllers can also be software interfaces, in which case TouchOSC Bride emulates a MIDI device used with TouchOSC (program).
-
 ![image](https://github.com/user-attachments/assets/127f09bb-60c7-4596-9901-0765a161c81a)
+
+
+>💡 **Tip:**  
+> Controllers can also be software interfaces, in this case TouchOSC Bride emulates a MIDI device used with TouchOSC (program)
+
+
