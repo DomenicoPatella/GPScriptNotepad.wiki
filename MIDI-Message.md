@@ -15,7 +15,7 @@ The types of Midi blocks are as follows.
 It is created with the alias name in the rig manager. 
 In this example, “touch” represents the alias of the **TouchOSC Brige** controller.
 
-![image](https://github.com/user-attachments/assets/127f09bb-60c7-4596-9901-0765a161c81a)
+![MidiDevice](https://github.com/user-attachments/assets/90352dee-a7ac-4df3-a4f3-ac11b5549a5e)
 
 
 >💡 **Tip:**  
@@ -42,3 +42,66 @@ End
 ```
 
 ` var touch `  is a reference  to the Midi device created in the Rig manager
+
+
+* **MidiInBlock**
+* **MidiOutBlock**
+
+These blocks refer to the pluglins inserted during Rackspace wiring. 
+They are associated with the pluglin name entered in the Handle field 
+
+
+![Midi1](https://github.com/user-attachments/assets/3b248b6a-ed84-4619-acc5-b3957ae21717)
+
+
+>💡 **Tip:**  
+> MidiBlock OMNI receive message for each MIDI devices that are connected 
+The menu shows a list of devices we can use, and we can choose a specific Midi device instead of an OMNI block.
+
+![MidiDevice 3](https://github.com/user-attachments/assets/65dae2a3-dd16-4a48-b929-0775a4eb32a4)
+
+
+
+These blocks can be insert in  Global Rackspace or Current Rackspace 
+
+## Accessibility MIDI block and callback functions
+Both MIDI blocks and the associated callback functions can be inserted according to the scope of the script
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=OneNote.File>
+<meta name=Generator content="Microsoft OneNote 15">
+</head>
+
+<body lang=it style='font-family:Calibri;font-size:11.0pt'>
+<!--StartFragment-->
+
+<p style='margin:0in;font-family:Calibri;font-size:11.0pt'>Riepilogo Tabelle
+validità<span style='mso-spacerun:yes'>  </span>blocchi MIDI</p>
+
+<p style='margin:0in;font-family:Calibri;font-size:11.0pt'>&nbsp;</p>
+
+<div style='direction:ltr'>
+
+
+Type | GiG | Global | Current | Scriptlet | Song
+-- | -- | -- | -- | -- | --
+MidiInDevice | Y | N | N | Y | Y
+MidiInBlock | N | Y | Y | N | N
+MidiOutBlock | N | Y | Y | N | N
+
+
+
+</div>
+
+<!--EndFragment-->
+</body>
+
+</html>
+
+
