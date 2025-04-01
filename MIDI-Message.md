@@ -146,11 +146,9 @@ SysexEvent | SysexMessage | Y | Y | Y | Y | N
 
 </html>
 
-MIDI/NOTE Callback
+## MIDI/NOTE Callback
 
-Gpscript prevede una funzione  generica  ` MidiEvent ` che utilizza una struttura  MidiMessagerisponde  per elaborare ogni tipo di messaggio MIDI  ad esclusione delle note    
-
-Una altra funzione generica  ` NoteEvent  `  che utilizza una struttura NoteMessage risponde per ogni tipo di messaggio contenente solo  note 
+Gpscript prevede una funzione  generica  ` MidiEvent ` che utilizza una struttura  MidiMessage per elaborare ogni tipo di messaggio MIDI  ad esclusione delle note. Una altra funzione generica  ` NoteEvent  `  che utilizza una struttura NoteMessage risponde per ogni tipo di messaggio contenente solo  note
 
 Se vogliamo  elaborare  un messaggio MIDI  specifico abbiamo le callback  
 ControlChangeEvent
@@ -159,18 +157,55 @@ AfterTouchEvent
 PolytouchEvent
 ProgramChangeEvent
 
-
 Se vogliamo elaborare un messaggio MIDI che contiene le note abbiamo le callback 
 NoteOnEvent
 NoteOffEvent
-
 
 La funzione SysexEvent risponde esclusivamente a messaggi di tipo SysexMessage
 
 Le funzioni MidiEvent /NoteEvent vengono attivate solo se non sono presenti callback specifiche 
 
+```
+/******************************************************
+//
+// Gig Script
+//
+******************************************************/
+var touch : MidiInDevice
+
+Initialization
+	
+	Print("Hello")
+	
+End
 
 
+// MIDI/NOTE/SYSESX Message
+
+
+On MidiEvent(m : MidiMessage) from touch 
+	Print ("GiG Script MidiEvent")	
+End
+
+On NoteEvent(m : NoteMessage) from touch
+	Print ("GiG Script NoteEvent")	
+End
+
+On SysexEvent(s : SysexMessage) from touch 
+	Print ("GiG Script SysexEvent")	
+End
+```
+La clausola from è necessaria per intercettare gli eventi inviati dal quel specifico device 
+Questa clausola è omessa negli scriptlet , la sorgente midi 
+
+Questa forma non è presente negl scriptlet perché la sorgente MIDI è implicita nel collegamento al blocco MIDI in fase di wiring
+In questo caso la funzione omette la clausola from
+
+```
+On NoteEvent(m : NoteMessage) 
+	Print ("GiG Script NoteEvent")	
+End
+```
 
 
 
