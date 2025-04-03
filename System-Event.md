@@ -24,9 +24,9 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
 Event | Type of Message | GiG | Global | Current | Scriptlet | Song
 -- | -- | -- | -- | -- | -- | --
-GigLoaded | SystemEvent | Y | N | N | N | Y *
-PlayheadStateChanged | SystemEvent | Y | Y | Y | Y | Y *
-GlobalTransposeChanged | SystemEvent | Y | Y | Y | Y | Y *
+GigLoaded | SystemEvent | Y | N | N | N | Y
+PlayheadStateChanged | SystemEvent | Y | Y | Y | X | Y 
+GlobalTransposeChanged | SystemEvent | Y | Y | Y | X | Y
 
 
 
@@ -44,7 +44,7 @@ GlobalTransposeChanged | SystemEvent | Y | Y | Y | Y | Y *
 
 >💡 **Song**
 
->Nel contesto Song  PlayheadStateChanged  /  GlobalTransposeChanged  sono ammesse ma non rispondono agli eventi
+>Nel contesto Scriptlet  PlayheadStateChanged  /  GlobalTransposeChanged  sono ammesse ma non rispondono agli eventi
 
 
 ```
