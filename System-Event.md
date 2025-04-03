@@ -38,6 +38,12 @@ GlobalTransposeChanged | SystemEvent | Y | Y | Y | Y | Y *
 </html>
 
 
+>💡 **Tip:**  
+>Se inserite nel contesto GIG File / Global /Rackspace gli eventi rispondono in tutti i contesti 
+>Nel contesto Song  PlayheadStateChanged  /  GlobalTransposeChanged  sono ammesse ma non rispondono agli eventi
+
+
+
 ```
 /******************************************************
 //
