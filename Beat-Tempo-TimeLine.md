@@ -115,7 +115,7 @@ On Timeline
 	Print("Timeline We are at bar 2 beat 2")
 	
 	3:4
-	Print("We Are Bar 4 Beat 4 ")
+	Print("We Are at Bar 4 Beat 4 ")
 	 
 	Epilog
 		Print("Epilog :This optional code gets executed after the code for the specific beat is triggered")
