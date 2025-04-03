@@ -1,4 +1,4 @@
-#  MIDI blocks 
+#  MIDI Blocks 
 MIDI Blocks represent our interface with the hardware controller 
 
 In general, all blocks (Internal Plugins) to be used within scripts must have an alias (handle).
@@ -64,7 +64,7 @@ The menu shows a list of devices we can use, and we can choose a specific Midi d
 
 These blocks can be insert in  Global Rackspace or Current Rackspace 
 
-## Scope and visibility
+## Scope and Visibility
 Both MIDI blocks and the associated callback functions can be inserted according to the scope of the script
 
 
@@ -141,7 +141,7 @@ SysexEvent | SysexMessage | Y | Y | Y | Y | N
 
 </html>
 
-## MIDI/NOTE Callback
+## Callback Functions
 
 Gpscript provides a generic ` MidiEvent ` function that uses a `MidiMessage` object to process any type of MIDI message excluding notes.
  Another generic function ` NoteEvent ` that uses a  `NoteMessage` object responds for any type of message containing only notes
