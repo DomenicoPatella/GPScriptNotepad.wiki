@@ -49,14 +49,14 @@ Scriptlet | Rackspace |  
 ##  Gig Script
 This script operates at a higher level , can intercept all system events , and it can eventually redirect or filter the flow of MIDI / SYSEX /OSC messages coming to the program.
 The GiG File script cannot access widgets or plugins that are present in the  Rackspace  
-An important concept to understand is that if callback functions are inserted on MIIDI events in this context , the message will no longer be forwarded in the underlying scripts 
+An important concept to understand is that if callback functions are inserted on MIDI events in this context , the message will no longer be forwarded in the underlying scripts 
 
 Priority order 
 1. Level GiG script 
 2. Level Global/Rackspace ( subordinate to GiG script)
 3. Level Plugin/Scriptlet (subordinate to Rackspace).
 
-This means for example , that in a Rackspace, plugins connected to the MIDI block will not receive messages if callbacks are present at level  GiG Script or Rackspace  
+This means for example , that in a Rackspace, plugins connected to the MIDI block will not receive messages if callbacks are present at level  GiG Script 
 
 
 ## Global Rackspace Script
