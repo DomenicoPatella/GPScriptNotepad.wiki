@@ -2,4 +2,4 @@
 * [First Script](First-Script)
 * [System Event](System-Event)
 * [MIDI](MIDI-Message)
-* [First Script](First-Script)
+
