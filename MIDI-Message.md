@@ -1,5 +1,5 @@
 #  MIDI blocks 
-Before we start with some examples, it is necessary to understand the MIDI blocks that represent our interface with the hardware controller 
+MIDI Blocks represent our interface with the hardware controller 
 
 In general, all blocks (Internal Plugins) to be used within scripts must have an alias (handle).
 As far as MidiDevices are concerned, the handle is associated in the Rig Manager when it is inserted in the device list. 
