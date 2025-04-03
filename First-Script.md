@@ -7,22 +7,13 @@ All'interno di questa funzione possono essere svolte le operazioni che riteniamo
 >💡 **Tip:**  
 > GPScript non prevede un ambiente di debug ma è possibile utilizzare  il terminale per poter eventualmente tenere traccia del programma 
 
-
+d
 
 ` 
-/******************************************************
-//
-// GIG Script
-// 
-******************************************************/
-
 Initialization
-	// Write iN Log Window Vtrl+shift+4
-	Print("GIG script")
+	Write iN Log Window Vtrl+shift+4
+	Print("GIG script ")
 	
 End
 
 `
-
-
- 
