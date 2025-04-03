@@ -1,5 +1,5 @@
 * [Home](Home)
 * [First Script](First-Script)
 * [System Event](System-Event)
-* [MIDI-Message](MIDI-Message)
+* [MIDI](MIDI-Message)
 * [First Script](First-Script)
