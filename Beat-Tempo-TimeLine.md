@@ -86,6 +86,10 @@ End
 
 ```
 
+
+![TimeChanged](https://github.com/user-attachments/assets/228effac-8a84-4f62-8960-d7763fe48927)
+
+
 `TimeLine`
 This callback should generally be used instead of the On BeatChanged callback,
 particularly if you want to construct a long timeline as, rather than having to use 
@@ -94,21 +98,30 @@ this callback is optimized so that the appropriate actions will be called
 in constant time without the need for user tests.
 
 ```
+/******************************************************
+//
+// Rackspace Script 
+// 
+******************************************************/
+
 // This callback should generally be used instead of the On BeatChanged callback,
 On Timeline
 	Prolog
-		Print("PRolog :This optional code gets executed before the code for the specific beat is triggered")
+		Print("Prolog :This optional code gets executed before the code for the specific beat is triggered")
 	End 
 	1:1
 	Print("Timeline Playhead just started")
 	2:2
 	Print("Timeline We are at bar 2 beat 2")
 	
-	84:3
-	//Print("-- we are a long way into the timeline now")
+	3:4
+	Print("We Are Bar 4 Beat 4 ")
+	 
 	Epilog
 		Print("Epilog :This optional code gets executed after the code for the specific beat is triggered")
 	End
 End
+
+
 
 ```
