@@ -19,7 +19,7 @@ In this example, “touch” represents the alias of the **TouchOSC Brige** cont
 
 
 >💡 **Tip:**  
-> Controllers can also be software interfaces, in this case TouchOSC Bride emulates a MIDI device used with TouchOSC (program)
+> Controllers can also be software interfaces, in this case TouchOSC Bridge emulates a MIDI device used with TouchOSC application
 
 
 If we insert the declaration of this variable within GIG Script
