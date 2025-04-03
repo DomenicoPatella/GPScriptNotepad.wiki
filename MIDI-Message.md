@@ -192,8 +192,8 @@ On SysexEvent(s : SysexMessage) from touch
 End
 ```
 The from clause is needed to intercept events sent from that specific device 
-
-This signature `from `  is not present in scriptlets because the MIDI source is implicit in the connection to the MIDI block during wiring
+>💡 **Tip:**  
+> This signature `from `  is not present in scriptlets because the MIDI source is implicit in the connection to the MIDI block during wiring
 
 
 ```
