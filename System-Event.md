@@ -39,9 +39,12 @@ GlobalTransposeChanged | SystemEvent | Y | Y | Y | Y | Y *
 
 
 >💡 **Tip:**  
->Se inserite nel contesto GIG File / Global /Rackspace gli eventi rispondono in tutti i contesti 
->Nel contesto Song  PlayheadStateChanged  /  GlobalTransposeChanged  sono ammesse ma non rispondono agli eventi
 
+>Se inserite nel contesto GIG File / Global /Rackspace gli eventi rispondono in tutti i contesti
+
+>💡 **Song**
+
+>Nel contesto Song  PlayheadStateChanged  /  GlobalTransposeChanged  sono ammesse ma non rispondono agli eventi
 
 
 ```
