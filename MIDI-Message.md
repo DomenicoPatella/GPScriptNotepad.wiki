@@ -23,7 +23,7 @@ In this example, “touch” represents the alias of the **TouchOSC Brige** cont
 
 
 If we insert the declaration of this variable within GIG Script
-The variable name must be the same as that declared in the Rig manager
+the variable name must be the same as that declared in the Rig manager
 ```
 /******************************************************
 //
