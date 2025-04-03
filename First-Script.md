@@ -45,3 +45,5 @@ End
 ```
 
 ![FirstScript2](https://github.com/user-attachments/assets/56e97f8a-f440-40e0-bd51-dc77ad5ad4c7)
+
+Il messaggio inserito in notify non ha priorità , viene inserito in un buffer e scodato dopo un certo tempo. Da usare per messaggi non continui 
