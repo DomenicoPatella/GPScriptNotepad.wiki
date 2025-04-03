@@ -18,23 +18,11 @@ All'interno di questa funzione possono essere svolte le operazioni che riteniamo
 
 Initialization
 	// Write iN Log Window Vtrl+shift+4
-	Print("GIG script ")
+	Print("GIG script")
 	
 End
 
 `
-/******************************************************
-//
-// GIG Script
-// 
-******************************************************/
-
-Initialization
-	// Write iN Log Window Vtrl+shift+4
-	Print("GIG script ")
-	
-End
-
 
 
  
