@@ -1,0 +1,43 @@
+/******************************************************
+//
+// Global Script
+//
+******************************************************/
+
+
+Var attackLevel,sustainLevel: double
+Var attackTime,decayTime,releaseTime: int
+Var ad: ADSR
+
+
+
+Initialization
+	//Time 0,001 sec 
+    attackTime= 2000 
+    attackLevel= 100
+    decayTime= 1000
+    sustainLevel= 100
+    releaseTime= 1000
+    //Start time for generator
+	SetTimersRunning(true)
+    // Init parameters for ADSR
+   	InitADSR(ad, attackTime , attackLevel , decayTime , sustainLevel , releaseTime )
+   	StartAttackPhase(ad)
+  	OpenLogWindow()
+	
+End
+
+
+
+On GeneratorRunning(x : integer , y : double) from ad
+   Print("time:"+x)
+   Print("Amplitude: " +y)
+   If y>=attackLevel Then
+   StartReleasePhase(ad)
+   end
+
+End
+
+On GeneratorEndCycle(x)
+  
+End
