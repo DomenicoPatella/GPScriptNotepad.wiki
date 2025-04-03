@@ -1,4 +1,4 @@
 * [Home](https://github.com/DomenicoPatella/GPScriptNotepad/wiki)
-* [First Script](First-Script.md)
-* [System Event](System-Event.md)
-* [MIDI-Message](MIDI-Message.md)
+* [First Script](https://github.com/DomenicoPatella/GPScriptNotepad/wiki/First-Script.md)
+* [System Event](https://github.com/DomenicoPatella/GPScriptNotepad/wiki/System-Event.md)
+* [MIDI-Message](https://github.com/DomenicoPatella/GPScriptNotepad/wiki/MIDI-Message.md)
