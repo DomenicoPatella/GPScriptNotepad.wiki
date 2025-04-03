@@ -64,7 +64,7 @@ The menu shows a list of devices we can use, and we can choose a specific Midi d
 
 These blocks can be insert in  Global Rackspace or Current Rackspace 
 
-## MIDI block and callback functions
+## Scope and visibility
 Both MIDI blocks and the associated callback functions can be inserted according to the scope of the script
 
 
