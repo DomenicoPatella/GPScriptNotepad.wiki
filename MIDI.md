@@ -86,7 +86,7 @@ xmlns="http://www.w3.org/TR/REC-html40">
 
 Type | GiG | Global | Current | Scriptlet | Song
 -- | -- | -- | -- | -- | --
-MidiInDevice | Y | N | N | Y | Y
+MidiInDevice | Y | Y | Y | Y | Y
 MidiInBlock | N | Y | Y | N | N
 MidiOutBlock | N | Y | Y | N | N
 
