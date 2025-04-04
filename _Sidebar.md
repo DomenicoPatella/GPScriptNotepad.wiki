@@ -3,4 +3,4 @@
 * [System Event](System-Event)
 * [Beat-Tempo-TimeLine](Beat-Tempo-TimeLine)
 * [Midi](MIDI)
-* [How](How-to-use-Midi-Functions)
+* [How](How-to-use--Midi-Functions)
