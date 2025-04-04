@@ -4,3 +4,4 @@
 * [Beat-Tempo-TimeLine](Beat-Tempo-TimeLine)
 * [Midi](MIDI)
 * [How to use Midi Functions](How-to-use--Midi-Functions)
+* [How to use Midi Functions](functionlist)
