@@ -1,5 +1,5 @@
 <details>
-  <summary>+<code>ACos</code></summary>
+  <summary><code>ACos</code></summary>
 
 ```xml
 <KeyWord name="ACos" func="yes">
@@ -11,7 +11,7 @@
 </details>
 
 <details>
-  <summary>+<code>ASin</code></summary>
+  <summary><code>ASin</code></summary>
 
 ```xml
 <KeyWord name="ASin" func="yes">
@@ -23,7 +23,7 @@
 </details>
 
 <details>
-  <summary>+<code>ATan</code></summary>
+  <summary><code>ATan</code></summary>
 
 ```xml
 <KeyWord name="ATan" func="yes">
@@ -35,7 +35,7 @@
 </details>
 
 <details>
-  <summary>+<code>AbletonLink_Enable</code></summary>
+  <summary><code>AbletonLink_Enable</code></summary>
 
 ```xml
 <KeyWord name="AbletonLink_Enable" func="yes">
@@ -47,7 +47,7 @@
 </details>
 
 <details>
-  <summary>+<code>AbletonLink_Enabled</code></summary>
+  <summary><code>AbletonLink_Enabled</code></summary>
 
 ```xml
 <KeyWord name="AbletonLink_Enabled" func="yes">
@@ -57,7 +57,7 @@
 </details>
 
 <details>
-  <summary>+<code>Abs</code></summary>
+  <summary><code>Abs</code></summary>
 
 ```xml
 <KeyWord name="Abs" func="yes">
@@ -69,7 +69,7 @@
 </details>
 
 <details>
-  <summary>+<code>AddChordInterval</code></summary>
+  <summary><code>AddChordInterval</code></summary>
 
 ```xml
 <KeyWord name="AddChordInterval" func="yes">
@@ -83,7 +83,7 @@
 </details>
 
 <details>
-  <summary>+<code>AllNotesOff</code></summary>
+  <summary><code>AllNotesOff</code></summary>
 
 ```xml
 <KeyWord name="AllNotesOff" func="yes">
@@ -95,7 +95,7 @@
 </details>
 
 <details>
-  <summary>+<code>AllNotesOff</code></summary>
+  <summary><code>AllNotesOff</code></summary>
 
 ```xml
 <KeyWord name="AllNotesOff" func="yes">
@@ -105,7 +105,7 @@
 </details>
 
 <details>
-  <summary>+<code>AltKeyDown</code></summary>
+  <summary><code>AltKeyDown</code></summary>
 
 ```xml
 <KeyWord name="AltKeyDown" func="yes">
@@ -115,7 +115,7 @@
 </details>
 
 <details>
-  <summary>+<code>AppendBoolean</code></summary>
+  <summary><code>AppendBoolean</code></summary>
 
 ```xml
 <KeyWord name="AppendBoolean" func="yes">
@@ -128,7 +128,7 @@
 </details>
 
 <details>
-  <summary>+<code>AppendDouble</code></summary>
+  <summary><code>AppendDouble</code></summary>
 
 ```xml
 <KeyWord name="AppendDouble" func="yes">
@@ -141,7 +141,7 @@
 </details>
 
 <details>
-  <summary>+<code>AppendInteger</code></summary>
+  <summary><code>AppendInteger</code></summary>
 
 ```xml
 <KeyWord name="AppendInteger" func="yes">
@@ -154,7 +154,7 @@
 </details>
 
 <details>
-  <summary>+<code>AppendString</code></summary>
+  <summary><code>AppendString</code></summary>
 
 ```xml
 <KeyWord name="AppendString" func="yes">
@@ -167,7 +167,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioMixer_GetChannelStripName</code></summary>
+  <summary><code>AudioMixer_GetChannelStripName</code></summary>
 
 ```xml
 <KeyWord name="AudioMixer_GetChannelStripName" func="yes">
@@ -180,7 +180,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioMixer_GetNumberOfChannelStrips</code></summary>
+  <summary><code>AudioMixer_GetNumberOfChannelStrips</code></summary>
 
 ```xml
 <KeyWord name="AudioMixer_GetNumberOfChannelStrips" func="yes">
@@ -192,7 +192,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioMixer_SetChannelStripName</code></summary>
+  <summary><code>AudioMixer_SetChannelStripName</code></summary>
 
 ```xml
 <KeyWord name="AudioMixer_SetChannelStripName" func="yes">
@@ -206,7 +206,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioStreamer_GetCurrentTrackNumber</code></summary>
+  <summary><code>AudioStreamer_GetCurrentTrackNumber</code></summary>
 
 ```xml
 <KeyWord name="AudioStreamer_GetCurrentTrackNumber" func="yes">
@@ -218,7 +218,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioStreamer_GetMarkerCount</code></summary>
+  <summary><code>AudioStreamer_GetMarkerCount</code></summary>
 
 ```xml
 <KeyWord name="AudioStreamer_GetMarkerCount" func="yes">
@@ -231,7 +231,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioStreamer_GetMarkerName</code></summary>
+  <summary><code>AudioStreamer_GetMarkerName</code></summary>
 
 ```xml
 <KeyWord name="AudioStreamer_GetMarkerName" func="yes">
@@ -245,7 +245,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioStreamer_GetTrackCount</code></summary>
+  <summary><code>AudioStreamer_GetTrackCount</code></summary>
 
 ```xml
 <KeyWord name="AudioStreamer_GetTrackCount" func="yes">
@@ -257,7 +257,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioStreamer_GetTrackName</code></summary>
+  <summary><code>AudioStreamer_GetTrackName</code></summary>
 
 ```xml
 <KeyWord name="AudioStreamer_GetTrackName" func="yes">
@@ -270,7 +270,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioStreamer_GoToMarkerNumber</code></summary>
+  <summary><code>AudioStreamer_GoToMarkerNumber</code></summary>
 
 ```xml
 <KeyWord name="AudioStreamer_GoToMarkerNumber" func="yes">
@@ -283,7 +283,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioStreamer_SwitchToTrack</code></summary>
+  <summary><code>AudioStreamer_SwitchToTrack</code></summary>
 
 ```xml
 <KeyWord name="AudioStreamer_SwitchToTrack" func="yes">
@@ -296,7 +296,7 @@
 </details>
 
 <details>
-  <summary>+<code>AudioStreamer_getIndexOfFirstTrackStartingWithName</code></summary>
+  <summary><code>AudioStreamer_getIndexOfFirstTrackStartingWithName</code></summary>
 
 ```xml
 <KeyWord name="AudioStreamer_getIndexOfFirstTrackStartingWithName" func="yes">
@@ -309,7 +309,7 @@
 </details>
 
 <details>
-  <summary>+<code>AutoSustainer_GetHeldNotes</code></summary>
+  <summary><code>AutoSustainer_GetHeldNotes</code></summary>
 
 ```xml
 <KeyWord name="AutoSustainer_GetHeldNotes" func="yes">
@@ -321,7 +321,7 @@
 </details>
 
 <details>
-  <summary>+<code>AutoSustainer_Play</code></summary>
+  <summary><code>AutoSustainer_Play</code></summary>
 
 ```xml
 <KeyWord name="AutoSustainer_Play" func="yes">
@@ -334,7 +334,7 @@
 </details>
 
 <details>
-  <summary>+<code>AutoSustainer_RespectParameters</code></summary>
+  <summary><code>AutoSustainer_RespectParameters</code></summary>
 
 ```xml
 <KeyWord name="AutoSustainer_RespectParameters" func="yes">
@@ -347,7 +347,7 @@
 </details>
 
 <details>
-  <summary>+<code>AutoSustainer_SetTarget</code></summary>
+  <summary><code>AutoSustainer_SetTarget</code></summary>
 
 ```xml
 <KeyWord name="AutoSustainer_SetTarget" func="yes">
@@ -360,7 +360,7 @@
 </details>
 
 <details>
-  <summary>+<code>AutoSustainer_Stop</code></summary>
+  <summary><code>AutoSustainer_Stop</code></summary>
 
 ```xml
 <KeyWord name="AutoSustainer_Stop" func="yes">
@@ -372,7 +372,7 @@
 </details>
 
 <details>
-  <summary>+<code>BetweenNotes</code></summary>
+  <summary><code>BetweenNotes</code></summary>
 
 ```xml
 <KeyWord name="BetweenNotes" func="yes">
@@ -386,7 +386,7 @@
 </details>
 
 <details>
-  <summary>+<code>BindExternalWidget</code></summary>
+  <summary><code>BindExternalWidget</code></summary>
 
 ```xml
 <KeyWord name="BindExternalWidget" func="yes">
@@ -400,7 +400,7 @@
 </details>
 
 <details>
-  <summary>+<code>BindWidget</code></summary>
+  <summary><code>BindWidget</code></summary>
 
 ```xml
 <KeyWord name="BindWidget" func="yes">
@@ -413,7 +413,7 @@
 </details>
 
 <details>
-  <summary>+<code>BoolToString</code></summary>
+  <summary><code>BoolToString</code></summary>
 
 ```xml
 <KeyWord name="BoolToString" func="yes">
@@ -425,7 +425,7 @@
 </details>
 
 <details>
-  <summary>+<code>BroadcastPluginParameters</code></summary>
+  <summary><code>BroadcastPluginParameters</code></summary>
 
 ```xml
 <KeyWord name="BroadcastPluginParameters" func="yes">
@@ -435,7 +435,7 @@
 </details>
 
 <details>
-  <summary>+<code>CC_LoadFromFile</code></summary>
+  <summary><code>CC_LoadFromFile</code></summary>
 
 ```xml
 <KeyWord name="CC_LoadFromFile" func="yes">
@@ -448,7 +448,7 @@
 </details>
 
 <details>
-  <summary>+<code>CC_SaveToFile</code></summary>
+  <summary><code>CC_SaveToFile</code></summary>
 
 ```xml
 <KeyWord name="CC_SaveToFile" func="yes">
@@ -461,7 +461,7 @@
 </details>
 
 <details>
-  <summary>+<code>CC_Scale</code></summary>
+  <summary><code>CC_Scale</code></summary>
 
 ```xml
 <KeyWord name="CC_Scale" func="yes">
@@ -474,7 +474,7 @@
 </details>
 
 <details>
-  <summary>+<code>Ceiling</code></summary>
+  <summary><code>Ceiling</code></summary>
 
 ```xml
 <KeyWord name="Ceiling" func="yes">
@@ -486,7 +486,7 @@
 </details>
 
 <details>
-  <summary>+<code>ChangeSelectedPluginBusLayout</code></summary>
+  <summary><code>ChangeSelectedPluginBusLayout</code></summary>
 
 ```xml
 <KeyWord name="ChangeSelectedPluginBusLayout" func="yes">
@@ -496,7 +496,7 @@
 </details>
 
 <details>
-  <summary>+<code>ChordPro_GoToFractionOfPage</code></summary>
+  <summary><code>ChordPro_GoToFractionOfPage</code></summary>
 
 ```xml
 <KeyWord name="ChordPro_GoToFractionOfPage" func="yes">
@@ -508,7 +508,7 @@
 </details>
 
 <details>
-  <summary>+<code>ChordPro_GotoLine</code></summary>
+  <summary><code>ChordPro_GotoLine</code></summary>
 
 ```xml
 <KeyWord name="ChordPro_GotoLine" func="yes">
@@ -520,7 +520,7 @@
 </details>
 
 <details>
-  <summary>+<code>ChordPro_GotoMarker</code></summary>
+  <summary><code>ChordPro_GotoMarker</code></summary>
 
 ```xml
 <KeyWord name="ChordPro_GotoMarker" func="yes">
@@ -532,7 +532,7 @@
 </details>
 
 <details>
-  <summary>+<code>ChordPro_GotoSongPart</code></summary>
+  <summary><code>ChordPro_GotoSongPart</code></summary>
 
 ```xml
 <KeyWord name="ChordPro_GotoSongPart" func="yes">
@@ -544,7 +544,7 @@
 </details>
 
 <details>
-  <summary>+<code>ClearArray</code></summary>
+  <summary><code>ClearArray</code></summary>
 
 ```xml
 <KeyWord name="ClearArray" func="yes">
@@ -556,7 +556,7 @@
 </details>
 
 <details>
-  <summary>+<code>ClearLogWindow</code></summary>
+  <summary><code>ClearLogWindow</code></summary>
 
 ```xml
 <KeyWord name="ClearLogWindow" func="yes">
@@ -566,7 +566,7 @@
 </details>
 
 <details>
-  <summary>+<code>ClearNoteTracker</code></summary>
+  <summary><code>ClearNoteTracker</code></summary>
 
 ```xml
 <KeyWord name="ClearNoteTracker" func="yes">
@@ -578,7 +578,7 @@
 </details>
 
 <details>
-  <summary>+<code>ClearSongPartSnapshot</code></summary>
+  <summary><code>ClearSongPartSnapshot</code></summary>
 
 ```xml
 <KeyWord name="ClearSongPartSnapshot" func="yes">
@@ -588,7 +588,7 @@
 </details>
 
 <details>
-  <summary>+<code>ClockTime</code></summary>
+  <summary><code>ClockTime</code></summary>
 
 ```xml
 <KeyWord name="ClockTime" func="yes">
@@ -598,7 +598,7 @@
 </details>
 
 <details>
-  <summary>+<code>CloseAllPluginWindows</code></summary>
+  <summary><code>CloseAllPluginWindows</code></summary>
 
 ```xml
 <KeyWord name="CloseAllPluginWindows" func="yes">
@@ -610,7 +610,7 @@
 </details>
 
 <details>
-  <summary>+<code>CloseLogWindow</code></summary>
+  <summary><code>CloseLogWindow</code></summary>
 
 ```xml
 <KeyWord name="CloseLogWindow" func="yes">
@@ -620,7 +620,7 @@
 </details>
 
 <details>
-  <summary>+<code>ClosePlugin</code></summary>
+  <summary><code>ClosePlugin</code></summary>
 
 ```xml
 <KeyWord name="ClosePlugin" func="yes">
@@ -632,7 +632,7 @@
 </details>
 
 <details>
-  <summary>+<code>CloseScriptWindow</code></summary>
+  <summary><code>CloseScriptWindow</code></summary>
 
 ```xml
 <KeyWord name="CloseScriptWindow" func="yes">
@@ -642,7 +642,7 @@
 </details>
 
 <details>
-  <summary>+<code>ColorToRGB</code></summary>
+  <summary><code>ColorToRGB</code></summary>
 
 ```xml
 <KeyWord name="ColorToRGB" func="yes">
@@ -655,7 +655,7 @@
 </details>
 
 <details>
-  <summary>+<code>CopySubstring</code></summary>
+  <summary><code>CopySubstring</code></summary>
 
 ```xml
 <KeyWord name="CopySubstring" func="yes">
@@ -669,7 +669,7 @@
 </details>
 
 <details>
-  <summary>+<code>Cos</code></summary>
+  <summary><code>Cos</code></summary>
 
 ```xml
 <KeyWord name="Cos" func="yes">
@@ -681,7 +681,7 @@
 </details>
 
 <details>
-  <summary>+<code>DecibelToLinear</code></summary>
+  <summary><code>DecibelToLinear</code></summary>
 
 ```xml
 <KeyWord name="DecibelToLinear" func="yes">
@@ -693,7 +693,7 @@
 </details>
 
 <details>
-  <summary>+<code>DisplayTemporaryMessage</code></summary>
+  <summary><code>DisplayTemporaryMessage</code></summary>
 
 ```xml
 <KeyWord name="DisplayTemporaryMessage" func="yes">
@@ -705,7 +705,7 @@
 </details>
 
 <details>
-  <summary>+<code>DoubleToString</code></summary>
+  <summary><code>DoubleToString</code></summary>
 
 ```xml
 <KeyWord name="DoubleToString" func="yes">
@@ -718,7 +718,7 @@
 </details>
 
 <details>
-  <summary>+<code>DuplicateSelectedPlugin</code></summary>
+  <summary><code>DuplicateSelectedPlugin</code></summary>
 
 ```xml
 <KeyWord name="DuplicateSelectedPlugin" func="yes">
@@ -728,7 +728,7 @@
 </details>
 
 <details>
-  <summary>+<code>EA_AddArgument</code></summary>
+  <summary><code>EA_AddArgument</code></summary>
 
 ```xml
 <KeyWord name="EA_AddArgument" func="yes">
@@ -741,7 +741,7 @@
 </details>
 
 <details>
-  <summary>+<code>EA_ClearAllArgs</code></summary>
+  <summary><code>EA_ClearAllArgs</code></summary>
 
 ```xml
 <KeyWord name="EA_ClearAllArgs" func="yes">
@@ -753,7 +753,7 @@
 </details>
 
 <details>
-  <summary>+<code>EA_SetProgramName</code></summary>
+  <summary><code>EA_SetProgramName</code></summary>
 
 ```xml
 <KeyWord name="EA_SetProgramName" func="yes">
@@ -766,7 +766,7 @@
 </details>
 
 <details>
-  <summary>+<code>EA_Start</code></summary>
+  <summary><code>EA_Start</code></summary>
 
 ```xml
 <KeyWord name="EA_Start" func="yes">
@@ -778,7 +778,7 @@
 </details>
 
 <details>
-  <summary>+<code>EA_Stop</code></summary>
+  <summary><code>EA_Stop</code></summary>
 
 ```xml
 <KeyWord name="EA_Stop" func="yes">
@@ -790,7 +790,7 @@
 </details>
 
 <details>
-  <summary>+<code>EnableGenerator</code></summary>
+  <summary><code>EnableGenerator</code></summary>
 
 ```xml
 <KeyWord name="EnableGenerator" func="yes">
@@ -803,7 +803,7 @@
 </details>
 
 <details>
-  <summary>+<code>EnableMetronome</code></summary>
+  <summary><code>EnableMetronome</code></summary>
 
 ```xml
 <KeyWord name="EnableMetronome" func="yes">
@@ -815,7 +815,7 @@
 </details>
 
 <details>
-  <summary>+<code>EnablePlayhead</code></summary>
+  <summary><code>EnablePlayhead</code></summary>
 
 ```xml
 <KeyWord name="EnablePlayhead" func="yes">
@@ -827,7 +827,7 @@
 </details>
 
 <details>
-  <summary>+<code>Exp</code></summary>
+  <summary><code>Exp</code></summary>
 
 ```xml
 <KeyWord name="Exp" func="yes">
@@ -839,7 +839,7 @@
 </details>
 
 <details>
-  <summary>+<code>FileExists</code></summary>
+  <summary><code>FileExists</code></summary>
 
 ```xml
 <KeyWord name="FileExists" func="yes">
@@ -851,7 +851,7 @@
 </details>
 
 <details>
-  <summary>+<code>FindChordName</code></summary>
+  <summary><code>FindChordName</code></summary>
 
 ```xml
 <KeyWord name="FindChordName" func="yes">
@@ -864,7 +864,7 @@
 </details>
 
 <details>
-  <summary>+<code>Floor</code></summary>
+  <summary><code>Floor</code></summary>
 
 ```xml
 <KeyWord name="Floor" func="yes">
@@ -876,7 +876,7 @@
 </details>
 
 <details>
-  <summary>+<code>FormatTime</code></summary>
+  <summary><code>FormatTime</code></summary>
 
 ```xml
 <KeyWord name="FormatTime" func="yes">
@@ -889,7 +889,7 @@
 </details>
 
 <details>
-  <summary>+<code>GPWindowToBack</code></summary>
+  <summary><code>GPWindowToBack</code></summary>
 
 ```xml
 <KeyWord name="GPWindowToBack" func="yes">
@@ -899,7 +899,7 @@
 </details>
 
 <details>
-  <summary>+<code>GPWindowToFront</code></summary>
+  <summary><code>GPWindowToFront</code></summary>
 
 ```xml
 <KeyWord name="GPWindowToFront" func="yes">
@@ -909,7 +909,7 @@
 </details>
 
 <details>
-  <summary>+<code>GPWindowVisible</code></summary>
+  <summary><code>GPWindowVisible</code></summary>
 
 ```xml
 <KeyWord name="GPWindowVisible" func="yes">
@@ -921,7 +921,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetADSRAttackLevel</code></summary>
+  <summary><code>GetADSRAttackLevel</code></summary>
 
 ```xml
 <KeyWord name="GetADSRAttackLevel" func="yes">
@@ -933,7 +933,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetADSRAttackTime</code></summary>
+  <summary><code>GetADSRAttackTime</code></summary>
 
 ```xml
 <KeyWord name="GetADSRAttackTime" func="yes">
@@ -945,7 +945,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetADSRDecayTime</code></summary>
+  <summary><code>GetADSRDecayTime</code></summary>
 
 ```xml
 <KeyWord name="GetADSRDecayTime" func="yes">
@@ -957,7 +957,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetADSRReleaseTime</code></summary>
+  <summary><code>GetADSRReleaseTime</code></summary>
 
 ```xml
 <KeyWord name="GetADSRReleaseTime" func="yes">
@@ -969,7 +969,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetADSRSustainLevel</code></summary>
+  <summary><code>GetADSRSustainLevel</code></summary>
 
 ```xml
 <KeyWord name="GetADSRSustainLevel" func="yes">
@@ -981,7 +981,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetActivePreset</code></summary>
+  <summary><code>GetActivePreset</code></summary>
 
 ```xml
 <KeyWord name="GetActivePreset" func="yes">
@@ -993,7 +993,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetAfterTouchValue</code></summary>
+  <summary><code>GetAfterTouchValue</code></summary>
 
 ```xml
 <KeyWord name="GetAfterTouchValue" func="yes">
@@ -1005,7 +1005,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetBPM</code></summary>
+  <summary><code>GetBPM</code></summary>
 
 ```xml
 <KeyWord name="GetBPM" func="yes">
@@ -1015,7 +1015,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetByte</code></summary>
+  <summary><code>GetByte</code></summary>
 
 ```xml
 <KeyWord name="GetByte" func="yes">
@@ -1028,7 +1028,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCCNumber</code></summary>
+  <summary><code>GetCCNumber</code></summary>
 
 ```xml
 <KeyWord name="GetCCNumber" func="yes">
@@ -1040,7 +1040,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCCValue</code></summary>
+  <summary><code>GetCCValue</code></summary>
 
 ```xml
 <KeyWord name="GetCCValue" func="yes">
@@ -1052,7 +1052,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetChannel</code></summary>
+  <summary><code>GetChannel</code></summary>
 
 ```xml
 <KeyWord name="GetChannel" func="yes">
@@ -1064,7 +1064,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetChordProFileName</code></summary>
+  <summary><code>GetChordProFileName</code></summary>
 
 ```xml
 <KeyWord name="GetChordProFileName" func="yes">
@@ -1076,7 +1076,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetContinuousPreviousValue</code></summary>
+  <summary><code>GetContinuousPreviousValue</code></summary>
 
 ```xml
 <KeyWord name="GetContinuousPreviousValue" func="yes">
@@ -1088,7 +1088,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentProgramChangeOrBankNumber</code></summary>
+  <summary><code>GetCurrentProgramChangeOrBankNumber</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentProgramChangeOrBankNumber" func="yes">
@@ -1100,7 +1100,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentRackspaceIndex</code></summary>
+  <summary><code>GetCurrentRackspaceIndex</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentRackspaceIndex" func="yes">
@@ -1110,7 +1110,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentSetlistIndex</code></summary>
+  <summary><code>GetCurrentSetlistIndex</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentSetlistIndex" func="yes">
@@ -1120,7 +1120,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentSetlistName</code></summary>
+  <summary><code>GetCurrentSetlistName</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentSetlistName" func="yes">
@@ -1130,7 +1130,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentSongIndex</code></summary>
+  <summary><code>GetCurrentSongIndex</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentSongIndex" func="yes">
@@ -1140,7 +1140,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentSongName</code></summary>
+  <summary><code>GetCurrentSongName</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentSongName" func="yes">
@@ -1150,7 +1150,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentSongPart</code></summary>
+  <summary><code>GetCurrentSongPart</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentSongPart" func="yes">
@@ -1160,7 +1160,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentSongPartIndex</code></summary>
+  <summary><code>GetCurrentSongPartIndex</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentSongPartIndex" func="yes">
@@ -1170,7 +1170,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentSongPartName</code></summary>
+  <summary><code>GetCurrentSongPartName</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentSongPartName" func="yes">
@@ -1180,7 +1180,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetCurrentVariation</code></summary>
+  <summary><code>GetCurrentVariation</code></summary>
 
 ```xml
 <KeyWord name="GetCurrentVariation" func="yes">
@@ -1190,7 +1190,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetDiscreteParameterItem</code></summary>
+  <summary><code>GetDiscreteParameterItem</code></summary>
 
 ```xml
 <KeyWord name="GetDiscreteParameterItem" func="yes">
@@ -1203,7 +1203,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetDiscreteParameterItemCount</code></summary>
+  <summary><code>GetDiscreteParameterItemCount</code></summary>
 
 ```xml
 <KeyWord name="GetDiscreteParameterItemCount" func="yes">
@@ -1215,7 +1215,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetDiscretePreviousValue</code></summary>
+  <summary><code>GetDiscretePreviousValue</code></summary>
 
 ```xml
 <KeyWord name="GetDiscretePreviousValue" func="yes">
@@ -1227,7 +1227,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetEnvVariable</code></summary>
+  <summary><code>GetEnvVariable</code></summary>
 
 ```xml
 <KeyWord name="GetEnvVariable" func="yes">
@@ -1239,7 +1239,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetExternalWidgetHideState</code></summary>
+  <summary><code>GetExternalWidgetHideState</code></summary>
 
 ```xml
 <KeyWord name="GetExternalWidgetHideState" func="yes">
@@ -1251,7 +1251,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetExternalWidgetLabel</code></summary>
+  <summary><code>GetExternalWidgetLabel</code></summary>
 
 ```xml
 <KeyWord name="GetExternalWidgetLabel" func="yes">
@@ -1263,7 +1263,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetExternalWidgetValue</code></summary>
+  <summary><code>GetExternalWidgetValue</code></summary>
 
 ```xml
 <KeyWord name="GetExternalWidgetValue" func="yes">
@@ -1275,7 +1275,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetGPPresetList</code></summary>
+  <summary><code>GetGPPresetList</code></summary>
 
 ```xml
 <KeyWord name="GetGPPresetList" func="yes">
@@ -1288,7 +1288,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetGPPresetListCount</code></summary>
+  <summary><code>GetGPPresetListCount</code></summary>
 
 ```xml
 <KeyWord name="GetGPPresetListCount" func="yes">
@@ -1300,7 +1300,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetGPWindowKioskMode</code></summary>
+  <summary><code>GetGPWindowKioskMode</code></summary>
 
 ```xml
 <KeyWord name="GetGPWindowKioskMode" func="yes">
@@ -1310,7 +1310,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetGPWindowState</code></summary>
+  <summary><code>GetGPWindowState</code></summary>
 
 ```xml
 <KeyWord name="GetGPWindowState" func="yes">
@@ -1320,7 +1320,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetGPWindowVisible</code></summary>
+  <summary><code>GetGPWindowVisible</code></summary>
 
 ```xml
 <KeyWord name="GetGPWindowVisible" func="yes">
@@ -1330,7 +1330,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetGeneraterAmplitude</code></summary>
+  <summary><code>GetGeneraterAmplitude</code></summary>
 
 ```xml
 <KeyWord name="GetGeneraterAmplitude" func="yes">
@@ -1342,7 +1342,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetGeneratorAmplitude</code></summary>
+  <summary><code>GetGeneratorAmplitude</code></summary>
 
 ```xml
 <KeyWord name="GetGeneratorAmplitude" func="yes">
@@ -1354,7 +1354,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetGlobalTranspose</code></summary>
+  <summary><code>GetGlobalTranspose</code></summary>
 
 ```xml
 <KeyWord name="GetGlobalTranspose" func="yes">
@@ -1364,7 +1364,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetIndexOfDiscreteParameterItem</code></summary>
+  <summary><code>GetIndexOfDiscreteParameterItem</code></summary>
 
 ```xml
 <KeyWord name="GetIndexOfDiscreteParameterItem" func="yes">
@@ -1377,7 +1377,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetIndexOfSubrangeParameterItem</code></summary>
+  <summary><code>GetIndexOfSubrangeParameterItem</code></summary>
 
 ```xml
 <KeyWord name="GetIndexOfSubrangeParameterItem" func="yes">
@@ -1390,7 +1390,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetLabelColor</code></summary>
+  <summary><code>GetLabelColor</code></summary>
 
 ```xml
 <KeyWord name="GetLabelColor" func="yes">
@@ -1402,7 +1402,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMaxNoteFromMidiInBlock</code></summary>
+  <summary><code>GetMaxNoteFromMidiInBlock</code></summary>
 
 ```xml
 <KeyWord name="GetMaxNoteFromMidiInBlock" func="yes">
@@ -1414,7 +1414,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMetronomeVolume</code></summary>
+  <summary><code>GetMetronomeVolume</code></summary>
 
 ```xml
 <KeyWord name="GetMetronomeVolume" func="yes">
@@ -1424,7 +1424,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMidiInDeviceCount</code></summary>
+  <summary><code>GetMidiInDeviceCount</code></summary>
 
 ```xml
 <KeyWord name="GetMidiInDeviceCount" func="yes">
@@ -1434,7 +1434,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMidiInDeviceFromRigManager</code></summary>
+  <summary><code>GetMidiInDeviceFromRigManager</code></summary>
 
 ```xml
 <KeyWord name="GetMidiInDeviceFromRigManager" func="yes">
@@ -1446,7 +1446,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMidiInDeviceName</code></summary>
+  <summary><code>GetMidiInDeviceName</code></summary>
 
 ```xml
 <KeyWord name="GetMidiInDeviceName" func="yes">
@@ -1458,7 +1458,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMidiMessageSize</code></summary>
+  <summary><code>GetMidiMessageSize</code></summary>
 
 ```xml
 <KeyWord name="GetMidiMessageSize" func="yes">
@@ -1470,7 +1470,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMidiOutDeviceCount</code></summary>
+  <summary><code>GetMidiOutDeviceCount</code></summary>
 
 ```xml
 <KeyWord name="GetMidiOutDeviceCount" func="yes">
@@ -1480,7 +1480,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMidiOutDeviceName</code></summary>
+  <summary><code>GetMidiOutDeviceName</code></summary>
 
 ```xml
 <KeyWord name="GetMidiOutDeviceName" func="yes">
@@ -1492,7 +1492,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetMinNoteFromMidiInBlock</code></summary>
+  <summary><code>GetMinNoteFromMidiInBlock</code></summary>
 
 ```xml
 <KeyWord name="GetMinNoteFromMidiInBlock" func="yes">
@@ -1504,7 +1504,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetNoteNumber</code></summary>
+  <summary><code>GetNoteNumber</code></summary>
 
 ```xml
 <KeyWord name="GetNoteNumber" func="yes">
@@ -1516,7 +1516,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetParameter</code></summary>
+  <summary><code>GetParameter</code></summary>
 
 ```xml
 <KeyWord name="GetParameter" func="yes">
@@ -1529,7 +1529,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetParameterCount</code></summary>
+  <summary><code>GetParameterCount</code></summary>
 
 ```xml
 <KeyWord name="GetParameterCount" func="yes">
@@ -1541,7 +1541,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetParameterCount</code></summary>
+  <summary><code>GetParameterCount</code></summary>
 
 ```xml
 <KeyWord name="GetParameterCount" func="yes">
@@ -1551,7 +1551,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetParameterName</code></summary>
+  <summary><code>GetParameterName</code></summary>
 
 ```xml
 <KeyWord name="GetParameterName" func="yes">
@@ -1564,7 +1564,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetParameterName</code></summary>
+  <summary><code>GetParameterName</code></summary>
 
 ```xml
 <KeyWord name="GetParameterName" func="yes">
@@ -1576,7 +1576,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetParameterText</code></summary>
+  <summary><code>GetParameterText</code></summary>
 
 ```xml
 <KeyWord name="GetParameterText" func="yes">
@@ -1589,7 +1589,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetPitchBendValue</code></summary>
+  <summary><code>GetPitchBendValue</code></summary>
 
 ```xml
 <KeyWord name="GetPitchBendValue" func="yes">
@@ -1601,7 +1601,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetPluginCaption</code></summary>
+  <summary><code>GetPluginCaption</code></summary>
 
 ```xml
 <KeyWord name="GetPluginCaption" func="yes">
@@ -1613,7 +1613,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetPluginInfo</code></summary>
+  <summary><code>GetPluginInfo</code></summary>
 
 ```xml
 <KeyWord name="GetPluginInfo" func="yes">
@@ -1626,7 +1626,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetPolyTouchNoteNumber</code></summary>
+  <summary><code>GetPolyTouchNoteNumber</code></summary>
 
 ```xml
 <KeyWord name="GetPolyTouchNoteNumber" func="yes">
@@ -1638,7 +1638,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetPolyTouchNotePressure</code></summary>
+  <summary><code>GetPolyTouchNotePressure</code></summary>
 
 ```xml
 <KeyWord name="GetPolyTouchNotePressure" func="yes">
@@ -1650,7 +1650,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetPresetCount</code></summary>
+  <summary><code>GetPresetCount</code></summary>
 
 ```xml
 <KeyWord name="GetPresetCount" func="yes">
@@ -1662,7 +1662,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetPresetName</code></summary>
+  <summary><code>GetPresetName</code></summary>
 
 ```xml
 <KeyWord name="GetPresetName" func="yes">
@@ -1675,7 +1675,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetProgramChangeNumber</code></summary>
+  <summary><code>GetProgramChangeNumber</code></summary>
 
 ```xml
 <KeyWord name="GetProgramChangeNumber" func="yes">
@@ -1687,7 +1687,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetRackspaceBPM</code></summary>
+  <summary><code>GetRackspaceBPM</code></summary>
 
 ```xml
 <KeyWord name="GetRackspaceBPM" func="yes">
@@ -1697,7 +1697,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetRackspaceCount</code></summary>
+  <summary><code>GetRackspaceCount</code></summary>
 
 ```xml
 <KeyWord name="GetRackspaceCount" func="yes">
@@ -1707,7 +1707,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetRackspaceIndex</code></summary>
+  <summary><code>GetRackspaceIndex</code></summary>
 
 ```xml
 <KeyWord name="GetRackspaceIndex" func="yes">
@@ -1719,7 +1719,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetRackspaceName</code></summary>
+  <summary><code>GetRackspaceName</code></summary>
 
 ```xml
 <KeyWord name="GetRackspaceName" func="yes">
@@ -1729,7 +1729,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetRackspaceNameAtIndex</code></summary>
+  <summary><code>GetRackspaceNameAtIndex</code></summary>
 
 ```xml
 <KeyWord name="GetRackspaceNameAtIndex" func="yes">
@@ -1741,7 +1741,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetReleaseVelocity</code></summary>
+  <summary><code>GetReleaseVelocity</code></summary>
 
 ```xml
 <KeyWord name="GetReleaseVelocity" func="yes">
@@ -1753,7 +1753,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSetlistCount</code></summary>
+  <summary><code>GetSetlistCount</code></summary>
 
 ```xml
 <KeyWord name="GetSetlistCount" func="yes">
@@ -1763,7 +1763,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSetlistName</code></summary>
+  <summary><code>GetSetlistName</code></summary>
 
 ```xml
 <KeyWord name="GetSetlistName" func="yes">
@@ -1775,7 +1775,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongArtistName</code></summary>
+  <summary><code>GetSongArtistName</code></summary>
 
 ```xml
 <KeyWord name="GetSongArtistName" func="yes">
@@ -1787,7 +1787,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongBPM</code></summary>
+  <summary><code>GetSongBPM</code></summary>
 
 ```xml
 <KeyWord name="GetSongBPM" func="yes">
@@ -1799,7 +1799,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongCount</code></summary>
+  <summary><code>GetSongCount</code></summary>
 
 ```xml
 <KeyWord name="GetSongCount" func="yes">
@@ -1809,7 +1809,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongIndex</code></summary>
+  <summary><code>GetSongIndex</code></summary>
 
 ```xml
 <KeyWord name="GetSongIndex" func="yes">
@@ -1821,7 +1821,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongKeySignature</code></summary>
+  <summary><code>GetSongKeySignature</code></summary>
 
 ```xml
 <KeyWord name="GetSongKeySignature" func="yes">
@@ -1833,7 +1833,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongName</code></summary>
+  <summary><code>GetSongName</code></summary>
 
 ```xml
 <KeyWord name="GetSongName" func="yes">
@@ -1845,7 +1845,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongPartCount</code></summary>
+  <summary><code>GetSongPartCount</code></summary>
 
 ```xml
 <KeyWord name="GetSongPartCount" func="yes">
@@ -1855,7 +1855,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongPartName</code></summary>
+  <summary><code>GetSongPartName</code></summary>
 
 ```xml
 <KeyWord name="GetSongPartName" func="yes">
@@ -1867,7 +1867,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongPartTimeSigDenominator</code></summary>
+  <summary><code>GetSongPartTimeSigDenominator</code></summary>
 
 ```xml
 <KeyWord name="GetSongPartTimeSigDenominator" func="yes">
@@ -1880,7 +1880,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongPartTimeSigNumerator</code></summary>
+  <summary><code>GetSongPartTimeSigNumerator</code></summary>
 
 ```xml
 <KeyWord name="GetSongPartTimeSigNumerator" func="yes">
@@ -1893,7 +1893,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongTimeSigDenominator</code></summary>
+  <summary><code>GetSongTimeSigDenominator</code></summary>
 
 ```xml
 <KeyWord name="GetSongTimeSigDenominator" func="yes">
@@ -1905,7 +1905,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongTimeSigNumerator</code></summary>
+  <summary><code>GetSongTimeSigNumerator</code></summary>
 
 ```xml
 <KeyWord name="GetSongTimeSigNumerator" func="yes">
@@ -1917,7 +1917,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSongTranspose</code></summary>
+  <summary><code>GetSongTranspose</code></summary>
 
 ```xml
 <KeyWord name="GetSongTranspose" func="yes">
@@ -1929,7 +1929,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSubrangeParameterItem</code></summary>
+  <summary><code>GetSubrangeParameterItem</code></summary>
 
 ```xml
 <KeyWord name="GetSubrangeParameterItem" func="yes">
@@ -1942,7 +1942,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSubrangeParameterItemCount</code></summary>
+  <summary><code>GetSubrangeParameterItemCount</code></summary>
 
 ```xml
 <KeyWord name="GetSubrangeParameterItemCount" func="yes">
@@ -1954,7 +1954,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetSubrangePreviousValue</code></summary>
+  <summary><code>GetSubrangePreviousValue</code></summary>
 
 ```xml
 <KeyWord name="GetSubrangePreviousValue" func="yes">
@@ -1966,7 +1966,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetTimeSigDenominator</code></summary>
+  <summary><code>GetTimeSigDenominator</code></summary>
 
 ```xml
 <KeyWord name="GetTimeSigDenominator" func="yes">
@@ -1976,7 +1976,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetTimeSigNumerator</code></summary>
+  <summary><code>GetTimeSigNumerator</code></summary>
 
 ```xml
 <KeyWord name="GetTimeSigNumerator" func="yes">
@@ -1986,7 +1986,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetTimersRunning</code></summary>
+  <summary><code>GetTimersRunning</code></summary>
 
 ```xml
 <KeyWord name="GetTimersRunning" func="yes">
@@ -1996,7 +1996,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetTransposeFromMidiInBlock</code></summary>
+  <summary><code>GetTransposeFromMidiInBlock</code></summary>
 
 ```xml
 <KeyWord name="GetTransposeFromMidiInBlock" func="yes">
@@ -2008,7 +2008,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetUserVariable</code></summary>
+  <summary><code>GetUserVariable</code></summary>
 
 ```xml
 <KeyWord name="GetUserVariable" func="yes">
@@ -2020,7 +2020,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetVariationCount</code></summary>
+  <summary><code>GetVariationCount</code></summary>
 
 ```xml
 <KeyWord name="GetVariationCount" func="yes">
@@ -2030,7 +2030,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetVariationCountForRackspaceAtIndex</code></summary>
+  <summary><code>GetVariationCountForRackspaceAtIndex</code></summary>
 
 ```xml
 <KeyWord name="GetVariationCountForRackspaceAtIndex" func="yes">
@@ -2042,7 +2042,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetVariationName</code></summary>
+  <summary><code>GetVariationName</code></summary>
 
 ```xml
 <KeyWord name="GetVariationName" func="yes">
@@ -2054,7 +2054,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetVariationNameForRackspaceAtIndex</code></summary>
+  <summary><code>GetVariationNameForRackspaceAtIndex</code></summary>
 
 ```xml
 <KeyWord name="GetVariationNameForRackspaceAtIndex" func="yes">
@@ -2067,7 +2067,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetVelocity</code></summary>
+  <summary><code>GetVelocity</code></summary>
 
 ```xml
 <KeyWord name="GetVelocity" func="yes">
@@ -2079,7 +2079,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetVelocityCurveValue</code></summary>
+  <summary><code>GetVelocityCurveValue</code></summary>
 
 ```xml
 <KeyWord name="GetVelocityCurveValue" func="yes">
@@ -2092,7 +2092,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetBounds</code></summary>
+  <summary><code>GetWidgetBounds</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetBounds" func="yes">
@@ -2105,7 +2105,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetCurveValue</code></summary>
+  <summary><code>GetWidgetCurveValue</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetCurveValue" func="yes">
@@ -2118,7 +2118,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetFillColor</code></summary>
+  <summary><code>GetWidgetFillColor</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetFillColor" func="yes">
@@ -2130,7 +2130,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetHideState</code></summary>
+  <summary><code>GetWidgetHideState</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetHideState" func="yes">
@@ -2142,7 +2142,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetLabel</code></summary>
+  <summary><code>GetWidgetLabel</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetLabel" func="yes">
@@ -2154,7 +2154,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetMappedParameterValue</code></summary>
+  <summary><code>GetWidgetMappedParameterValue</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetMappedParameterValue" func="yes">
@@ -2166,7 +2166,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetOutlineColor</code></summary>
+  <summary><code>GetWidgetOutlineColor</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetOutlineColor" func="yes">
@@ -2178,7 +2178,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetOutlineRoundness</code></summary>
+  <summary><code>GetWidgetOutlineRoundness</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetOutlineRoundness" func="yes">
@@ -2190,7 +2190,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetOutlineThickness</code></summary>
+  <summary><code>GetWidgetOutlineThickness</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetOutlineThickness" func="yes">
@@ -2202,7 +2202,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetPluginMappedParameterNumber</code></summary>
+  <summary><code>GetWidgetPluginMappedParameterNumber</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetPluginMappedParameterNumber" func="yes">
@@ -2215,7 +2215,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetPreviousValue</code></summary>
+  <summary><code>GetWidgetPreviousValue</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetPreviousValue" func="yes">
@@ -2227,7 +2227,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetResetValue</code></summary>
+  <summary><code>GetWidgetResetValue</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetResetValue" func="yes">
@@ -2239,7 +2239,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetScriptName</code></summary>
+  <summary><code>GetWidgetScriptName</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetScriptName" func="yes">
@@ -2251,7 +2251,7 @@
 </details>
 
 <details>
-  <summary>+<code>GetWidgetValue</code></summary>
+  <summary><code>GetWidgetValue</code></summary>
 
 ```xml
 <KeyWord name="GetWidgetValue" func="yes">
@@ -2263,7 +2263,7 @@
 </details>
 
 <details>
-  <summary>+<code>GigPerformerDocumentsFolder</code></summary>
+  <summary><code>GigPerformerDocumentsFolder</code></summary>
 
 ```xml
 <KeyWord name="GigPerformerDocumentsFolder" func="yes">
@@ -2273,7 +2273,7 @@
 </details>
 
 <details>
-  <summary>+<code>GlobalRackspaceVisible</code></summary>
+  <summary><code>GlobalRackspaceVisible</code></summary>
 
 ```xml
 <KeyWord name="GlobalRackspaceVisible" func="yes">
@@ -2283,7 +2283,7 @@
 </details>
 
 <details>
-  <summary>+<code>GotNote</code></summary>
+  <summary><code>GotNote</code></summary>
 
 ```xml
 <KeyWord name="GotNote" func="yes">
@@ -2296,7 +2296,7 @@
 </details>
 
 <details>
-  <summary>+<code>GotNoteOff</code></summary>
+  <summary><code>GotNoteOff</code></summary>
 
 ```xml
 <KeyWord name="GotNoteOff" func="yes">
@@ -2309,7 +2309,7 @@
 </details>
 
 <details>
-  <summary>+<code>GotNoteOn</code></summary>
+  <summary><code>GotNoteOn</code></summary>
 
 ```xml
 <KeyWord name="GotNoteOn" func="yes">
@@ -2322,7 +2322,7 @@
 </details>
 
 <details>
-  <summary>+<code>InEditMode</code></summary>
+  <summary><code>InEditMode</code></summary>
 
 ```xml
 <KeyWord name="InEditMode" func="yes">
@@ -2332,7 +2332,7 @@
 </details>
 
 <details>
-  <summary>+<code>InPanelView</code></summary>
+  <summary><code>InPanelView</code></summary>
 
 ```xml
 <KeyWord name="InPanelView" func="yes">
@@ -2342,7 +2342,7 @@
 </details>
 
 <details>
-  <summary>+<code>InSetlistMode</code></summary>
+  <summary><code>InSetlistMode</code></summary>
 
 ```xml
 <KeyWord name="InSetlistMode" func="yes">
@@ -2352,7 +2352,7 @@
 </details>
 
 <details>
-  <summary>+<code>InSetlistView</code></summary>
+  <summary><code>InSetlistView</code></summary>
 
 ```xml
 <KeyWord name="InSetlistView" func="yes">
@@ -2362,7 +2362,7 @@
 </details>
 
 <details>
-  <summary>+<code>InTunerView</code></summary>
+  <summary><code>InTunerView</code></summary>
 
 ```xml
 <KeyWord name="InTunerView" func="yes">
@@ -2372,7 +2372,7 @@
 </details>
 
 <details>
-  <summary>+<code>InWiringView</code></summary>
+  <summary><code>InWiringView</code></summary>
 
 ```xml
 <KeyWord name="InWiringView" func="yes">
@@ -2382,7 +2382,7 @@
 </details>
 
 <details>
-  <summary>+<code>IndexOf</code></summary>
+  <summary><code>IndexOf</code></summary>
 
 ```xml
 <KeyWord name="IndexOf" func="yes">
@@ -2395,7 +2395,7 @@
 </details>
 
 <details>
-  <summary>+<code>IndexOfSubstring</code></summary>
+  <summary><code>IndexOfSubstring</code></summary>
 
 ```xml
 <KeyWord name="IndexOfSubstring" func="yes">
@@ -2409,7 +2409,7 @@
 </details>
 
 <details>
-  <summary>+<code>InitADSR</code></summary>
+  <summary><code>InitADSR</code></summary>
 
 ```xml
 <KeyWord name="InitADSR" func="yes">
@@ -2426,7 +2426,7 @@
 </details>
 
 <details>
-  <summary>+<code>InjectMidiEvent</code></summary>
+  <summary><code>InjectMidiEvent</code></summary>
 
 ```xml
 <KeyWord name="InjectMidiEvent" func="yes">
@@ -2439,7 +2439,7 @@
 </details>
 
 <details>
-  <summary>+<code>InjectMidiEventViaRigManager</code></summary>
+  <summary><code>InjectMidiEventViaRigManager</code></summary>
 
 ```xml
 <KeyWord name="InjectMidiEventViaRigManager" func="yes">
@@ -2452,7 +2452,7 @@
 </details>
 
 <details>
-  <summary>+<code>InjectSysexEvent</code></summary>
+  <summary><code>InjectSysexEvent</code></summary>
 
 ```xml
 <KeyWord name="InjectSysexEvent" func="yes">
@@ -2465,7 +2465,7 @@
 </details>
 
 <details>
-  <summary>+<code>InjectSysexEventViaRigManager</code></summary>
+  <summary><code>InjectSysexEventViaRigManager</code></summary>
 
 ```xml
 <KeyWord name="InjectSysexEventViaRigManager" func="yes">
@@ -2478,7 +2478,7 @@
 </details>
 
 <details>
-  <summary>+<code>InsertFavoriteAtMousePosition</code></summary>
+  <summary><code>InsertFavoriteAtMousePosition</code></summary>
 
 ```xml
 <KeyWord name="InsertFavoriteAtMousePosition" func="yes">
@@ -2490,7 +2490,7 @@
 </details>
 
 <details>
-  <summary>+<code>IntTo7BitHexString</code></summary>
+  <summary><code>IntTo7BitHexString</code></summary>
 
 ```xml
 <KeyWord name="IntTo7BitHexString" func="yes">
@@ -2503,7 +2503,7 @@
 </details>
 
 <details>
-  <summary>+<code>IntToFloat</code></summary>
+  <summary><code>IntToFloat</code></summary>
 
 ```xml
 <KeyWord name="IntToFloat" func="yes">
@@ -2515,7 +2515,7 @@
 </details>
 
 <details>
-  <summary>+<code>IntToHex</code></summary>
+  <summary><code>IntToHex</code></summary>
 
 ```xml
 <KeyWord name="IntToHex" func="yes">
@@ -2527,7 +2527,7 @@
 </details>
 
 <details>
-  <summary>+<code>IntToHexString</code></summary>
+  <summary><code>IntToHexString</code></summary>
 
 ```xml
 <KeyWord name="IntToHexString" func="yes">
@@ -2539,7 +2539,7 @@
 </details>
 
 <details>
-  <summary>+<code>IntToString</code></summary>
+  <summary><code>IntToString</code></summary>
 
 ```xml
 <KeyWord name="IntToString" func="yes">
@@ -2551,7 +2551,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsAfterTouch</code></summary>
+  <summary><code>IsAfterTouch</code></summary>
 
 ```xml
 <KeyWord name="IsAfterTouch" func="yes">
@@ -2563,7 +2563,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsController</code></summary>
+  <summary><code>IsController</code></summary>
 
 ```xml
 <KeyWord name="IsController" func="yes">
@@ -2575,7 +2575,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsGeneratorEnabled</code></summary>
+  <summary><code>IsGeneratorEnabled</code></summary>
 
 ```xml
 <KeyWord name="IsGeneratorEnabled" func="yes">
@@ -2587,7 +2587,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsGigLoading</code></summary>
+  <summary><code>IsGigLoading</code></summary>
 
 ```xml
 <KeyWord name="IsGigLoading" func="yes">
@@ -2597,7 +2597,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsMetronomeEnabled</code></summary>
+  <summary><code>IsMetronomeEnabled</code></summary>
 
 ```xml
 <KeyWord name="IsMetronomeEnabled" func="yes">
@@ -2607,7 +2607,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsNote</code></summary>
+  <summary><code>IsNote</code></summary>
 
 ```xml
 <KeyWord name="IsNote" func="yes">
@@ -2619,7 +2619,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsNoteOff</code></summary>
+  <summary><code>IsNoteOff</code></summary>
 
 ```xml
 <KeyWord name="IsNoteOff" func="yes">
@@ -2631,7 +2631,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsNoteOn</code></summary>
+  <summary><code>IsNoteOn</code></summary>
 
 ```xml
 <KeyWord name="IsNoteOn" func="yes">
@@ -2643,7 +2643,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsPitchBend</code></summary>
+  <summary><code>IsPitchBend</code></summary>
 
 ```xml
 <KeyWord name="IsPitchBend" func="yes">
@@ -2655,7 +2655,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsPlayheadEnabled</code></summary>
+  <summary><code>IsPlayheadEnabled</code></summary>
 
 ```xml
 <KeyWord name="IsPlayheadEnabled" func="yes">
@@ -2665,7 +2665,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsPluginBypassed</code></summary>
+  <summary><code>IsPluginBypassed</code></summary>
 
 ```xml
 <KeyWord name="IsPluginBypassed" func="yes">
@@ -2677,7 +2677,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsPolyTouch</code></summary>
+  <summary><code>IsPolyTouch</code></summary>
 
 ```xml
 <KeyWord name="IsPolyTouch" func="yes">
@@ -2689,7 +2689,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsProgramChange</code></summary>
+  <summary><code>IsProgramChange</code></summary>
 
 ```xml
 <KeyWord name="IsProgramChange" func="yes">
@@ -2701,7 +2701,7 @@
 </details>
 
 <details>
-  <summary>+<code>IsRecording</code></summary>
+  <summary><code>IsRecording</code></summary>
 
 ```xml
 <KeyWord name="IsRecording" func="yes">
@@ -2711,7 +2711,7 @@
 </details>
 
 <details>
-  <summary>+<code>LargestDouble</code></summary>
+  <summary><code>LargestDouble</code></summary>
 
 ```xml
 <KeyWord name="LargestDouble" func="yes">
@@ -2723,7 +2723,7 @@
 </details>
 
 <details>
-  <summary>+<code>LargestInt</code></summary>
+  <summary><code>LargestInt</code></summary>
 
 ```xml
 <KeyWord name="LargestInt" func="yes">
@@ -2735,7 +2735,7 @@
 </details>
 
 <details>
-  <summary>+<code>Length</code></summary>
+  <summary><code>Length</code></summary>
 
 ```xml
 <KeyWord name="Length" func="yes">
@@ -2747,7 +2747,7 @@
 </details>
 
 <details>
-  <summary>+<code>LinearToDecibel</code></summary>
+  <summary><code>LinearToDecibel</code></summary>
 
 ```xml
 <KeyWord name="LinearToDecibel" func="yes">
@@ -2759,7 +2759,7 @@
 </details>
 
 <details>
-  <summary>+<code>Ln</code></summary>
+  <summary><code>Ln</code></summary>
 
 ```xml
 <KeyWord name="Ln" func="yes">
@@ -2771,7 +2771,7 @@
 </details>
 
 <details>
-  <summary>+<code>LoadGPPreset</code></summary>
+  <summary><code>LoadGPPreset</code></summary>
 
 ```xml
 <KeyWord name="LoadGPPreset" func="yes">
@@ -2784,7 +2784,7 @@
 </details>
 
 <details>
-  <summary>+<code>LoadStringFromTextFile</code></summary>
+  <summary><code>LoadStringFromTextFile</code></summary>
 
 ```xml
 <KeyWord name="LoadStringFromTextFile" func="yes">
@@ -2796,7 +2796,7 @@
 </details>
 
 <details>
-  <summary>+<code>Log</code></summary>
+  <summary><code>Log</code></summary>
 
 ```xml
 <KeyWord name="Log" func="yes">
@@ -2808,7 +2808,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeAfterTouchMessage</code></summary>
+  <summary><code>MakeAfterTouchMessage</code></summary>
 
 ```xml
 <KeyWord name="MakeAfterTouchMessage" func="yes">
@@ -2820,7 +2820,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeAfterTouchMessageEx</code></summary>
+  <summary><code>MakeAfterTouchMessageEx</code></summary>
 
 ```xml
 <KeyWord name="MakeAfterTouchMessageEx" func="yes">
@@ -2833,7 +2833,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeControlChangeMessage</code></summary>
+  <summary><code>MakeControlChangeMessage</code></summary>
 
 ```xml
 <KeyWord name="MakeControlChangeMessage" func="yes">
@@ -2846,7 +2846,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeControlChangeMessageEx</code></summary>
+  <summary><code>MakeControlChangeMessageEx</code></summary>
 
 ```xml
 <KeyWord name="MakeControlChangeMessageEx" func="yes">
@@ -2860,7 +2860,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeMidiMessage</code></summary>
+  <summary><code>MakeMidiMessage</code></summary>
 
 ```xml
 <KeyWord name="MakeMidiMessage" func="yes">
@@ -2874,7 +2874,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeMidiMessage1</code></summary>
+  <summary><code>MakeMidiMessage1</code></summary>
 
 ```xml
 <KeyWord name="MakeMidiMessage1" func="yes">
@@ -2886,7 +2886,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeMidiMessage2</code></summary>
+  <summary><code>MakeMidiMessage2</code></summary>
 
 ```xml
 <KeyWord name="MakeMidiMessage2" func="yes">
@@ -2899,7 +2899,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeMidiMessage3</code></summary>
+  <summary><code>MakeMidiMessage3</code></summary>
 
 ```xml
 <KeyWord name="MakeMidiMessage3" func="yes">
@@ -2913,7 +2913,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeNoteMessage</code></summary>
+  <summary><code>MakeNoteMessage</code></summary>
 
 ```xml
 <KeyWord name="MakeNoteMessage" func="yes">
@@ -2926,7 +2926,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeNoteMessageEx</code></summary>
+  <summary><code>MakeNoteMessageEx</code></summary>
 
 ```xml
 <KeyWord name="MakeNoteMessageEx" func="yes">
@@ -2940,7 +2940,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeNoteOffMessage</code></summary>
+  <summary><code>MakeNoteOffMessage</code></summary>
 
 ```xml
 <KeyWord name="MakeNoteOffMessage" func="yes">
@@ -2953,7 +2953,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeNoteOffMessageEx</code></summary>
+  <summary><code>MakeNoteOffMessageEx</code></summary>
 
 ```xml
 <KeyWord name="MakeNoteOffMessageEx" func="yes">
@@ -2967,7 +2967,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakePitchBendMessage</code></summary>
+  <summary><code>MakePitchBendMessage</code></summary>
 
 ```xml
 <KeyWord name="MakePitchBendMessage" func="yes">
@@ -2979,7 +2979,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakePitchBendMessageEx</code></summary>
+  <summary><code>MakePitchBendMessageEx</code></summary>
 
 ```xml
 <KeyWord name="MakePitchBendMessageEx" func="yes">
@@ -2992,7 +2992,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakePolyTouchMessage</code></summary>
+  <summary><code>MakePolyTouchMessage</code></summary>
 
 ```xml
 <KeyWord name="MakePolyTouchMessage" func="yes">
@@ -3005,7 +3005,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakePolyTouchMessageEx</code></summary>
+  <summary><code>MakePolyTouchMessageEx</code></summary>
 
 ```xml
 <KeyWord name="MakePolyTouchMessageEx" func="yes">
@@ -3019,7 +3019,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeProgramChangeMessage</code></summary>
+  <summary><code>MakeProgramChangeMessage</code></summary>
 
 ```xml
 <KeyWord name="MakeProgramChangeMessage" func="yes">
@@ -3031,7 +3031,7 @@
 </details>
 
 <details>
-  <summary>+<code>MakeProgramChangeMessageEx</code></summary>
+  <summary><code>MakeProgramChangeMessageEx</code></summary>
 
 ```xml
 <KeyWord name="MakeProgramChangeMessageEx" func="yes">
@@ -3044,7 +3044,7 @@
 </details>
 
 <details>
-  <summary>+<code>MapValueToDiscreteString</code></summary>
+  <summary><code>MapValueToDiscreteString</code></summary>
 
 ```xml
 <KeyWord name="MapValueToDiscreteString" func="yes">
@@ -3057,7 +3057,7 @@
 </details>
 
 <details>
-  <summary>+<code>MapWidgetToPlugin</code></summary>
+  <summary><code>MapWidgetToPlugin</code></summary>
 
 ```xml
 <KeyWord name="MapWidgetToPlugin" func="yes">
@@ -3071,7 +3071,7 @@
 </details>
 
 <details>
-  <summary>+<code>Max</code></summary>
+  <summary><code>Max</code></summary>
 
 ```xml
 <KeyWord name="Max" func="yes">
@@ -3084,7 +3084,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiInDeviceExists</code></summary>
+  <summary><code>MidiInDeviceExists</code></summary>
 
 ```xml
 <KeyWord name="MidiInDeviceExists" func="yes">
@@ -3096,7 +3096,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiOutDeviceExists</code></summary>
+  <summary><code>MidiOutDeviceExists</code></summary>
 
 ```xml
 <KeyWord name="MidiOutDeviceExists" func="yes">
@@ -3108,7 +3108,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_CollectEventsNow</code></summary>
+  <summary><code>MidiSequence_CollectEventsNow</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_CollectEventsNow" func="yes">
@@ -3120,7 +3120,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_EndOfSong</code></summary>
+  <summary><code>MidiSequence_EndOfSong</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_EndOfSong" func="yes">
@@ -3132,7 +3132,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_FingerTap</code></summary>
+  <summary><code>MidiSequence_FingerTap</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_FingerTap" func="yes">
@@ -3147,7 +3147,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_FollowGlobalTranspose</code></summary>
+  <summary><code>MidiSequence_FollowGlobalTranspose</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_FollowGlobalTranspose" func="yes">
@@ -3161,7 +3161,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_GetCurrentBar</code></summary>
+  <summary><code>MidiSequence_GetCurrentBar</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_GetCurrentBar" func="yes">
@@ -3173,7 +3173,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_GetCurrentBeat</code></summary>
+  <summary><code>MidiSequence_GetCurrentBeat</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_GetCurrentBeat" func="yes">
@@ -3185,7 +3185,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_GetCurrentEvents</code></summary>
+  <summary><code>MidiSequence_GetCurrentEvents</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_GetCurrentEvents" func="yes">
@@ -3198,7 +3198,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_GetCurrentTick</code></summary>
+  <summary><code>MidiSequence_GetCurrentTick</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_GetCurrentTick" func="yes">
@@ -3210,7 +3210,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_GetResolution</code></summary>
+  <summary><code>MidiSequence_GetResolution</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_GetResolution" func="yes">
@@ -3222,7 +3222,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_GetSongLength</code></summary>
+  <summary><code>MidiSequence_GetSongLength</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_GetSongLength" func="yes">
@@ -3234,7 +3234,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_GetTrackCount</code></summary>
+  <summary><code>MidiSequence_GetTrackCount</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_GetTrackCount" func="yes">
@@ -3246,7 +3246,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_LoadMidiFile</code></summary>
+  <summary><code>MidiSequence_LoadMidiFile</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_LoadMidiFile" func="yes">
@@ -3259,7 +3259,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_LoadStandardMidiFile</code></summary>
+  <summary><code>MidiSequence_LoadStandardMidiFile</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_LoadStandardMidiFile" func="yes">
@@ -3272,7 +3272,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_MapOutputChannel</code></summary>
+  <summary><code>MidiSequence_MapOutputChannel</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_MapOutputChannel" func="yes">
@@ -3286,7 +3286,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_Quantize</code></summary>
+  <summary><code>MidiSequence_Quantize</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_Quantize" func="yes">
@@ -3299,7 +3299,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_ResetToStart</code></summary>
+  <summary><code>MidiSequence_ResetToStart</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_ResetToStart" func="yes">
@@ -3311,7 +3311,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiSequence_ScriptletFingerTap</code></summary>
+  <summary><code>MidiSequence_ScriptletFingerTap</code></summary>
 
 ```xml
 <KeyWord name="MidiSequence_ScriptletFingerTap" func="yes">
@@ -3326,7 +3326,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiToParam</code></summary>
+  <summary><code>MidiToParam</code></summary>
 
 ```xml
 <KeyWord name="MidiToParam" func="yes">
@@ -3338,7 +3338,7 @@
 </details>
 
 <details>
-  <summary>+<code>MidiToParamEx</code></summary>
+  <summary><code>MidiToParamEx</code></summary>
 
 ```xml
 <KeyWord name="MidiToParamEx" func="yes">
@@ -3354,7 +3354,7 @@
 </details>
 
 <details>
-  <summary>+<code>Min</code></summary>
+  <summary><code>Min</code></summary>
 
 ```xml
 <KeyWord name="Min" func="yes">
@@ -3367,7 +3367,7 @@
 </details>
 
 <details>
-  <summary>+<code>MinimizeOrRestoreGPWindow</code></summary>
+  <summary><code>MinimizeOrRestoreGPWindow</code></summary>
 
 ```xml
 <KeyWord name="MinimizeOrRestoreGPWindow" func="yes">
@@ -3379,7 +3379,7 @@
 </details>
 
 <details>
-  <summary>+<code>ModifierKeys</code></summary>
+  <summary><code>ModifierKeys</code></summary>
 
 ```xml
 <KeyWord name="ModifierKeys" func="yes">
@@ -3389,7 +3389,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_Clear</code></summary>
+  <summary><code>MultiChannelNoteTracker_Clear</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_Clear" func="yes">
@@ -3402,7 +3402,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_GetHeldNotes</code></summary>
+  <summary><code>MultiChannelNoteTracker_GetHeldNotes</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_GetHeldNotes" func="yes">
@@ -3415,7 +3415,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_GetSpecificNoteOnCount</code></summary>
+  <summary><code>MultiChannelNoteTracker_GetSpecificNoteOnCount</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_GetSpecificNoteOnCount" func="yes">
@@ -3429,7 +3429,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_GotMidiMessage</code></summary>
+  <summary><code>MultiChannelNoteTracker_GotMidiMessage</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_GotMidiMessage" func="yes">
@@ -3442,7 +3442,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_GotNote</code></summary>
+  <summary><code>MultiChannelNoteTracker_GotNote</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_GotNote" func="yes">
@@ -3455,7 +3455,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_GotNoteOff</code></summary>
+  <summary><code>MultiChannelNoteTracker_GotNoteOff</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_GotNoteOff" func="yes">
@@ -3469,7 +3469,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_GotNoteOn</code></summary>
+  <summary><code>MultiChannelNoteTracker_GotNoteOn</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_GotNoteOn" func="yes">
@@ -3483,7 +3483,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_IsNoteOffPending</code></summary>
+  <summary><code>MultiChannelNoteTracker_IsNoteOffPending</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_IsNoteOffPending" func="yes">
@@ -3497,7 +3497,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_NoteOnCount</code></summary>
+  <summary><code>MultiChannelNoteTracker_NoteOnCount</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_NoteOnCount" func="yes">
@@ -3510,7 +3510,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_StopAllPendingNotes</code></summary>
+  <summary><code>MultiChannelNoteTracker_StopAllPendingNotes</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_StopAllPendingNotes" func="yes">
@@ -3523,7 +3523,7 @@
 </details>
 
 <details>
-  <summary>+<code>MultiChannelNoteTracker_StopAllPendingNotes</code></summary>
+  <summary><code>MultiChannelNoteTracker_StopAllPendingNotes</code></summary>
 
 ```xml
 <KeyWord name="MultiChannelNoteTracker_StopAllPendingNotes" func="yes">
@@ -3535,7 +3535,7 @@
 </details>
 
 <details>
-  <summary>+<code>Next</code></summary>
+  <summary><code>Next</code></summary>
 
 ```xml
 <KeyWord name="Next" func="yes">
@@ -3545,7 +3545,7 @@
 </details>
 
 <details>
-  <summary>+<code>NextRackspace</code></summary>
+  <summary><code>NextRackspace</code></summary>
 
 ```xml
 <KeyWord name="NextRackspace" func="yes">
@@ -3555,7 +3555,7 @@
 </details>
 
 <details>
-  <summary>+<code>NextSong</code></summary>
+  <summary><code>NextSong</code></summary>
 
 ```xml
 <KeyWord name="NextSong" func="yes">
@@ -3565,7 +3565,7 @@
 </details>
 
 <details>
-  <summary>+<code>NextVariation</code></summary>
+  <summary><code>NextVariation</code></summary>
 
 ```xml
 <KeyWord name="NextVariation" func="yes">
@@ -3575,7 +3575,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteMapper_CreateScale</code></summary>
+  <summary><code>NoteMapper_CreateScale</code></summary>
 
 ```xml
 <KeyWord name="NoteMapper_CreateScale" func="yes">
@@ -3589,7 +3589,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteMapper_GetMappedNotes</code></summary>
+  <summary><code>NoteMapper_GetMappedNotes</code></summary>
 
 ```xml
 <KeyWord name="NoteMapper_GetMappedNotes" func="yes">
@@ -3602,7 +3602,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteMapper_MapNote</code></summary>
+  <summary><code>NoteMapper_MapNote</code></summary>
 
 ```xml
 <KeyWord name="NoteMapper_MapNote" func="yes">
@@ -3616,7 +3616,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteMapper_MapNoteToChord</code></summary>
+  <summary><code>NoteMapper_MapNoteToChord</code></summary>
 
 ```xml
 <KeyWord name="NoteMapper_MapNoteToChord" func="yes">
@@ -3630,7 +3630,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteMapper_MapNotes</code></summary>
+  <summary><code>NoteMapper_MapNotes</code></summary>
 
 ```xml
 <KeyWord name="NoteMapper_MapNotes" func="yes">
@@ -3644,7 +3644,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteMapper_Reset</code></summary>
+  <summary><code>NoteMapper_Reset</code></summary>
 
 ```xml
 <KeyWord name="NoteMapper_Reset" func="yes">
@@ -3656,7 +3656,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteNameToNoteNumber</code></summary>
+  <summary><code>NoteNameToNoteNumber</code></summary>
 
 ```xml
 <KeyWord name="NoteNameToNoteNumber" func="yes">
@@ -3668,7 +3668,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteNumberToNoteName</code></summary>
+  <summary><code>NoteNumberToNoteName</code></summary>
 
 ```xml
 <KeyWord name="NoteNumberToNoteName" func="yes">
@@ -3680,7 +3680,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteOnCount</code></summary>
+  <summary><code>NoteOnCount</code></summary>
 
 ```xml
 <KeyWord name="NoteOnCount" func="yes">
@@ -3692,7 +3692,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_Clear</code></summary>
+  <summary><code>NoteTracker_Clear</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_Clear" func="yes">
@@ -3704,7 +3704,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_GetHeldNotes</code></summary>
+  <summary><code>NoteTracker_GetHeldNotes</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_GetHeldNotes" func="yes">
@@ -3716,7 +3716,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_GetSpecificNoteOnCount</code></summary>
+  <summary><code>NoteTracker_GetSpecificNoteOnCount</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_GetSpecificNoteOnCount" func="yes">
@@ -3729,7 +3729,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_GotNote</code></summary>
+  <summary><code>NoteTracker_GotNote</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_GotNote" func="yes">
@@ -3742,7 +3742,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_GotNoteOff</code></summary>
+  <summary><code>NoteTracker_GotNoteOff</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_GotNoteOff" func="yes">
@@ -3755,7 +3755,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_GotNoteOn</code></summary>
+  <summary><code>NoteTracker_GotNoteOn</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_GotNoteOn" func="yes">
@@ -3768,7 +3768,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_IsNoteOffPending</code></summary>
+  <summary><code>NoteTracker_IsNoteOffPending</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_IsNoteOffPending" func="yes">
@@ -3781,7 +3781,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_NoteOnCount</code></summary>
+  <summary><code>NoteTracker_NoteOnCount</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_NoteOnCount" func="yes">
@@ -3793,7 +3793,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_StopAllPendingNotes</code></summary>
+  <summary><code>NoteTracker_StopAllPendingNotes</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_StopAllPendingNotes" func="yes">
@@ -3806,7 +3806,7 @@
 </details>
 
 <details>
-  <summary>+<code>NoteTracker_StopAllPendingNotes</code></summary>
+  <summary><code>NoteTracker_StopAllPendingNotes</code></summary>
 
 ```xml
 <KeyWord name="NoteTracker_StopAllPendingNotes" func="yes">
@@ -3818,7 +3818,7 @@
 </details>
 
 <details>
-  <summary>+<code>Notify</code></summary>
+  <summary><code>Notify</code></summary>
 
 ```xml
 <KeyWord name="Notify" func="yes">
@@ -3830,7 +3830,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_AppendDoubleArg</code></summary>
+  <summary><code>OSC_AppendDoubleArg</code></summary>
 
 ```xml
 <KeyWord name="OSC_AppendDoubleArg" func="yes">
@@ -3843,7 +3843,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_AppendIntArg</code></summary>
+  <summary><code>OSC_AppendIntArg</code></summary>
 
 ```xml
 <KeyWord name="OSC_AppendIntArg" func="yes">
@@ -3856,7 +3856,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_AppendStringArg</code></summary>
+  <summary><code>OSC_AppendStringArg</code></summary>
 
 ```xml
 <KeyWord name="OSC_AppendStringArg" func="yes">
@@ -3869,7 +3869,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_ArgCount</code></summary>
+  <summary><code>OSC_ArgCount</code></summary>
 
 ```xml
 <KeyWord name="OSC_ArgCount" func="yes">
@@ -3881,7 +3881,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_ClearArgs</code></summary>
+  <summary><code>OSC_ClearArgs</code></summary>
 
 ```xml
 <KeyWord name="OSC_ClearArgs" func="yes">
@@ -3893,7 +3893,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_Enabled</code></summary>
+  <summary><code>OSC_Enabled</code></summary>
 
 ```xml
 <KeyWord name="OSC_Enabled" func="yes">
@@ -3903,7 +3903,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_GetArgAsDouble</code></summary>
+  <summary><code>OSC_GetArgAsDouble</code></summary>
 
 ```xml
 <KeyWord name="OSC_GetArgAsDouble" func="yes">
@@ -3916,7 +3916,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_GetArgAsInteger</code></summary>
+  <summary><code>OSC_GetArgAsInteger</code></summary>
 
 ```xml
 <KeyWord name="OSC_GetArgAsInteger" func="yes">
@@ -3929,7 +3929,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_GetArgAsString</code></summary>
+  <summary><code>OSC_GetArgAsString</code></summary>
 
 ```xml
 <KeyWord name="OSC_GetArgAsString" func="yes">
@@ -3942,7 +3942,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_GetGPListeningPort</code></summary>
+  <summary><code>OSC_GetGPListeningPort</code></summary>
 
 ```xml
 <KeyWord name="OSC_GetGPListeningPort" func="yes">
@@ -3952,7 +3952,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_GetIPAddressFromTargetName</code></summary>
+  <summary><code>OSC_GetIPAddressFromTargetName</code></summary>
 
 ```xml
 <KeyWord name="OSC_GetIPAddressFromTargetName" func="yes">
@@ -3964,7 +3964,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_GetPortNumberFromTargetName</code></summary>
+  <summary><code>OSC_GetPortNumberFromTargetName</code></summary>
 
 ```xml
 <KeyWord name="OSC_GetPortNumberFromTargetName" func="yes">
@@ -3976,7 +3976,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_GetTargetNames</code></summary>
+  <summary><code>OSC_GetTargetNames</code></summary>
 
 ```xml
 <KeyWord name="OSC_GetTargetNames" func="yes">
@@ -3986,7 +3986,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_Send</code></summary>
+  <summary><code>OSC_Send</code></summary>
 
 ```xml
 <KeyWord name="OSC_Send" func="yes">
@@ -3998,7 +3998,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendCommand</code></summary>
+  <summary><code>OSC_SendCommand</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendCommand" func="yes">
@@ -4010,7 +4010,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendCommandSpecific</code></summary>
+  <summary><code>OSC_SendCommandSpecific</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendCommandSpecific" func="yes">
@@ -4024,7 +4024,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendDouble</code></summary>
+  <summary><code>OSC_SendDouble</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendDouble" func="yes">
@@ -4037,7 +4037,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendDoubleSpecific</code></summary>
+  <summary><code>OSC_SendDoubleSpecific</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendDoubleSpecific" func="yes">
@@ -4052,7 +4052,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendInteger</code></summary>
+  <summary><code>OSC_SendInteger</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendInteger" func="yes">
@@ -4065,7 +4065,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendIntegerSpecific</code></summary>
+  <summary><code>OSC_SendIntegerSpecific</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendIntegerSpecific" func="yes">
@@ -4080,7 +4080,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendSpecific</code></summary>
+  <summary><code>OSC_SendSpecific</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendSpecific" func="yes">
@@ -4094,7 +4094,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendString</code></summary>
+  <summary><code>OSC_SendString</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendString" func="yes">
@@ -4107,7 +4107,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SendStringSpecific</code></summary>
+  <summary><code>OSC_SendStringSpecific</code></summary>
 
 ```xml
 <KeyWord name="OSC_SendStringSpecific" func="yes">
@@ -4122,7 +4122,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_SetAddress</code></summary>
+  <summary><code>OSC_SetAddress</code></summary>
 
 ```xml
 <KeyWord name="OSC_SetAddress" func="yes">
@@ -4135,7 +4135,7 @@
 </details>
 
 <details>
-  <summary>+<code>OSC_TargetNameExists</code></summary>
+  <summary><code>OSC_TargetNameExists</code></summary>
 
 ```xml
 <KeyWord name="OSC_TargetNameExists" func="yes">
@@ -4147,7 +4147,7 @@
 </details>
 
 <details>
-  <summary>+<code>OpenLogWindow</code></summary>
+  <summary><code>OpenLogWindow</code></summary>
 
 ```xml
 <KeyWord name="OpenLogWindow" func="yes">
@@ -4157,7 +4157,7 @@
 </details>
 
 <details>
-  <summary>+<code>OpenPlugin</code></summary>
+  <summary><code>OpenPlugin</code></summary>
 
 ```xml
 <KeyWord name="OpenPlugin" func="yes">
@@ -4169,7 +4169,7 @@
 </details>
 
 <details>
-  <summary>+<code>OpenScriptWindow</code></summary>
+  <summary><code>OpenScriptWindow</code></summary>
 
 ```xml
 <KeyWord name="OpenScriptWindow" func="yes">
@@ -4179,7 +4179,7 @@
 </details>
 
 <details>
-  <summary>+<code>OverrideParameterText</code></summary>
+  <summary><code>OverrideParameterText</code></summary>
 
 ```xml
 <KeyWord name="OverrideParameterText" func="yes">
@@ -4192,7 +4192,7 @@
 </details>
 
 <details>
-  <summary>+<code>Panic</code></summary>
+  <summary><code>Panic</code></summary>
 
 ```xml
 <KeyWord name="Panic" func="yes">
@@ -4202,7 +4202,7 @@
 </details>
 
 <details>
-  <summary>+<code>ParamToMidi</code></summary>
+  <summary><code>ParamToMidi</code></summary>
 
 ```xml
 <KeyWord name="ParamToMidi" func="yes">
@@ -4214,7 +4214,7 @@
 </details>
 
 <details>
-  <summary>+<code>ParamToMidiEx</code></summary>
+  <summary><code>ParamToMidiEx</code></summary>
 
 ```xml
 <KeyWord name="ParamToMidiEx" func="yes">
@@ -4230,7 +4230,7 @@
 </details>
 
 <details>
-  <summary>+<code>ParseCSVString</code></summary>
+  <summary><code>ParseCSVString</code></summary>
 
 ```xml
 <KeyWord name="ParseCSVString" func="yes">
@@ -4242,7 +4242,7 @@
 </details>
 
 <details>
-  <summary>+<code>PlayNote</code></summary>
+  <summary><code>PlayNote</code></summary>
 
 ```xml
 <KeyWord name="PlayNote" func="yes">
@@ -4259,7 +4259,7 @@
 </details>
 
 <details>
-  <summary>+<code>PlayNote</code></summary>
+  <summary><code>PlayNote</code></summary>
 
 ```xml
 <KeyWord name="PlayNote" func="yes">
@@ -4275,7 +4275,7 @@
 </details>
 
 <details>
-  <summary>+<code>PlayNotes</code></summary>
+  <summary><code>PlayNotes</code></summary>
 
 ```xml
 <KeyWord name="PlayNotes" func="yes">
@@ -4292,7 +4292,7 @@
 </details>
 
 <details>
-  <summary>+<code>PlayNotes</code></summary>
+  <summary><code>PlayNotes</code></summary>
 
 ```xml
 <KeyWord name="PlayNotes" func="yes">
@@ -4308,7 +4308,7 @@
 </details>
 
 <details>
-  <summary>+<code>Power</code></summary>
+  <summary><code>Power</code></summary>
 
 ```xml
 <KeyWord name="Power" func="yes">
@@ -4321,7 +4321,7 @@
 </details>
 
 <details>
-  <summary>+<code>PrevSong</code></summary>
+  <summary><code>PrevSong</code></summary>
 
 ```xml
 <KeyWord name="PrevSong" func="yes">
@@ -4331,7 +4331,7 @@
 </details>
 
 <details>
-  <summary>+<code>Previous</code></summary>
+  <summary><code>Previous</code></summary>
 
 ```xml
 <KeyWord name="Previous" func="yes">
@@ -4341,7 +4341,7 @@
 </details>
 
 <details>
-  <summary>+<code>PreviousRackspace</code></summary>
+  <summary><code>PreviousRackspace</code></summary>
 
 ```xml
 <KeyWord name="PreviousRackspace" func="yes">
@@ -4351,7 +4351,7 @@
 </details>
 
 <details>
-  <summary>+<code>PreviousVariation</code></summary>
+  <summary><code>PreviousVariation</code></summary>
 
 ```xml
 <KeyWord name="PreviousVariation" func="yes">
@@ -4361,7 +4361,7 @@
 </details>
 
 <details>
-  <summary>+<code>Print</code></summary>
+  <summary><code>Print</code></summary>
 
 ```xml
 <KeyWord name="Print" func="yes">
@@ -4373,7 +4373,7 @@
 </details>
 
 <details>
-  <summary>+<code>PromptToLoadGPUserPreset</code></summary>
+  <summary><code>PromptToLoadGPUserPreset</code></summary>
 
 ```xml
 <KeyWord name="PromptToLoadGPUserPreset" func="yes">
@@ -4385,7 +4385,7 @@
 </details>
 
 <details>
-  <summary>+<code>PromptToSaveGPUserPreset</code></summary>
+  <summary><code>PromptToSaveGPUserPreset</code></summary>
 
 ```xml
 <KeyWord name="PromptToSaveGPUserPreset" func="yes">
@@ -4397,7 +4397,7 @@
 </details>
 
 <details>
-  <summary>+<code>PushSnapshotToVariation</code></summary>
+  <summary><code>PushSnapshotToVariation</code></summary>
 
 ```xml
 <KeyWord name="PushSnapshotToVariation" func="yes">
@@ -4407,7 +4407,7 @@
 </details>
 
 <details>
-  <summary>+<code>QuickInsertPlugin</code></summary>
+  <summary><code>QuickInsertPlugin</code></summary>
 
 ```xml
 <KeyWord name="QuickInsertPlugin" func="yes">
@@ -4417,7 +4417,7 @@
 </details>
 
 <details>
-  <summary>+<code>QuickReplaceSelectedPlugin</code></summary>
+  <summary><code>QuickReplaceSelectedPlugin</code></summary>
 
 ```xml
 <KeyWord name="QuickReplaceSelectedPlugin" func="yes">
@@ -4427,7 +4427,7 @@
 </details>
 
 <details>
-  <summary>+<code>RGBToColor</code></summary>
+  <summary><code>RGBToColor</code></summary>
 
 ```xml
 <KeyWord name="RGBToColor" func="yes">
@@ -4442,7 +4442,7 @@
 </details>
 
 <details>
-  <summary>+<code>Random</code></summary>
+  <summary><code>Random</code></summary>
 
 ```xml
 <KeyWord name="Random" func="yes">
@@ -4452,7 +4452,7 @@
 </details>
 
 <details>
-  <summary>+<code>RandomRange</code></summary>
+  <summary><code>RandomRange</code></summary>
 
 ```xml
 <KeyWord name="RandomRange" func="yes">
@@ -4465,7 +4465,7 @@
 </details>
 
 <details>
-  <summary>+<code>RecordInputs</code></summary>
+  <summary><code>RecordInputs</code></summary>
 
 ```xml
 <KeyWord name="RecordInputs" func="yes">
@@ -4477,7 +4477,7 @@
 </details>
 
 <details>
-  <summary>+<code>RedrawWidgetCurve</code></summary>
+  <summary><code>RedrawWidgetCurve</code></summary>
 
 ```xml
 <KeyWord name="RedrawWidgetCurve" func="yes">
@@ -4489,7 +4489,7 @@
 </details>
 
 <details>
-  <summary>+<code>RefreshWidgetsMappedToPlugin</code></summary>
+  <summary><code>RefreshWidgetsMappedToPlugin</code></summary>
 
 ```xml
 <KeyWord name="RefreshWidgetsMappedToPlugin" func="yes">
@@ -4501,7 +4501,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReinterpretAsAfterTouch</code></summary>
+  <summary><code>ReinterpretAsAfterTouch</code></summary>
 
 ```xml
 <KeyWord name="ReinterpretAsAfterTouch" func="yes">
@@ -4514,7 +4514,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReinterpretAsControllerMessage</code></summary>
+  <summary><code>ReinterpretAsControllerMessage</code></summary>
 
 ```xml
 <KeyWord name="ReinterpretAsControllerMessage" func="yes">
@@ -4526,7 +4526,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReinterpretAsNoteOffMessage</code></summary>
+  <summary><code>ReinterpretAsNoteOffMessage</code></summary>
 
 ```xml
 <KeyWord name="ReinterpretAsNoteOffMessage" func="yes">
@@ -4538,7 +4538,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReinterpretAsNoteOnMessage</code></summary>
+  <summary><code>ReinterpretAsNoteOnMessage</code></summary>
 
 ```xml
 <KeyWord name="ReinterpretAsNoteOnMessage" func="yes">
@@ -4550,7 +4550,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReinterpretAsPitchBend</code></summary>
+  <summary><code>ReinterpretAsPitchBend</code></summary>
 
 ```xml
 <KeyWord name="ReinterpretAsPitchBend" func="yes">
@@ -4562,7 +4562,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReinterpretAsPolyTouchMessage</code></summary>
+  <summary><code>ReinterpretAsPolyTouchMessage</code></summary>
 
 ```xml
 <KeyWord name="ReinterpretAsPolyTouchMessage" func="yes">
@@ -4574,7 +4574,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReinterpretAsProgramChange</code></summary>
+  <summary><code>ReinterpretAsProgramChange</code></summary>
 
 ```xml
 <KeyWord name="ReinterpretAsProgramChange" func="yes">
@@ -4587,7 +4587,7 @@
 </details>
 
 <details>
-  <summary>+<code>RemoveChordInterval</code></summary>
+  <summary><code>RemoveChordInterval</code></summary>
 
 ```xml
 <KeyWord name="RemoveChordInterval" func="yes">
@@ -4600,7 +4600,7 @@
 </details>
 
 <details>
-  <summary>+<code>RemoveLast</code></summary>
+  <summary><code>RemoveLast</code></summary>
 
 ```xml
 <KeyWord name="RemoveLast" func="yes">
@@ -4612,7 +4612,7 @@
 </details>
 
 <details>
-  <summary>+<code>RemoveSelectedPlugin</code></summary>
+  <summary><code>RemoveSelectedPlugin</code></summary>
 
 ```xml
 <KeyWord name="RemoveSelectedPlugin" func="yes">
@@ -4622,7 +4622,7 @@
 </details>
 
 <details>
-  <summary>+<code>RenameSelectedPlugin</code></summary>
+  <summary><code>RenameSelectedPlugin</code></summary>
 
 ```xml
 <KeyWord name="RenameSelectedPlugin" func="yes">
@@ -4632,7 +4632,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReplacePlugin</code></summary>
+  <summary><code>ReplacePlugin</code></summary>
 
 ```xml
 <KeyWord name="ReplacePlugin" func="yes">
@@ -4646,7 +4646,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReplaceString</code></summary>
+  <summary><code>ReplaceString</code></summary>
 
 ```xml
 <KeyWord name="ReplaceString" func="yes">
@@ -4661,7 +4661,7 @@
 </details>
 
 <details>
-  <summary>+<code>ReplaceStringSection</code></summary>
+  <summary><code>ReplaceStringSection</code></summary>
 
 ```xml
 <KeyWord name="ReplaceStringSection" func="yes">
@@ -4676,7 +4676,7 @@
 </details>
 
 <details>
-  <summary>+<code>ResetWidgetValue</code></summary>
+  <summary><code>ResetWidgetValue</code></summary>
 
 ```xml
 <KeyWord name="ResetWidgetValue" func="yes">
@@ -4688,7 +4688,7 @@
 </details>
 
 <details>
-  <summary>+<code>ResyncWidget</code></summary>
+  <summary><code>ResyncWidget</code></summary>
 
 ```xml
 <KeyWord name="ResyncWidget" func="yes">
@@ -4700,7 +4700,7 @@
 </details>
 
 <details>
-  <summary>+<code>Reverse</code></summary>
+  <summary><code>Reverse</code></summary>
 
 ```xml
 <KeyWord name="Reverse" func="yes">
@@ -4712,7 +4712,7 @@
 </details>
 
 <details>
-  <summary>+<code>Round</code></summary>
+  <summary><code>Round</code></summary>
 
 ```xml
 <KeyWord name="Round" func="yes">
@@ -4724,7 +4724,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_ChangeValue</code></summary>
+  <summary><code>SM_ChangeValue</code></summary>
 
 ```xml
 <KeyWord name="SM_ChangeValue" func="yes">
@@ -4738,7 +4738,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_CreateSysex</code></summary>
+  <summary><code>SM_CreateSysex</code></summary>
 
 ```xml
 <KeyWord name="SM_CreateSysex" func="yes">
@@ -4751,7 +4751,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_CreateSysexFromString</code></summary>
+  <summary><code>SM_CreateSysexFromString</code></summary>
 
 ```xml
 <KeyWord name="SM_CreateSysexFromString" func="yes">
@@ -4764,7 +4764,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_GetByte</code></summary>
+  <summary><code>SM_GetByte</code></summary>
 
 ```xml
 <KeyWord name="SM_GetByte" func="yes">
@@ -4777,7 +4777,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_GetValue</code></summary>
+  <summary><code>SM_GetValue</code></summary>
 
 ```xml
 <KeyWord name="SM_GetValue" func="yes">
@@ -4790,7 +4790,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_GetValues</code></summary>
+  <summary><code>SM_GetValues</code></summary>
 
 ```xml
 <KeyWord name="SM_GetValues" func="yes">
@@ -4804,7 +4804,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_Length</code></summary>
+  <summary><code>SM_Length</code></summary>
 
 ```xml
 <KeyWord name="SM_Length" func="yes">
@@ -4816,7 +4816,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_Pretty</code></summary>
+  <summary><code>SM_Pretty</code></summary>
 
 ```xml
 <KeyWord name="SM_Pretty" func="yes">
@@ -4830,7 +4830,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_SendMidiIn</code></summary>
+  <summary><code>SM_SendMidiIn</code></summary>
 
 ```xml
 <KeyWord name="SM_SendMidiIn" func="yes">
@@ -4843,7 +4843,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_SendMidiOut</code></summary>
+  <summary><code>SM_SendMidiOut</code></summary>
 
 ```xml
 <KeyWord name="SM_SendMidiOut" func="yes">
@@ -4856,7 +4856,7 @@
 </details>
 
 <details>
-  <summary>+<code>SM_SendMidiOutNow</code></summary>
+  <summary><code>SM_SendMidiOutNow</code></summary>
 
 ```xml
 <KeyWord name="SM_SendMidiOutNow" func="yes">
@@ -4869,7 +4869,7 @@
 </details>
 
 <details>
-  <summary>+<code>SaveGPPreset</code></summary>
+  <summary><code>SaveGPPreset</code></summary>
 
 ```xml
 <KeyWord name="SaveGPPreset" func="yes">
@@ -4882,7 +4882,7 @@
 </details>
 
 <details>
-  <summary>+<code>SaveGigfile</code></summary>
+  <summary><code>SaveGigfile</code></summary>
 
 ```xml
 <KeyWord name="SaveGigfile" func="yes">
@@ -4892,7 +4892,7 @@
 </details>
 
 <details>
-  <summary>+<code>SaveStringToTextFile</code></summary>
+  <summary><code>SaveStringToTextFile</code></summary>
 
 ```xml
 <KeyWord name="SaveStringToTextFile" func="yes">
@@ -4905,7 +4905,7 @@
 </details>
 
 <details>
-  <summary>+<code>Scale</code></summary>
+  <summary><code>Scale</code></summary>
 
 ```xml
 <KeyWord name="Scale" func="yes">
@@ -4921,7 +4921,7 @@
 </details>
 
 <details>
-  <summary>+<code>ScaleInt</code></summary>
+  <summary><code>ScaleInt</code></summary>
 
 ```xml
 <KeyWord name="ScaleInt" func="yes">
@@ -4937,7 +4937,7 @@
 </details>
 
 <details>
-  <summary>+<code>ScaleRange</code></summary>
+  <summary><code>ScaleRange</code></summary>
 
 ```xml
 <KeyWord name="ScaleRange" func="yes">
@@ -4951,7 +4951,7 @@
 </details>
 
 <details>
-  <summary>+<code>ScaleRangeEx</code></summary>
+  <summary><code>ScaleRangeEx</code></summary>
 
 ```xml
 <KeyWord name="ScaleRangeEx" func="yes">
@@ -4967,7 +4967,7 @@
 </details>
 
 <details>
-  <summary>+<code>ScheduleMidiEvent</code></summary>
+  <summary><code>ScheduleMidiEvent</code></summary>
 
 ```xml
 <KeyWord name="ScheduleMidiEvent" func="yes">
@@ -4981,7 +4981,7 @@
 </details>
 
 <details>
-  <summary>+<code>ScrollFrontPanel</code></summary>
+  <summary><code>ScrollFrontPanel</code></summary>
 
 ```xml
 <KeyWord name="ScrollFrontPanel" func="yes">
@@ -4993,7 +4993,7 @@
 </details>
 
 <details>
-  <summary>+<code>ScrollRackspaces</code></summary>
+  <summary><code>ScrollRackspaces</code></summary>
 
 ```xml
 <KeyWord name="ScrollRackspaces" func="yes">
@@ -5005,7 +5005,7 @@
 </details>
 
 <details>
-  <summary>+<code>ScrollSetlist</code></summary>
+  <summary><code>ScrollSetlist</code></summary>
 
 ```xml
 <KeyWord name="ScrollSetlist" func="yes">
@@ -5017,7 +5017,7 @@
 </details>
 
 <details>
-  <summary>+<code>SelectPreset</code></summary>
+  <summary><code>SelectPreset</code></summary>
 
 ```xml
 <KeyWord name="SelectPreset" func="yes">
@@ -5030,7 +5030,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendLater</code></summary>
+  <summary><code>SendLater</code></summary>
 
 ```xml
 <KeyWord name="SendLater" func="yes">
@@ -5044,7 +5044,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendLater</code></summary>
+  <summary><code>SendLater</code></summary>
 
 ```xml
 <KeyWord name="SendLater" func="yes">
@@ -5057,7 +5057,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNoteMessageWithTranspositionsLater</code></summary>
+  <summary><code>SendNoteMessageWithTranspositionsLater</code></summary>
 
 ```xml
 <KeyWord name="SendNoteMessageWithTranspositionsLater" func="yes">
@@ -5072,7 +5072,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNoteMessageWithTranspositionsNow</code></summary>
+  <summary><code>SendNoteMessageWithTranspositionsNow</code></summary>
 
 ```xml
 <KeyWord name="SendNoteMessageWithTranspositionsNow" func="yes">
@@ -5086,7 +5086,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNoteMessagesLater</code></summary>
+  <summary><code>SendNoteMessagesLater</code></summary>
 
 ```xml
 <KeyWord name="SendNoteMessagesLater" func="yes">
@@ -5102,7 +5102,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNoteMessagesNow</code></summary>
+  <summary><code>SendNoteMessagesNow</code></summary>
 
 ```xml
 <KeyWord name="SendNoteMessagesNow" func="yes">
@@ -5117,7 +5117,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNotesNow</code></summary>
+  <summary><code>SendNotesNow</code></summary>
 
 ```xml
 <KeyWord name="SendNotesNow" func="yes">
@@ -5131,7 +5131,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNow</code></summary>
+  <summary><code>SendNow</code></summary>
 
 ```xml
 <KeyWord name="SendNow" func="yes">
@@ -5144,7 +5144,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNow</code></summary>
+  <summary><code>SendNow</code></summary>
 
 ```xml
 <KeyWord name="SendNow" func="yes">
@@ -5156,7 +5156,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNowExternal</code></summary>
+  <summary><code>SendNowExternal</code></summary>
 
 ```xml
 <KeyWord name="SendNowExternal" func="yes">
@@ -5169,7 +5169,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNowRespectingParameters</code></summary>
+  <summary><code>SendNowRespectingParameters</code></summary>
 
 ```xml
 <KeyWord name="SendNowRespectingParameters" func="yes">
@@ -5182,7 +5182,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendNowToMidiOutDevice</code></summary>
+  <summary><code>SendNowToMidiOutDevice</code></summary>
 
 ```xml
 <KeyWord name="SendNowToMidiOutDevice" func="yes">
@@ -5195,7 +5195,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendSysexExternal</code></summary>
+  <summary><code>SendSysexExternal</code></summary>
 
 ```xml
 <KeyWord name="SendSysexExternal" func="yes">
@@ -5208,7 +5208,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendSysexInternal</code></summary>
+  <summary><code>SendSysexInternal</code></summary>
 
 ```xml
 <KeyWord name="SendSysexInternal" func="yes">
@@ -5221,7 +5221,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendSysexInternalLater</code></summary>
+  <summary><code>SendSysexInternalLater</code></summary>
 
 ```xml
 <KeyWord name="SendSysexInternalLater" func="yes">
@@ -5235,7 +5235,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendSysexInternalNow</code></summary>
+  <summary><code>SendSysexInternalNow</code></summary>
 
 ```xml
 <KeyWord name="SendSysexInternalNow" func="yes">
@@ -5248,7 +5248,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendSysexNow</code></summary>
+  <summary><code>SendSysexNow</code></summary>
 
 ```xml
 <KeyWord name="SendSysexNow" func="yes">
@@ -5260,7 +5260,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendSysexNowToMidiOutDevice</code></summary>
+  <summary><code>SendSysexNowToMidiOutDevice</code></summary>
 
 ```xml
 <KeyWord name="SendSysexNowToMidiOutDevice" func="yes">
@@ -5273,7 +5273,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendWidgetToBack</code></summary>
+  <summary><code>SendWidgetToBack</code></summary>
 
 ```xml
 <KeyWord name="SendWidgetToBack" func="yes">
@@ -5285,7 +5285,7 @@
 </details>
 
 <details>
-  <summary>+<code>SendWidgetToFront</code></summary>
+  <summary><code>SendWidgetToFront</code></summary>
 
 ```xml
 <KeyWord name="SendWidgetToFront" func="yes">
@@ -5297,7 +5297,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetADSRAttackLevel</code></summary>
+  <summary><code>SetADSRAttackLevel</code></summary>
 
 ```xml
 <KeyWord name="SetADSRAttackLevel" func="yes">
@@ -5310,7 +5310,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetADSRAttackTime</code></summary>
+  <summary><code>SetADSRAttackTime</code></summary>
 
 ```xml
 <KeyWord name="SetADSRAttackTime" func="yes">
@@ -5323,7 +5323,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetADSRDecayTime</code></summary>
+  <summary><code>SetADSRDecayTime</code></summary>
 
 ```xml
 <KeyWord name="SetADSRDecayTime" func="yes">
@@ -5336,7 +5336,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetADSRReleaseTime</code></summary>
+  <summary><code>SetADSRReleaseTime</code></summary>
 
 ```xml
 <KeyWord name="SetADSRReleaseTime" func="yes">
@@ -5349,7 +5349,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetADSRSustainLevel</code></summary>
+  <summary><code>SetADSRSustainLevel</code></summary>
 
 ```xml
 <KeyWord name="SetADSRSustainLevel" func="yes">
@@ -5362,7 +5362,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetArtistName</code></summary>
+  <summary><code>SetArtistName</code></summary>
 
 ```xml
 <KeyWord name="SetArtistName" func="yes">
@@ -5375,7 +5375,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetBPM</code></summary>
+  <summary><code>SetBPM</code></summary>
 
 ```xml
 <KeyWord name="SetBPM" func="yes">
@@ -5387,7 +5387,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetDisplayMessage</code></summary>
+  <summary><code>SetDisplayMessage</code></summary>
 
 ```xml
 <KeyWord name="SetDisplayMessage" func="yes">
@@ -5399,7 +5399,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetEnvVariable</code></summary>
+  <summary><code>SetEnvVariable</code></summary>
 
 ```xml
 <KeyWord name="SetEnvVariable" func="yes">
@@ -5412,7 +5412,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetExternalWidgetHideOnPresentation</code></summary>
+  <summary><code>SetExternalWidgetHideOnPresentation</code></summary>
 
 ```xml
 <KeyWord name="SetExternalWidgetHideOnPresentation" func="yes">
@@ -5425,7 +5425,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetExternalWidgetLabel</code></summary>
+  <summary><code>SetExternalWidgetLabel</code></summary>
 
 ```xml
 <KeyWord name="SetExternalWidgetLabel" func="yes">
@@ -5438,7 +5438,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetExternalWidgetValue</code></summary>
+  <summary><code>SetExternalWidgetValue</code></summary>
 
 ```xml
 <KeyWord name="SetExternalWidgetValue" func="yes">
@@ -5451,7 +5451,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetExternalWidgetValueEx</code></summary>
+  <summary><code>SetExternalWidgetValueEx</code></summary>
 
 ```xml
 <KeyWord name="SetExternalWidgetValueEx" func="yes">
@@ -5464,7 +5464,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetGPWindowFullScreen</code></summary>
+  <summary><code>SetGPWindowFullScreen</code></summary>
 
 ```xml
 <KeyWord name="SetGPWindowFullScreen" func="yes">
@@ -5476,7 +5476,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetGPWindowKioskMode</code></summary>
+  <summary><code>SetGPWindowKioskMode</code></summary>
 
 ```xml
 <KeyWord name="SetGPWindowKioskMode" func="yes">
@@ -5488,7 +5488,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetGPWindowState</code></summary>
+  <summary><code>SetGPWindowState</code></summary>
 
 ```xml
 <KeyWord name="SetGPWindowState" func="yes">
@@ -5500,7 +5500,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetGeneratorCoarseness</code></summary>
+  <summary><code>SetGeneratorCoarseness</code></summary>
 
 ```xml
 <KeyWord name="SetGeneratorCoarseness" func="yes">
@@ -5513,7 +5513,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetGeneratorFrequency</code></summary>
+  <summary><code>SetGeneratorFrequency</code></summary>
 
 ```xml
 <KeyWord name="SetGeneratorFrequency" func="yes">
@@ -5526,7 +5526,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetGeneratorLength</code></summary>
+  <summary><code>SetGeneratorLength</code></summary>
 
 ```xml
 <KeyWord name="SetGeneratorLength" func="yes">
@@ -5539,7 +5539,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetGeneratorOneShot</code></summary>
+  <summary><code>SetGeneratorOneShot</code></summary>
 
 ```xml
 <KeyWord name="SetGeneratorOneShot" func="yes">
@@ -5552,7 +5552,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetGlobalTranspose</code></summary>
+  <summary><code>SetGlobalTranspose</code></summary>
 
 ```xml
 <KeyWord name="SetGlobalTranspose" func="yes">
@@ -5564,7 +5564,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetInfoMessage</code></summary>
+  <summary><code>SetInfoMessage</code></summary>
 
 ```xml
 <KeyWord name="SetInfoMessage" func="yes">
@@ -5576,7 +5576,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetLabelColor</code></summary>
+  <summary><code>SetLabelColor</code></summary>
 
 ```xml
 <KeyWord name="SetLabelColor" func="yes">
@@ -5589,7 +5589,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetMetronomeVolume</code></summary>
+  <summary><code>SetMetronomeVolume</code></summary>
 
 ```xml
 <KeyWord name="SetMetronomeVolume" func="yes">
@@ -5601,7 +5601,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetParameter</code></summary>
+  <summary><code>SetParameter</code></summary>
 
 ```xml
 <KeyWord name="SetParameter" func="yes">
@@ -5615,7 +5615,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetPluginBypassed</code></summary>
+  <summary><code>SetPluginBypassed</code></summary>
 
 ```xml
 <KeyWord name="SetPluginBypassed" func="yes">
@@ -5628,7 +5628,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetPluginCaption</code></summary>
+  <summary><code>SetPluginCaption</code></summary>
 
 ```xml
 <KeyWord name="SetPluginCaption" func="yes">
@@ -5641,7 +5641,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetPluginEditorXYPosition</code></summary>
+  <summary><code>SetPluginEditorXYPosition</code></summary>
 
 ```xml
 <KeyWord name="SetPluginEditorXYPosition" func="yes">
@@ -5655,7 +5655,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetSongInformation</code></summary>
+  <summary><code>SetSongInformation</code></summary>
 
 ```xml
 <KeyWord name="SetSongInformation" func="yes">
@@ -5674,7 +5674,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetSongName</code></summary>
+  <summary><code>SetSongName</code></summary>
 
 ```xml
 <KeyWord name="SetSongName" func="yes">
@@ -5687,7 +5687,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetSongPart</code></summary>
+  <summary><code>SetSongPart</code></summary>
 
 ```xml
 <KeyWord name="SetSongPart" func="yes">
@@ -5699,7 +5699,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetSongPartName</code></summary>
+  <summary><code>SetSongPartName</code></summary>
 
 ```xml
 <KeyWord name="SetSongPartName" func="yes">
@@ -5713,7 +5713,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetTimeSignatureDenominator</code></summary>
+  <summary><code>SetTimeSignatureDenominator</code></summary>
 
 ```xml
 <KeyWord name="SetTimeSignatureDenominator" func="yes">
@@ -5725,7 +5725,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetTimeSignatureNumerator</code></summary>
+  <summary><code>SetTimeSignatureNumerator</code></summary>
 
 ```xml
 <KeyWord name="SetTimeSignatureNumerator" func="yes">
@@ -5737,7 +5737,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetTimersRunning</code></summary>
+  <summary><code>SetTimersRunning</code></summary>
 
 ```xml
 <KeyWord name="SetTimersRunning" func="yes">
@@ -5749,7 +5749,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetVariation</code></summary>
+  <summary><code>SetVariation</code></summary>
 
 ```xml
 <KeyWord name="SetVariation" func="yes">
@@ -5761,7 +5761,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetVariationByName</code></summary>
+  <summary><code>SetVariationByName</code></summary>
 
 ```xml
 <KeyWord name="SetVariationByName" func="yes">
@@ -5773,7 +5773,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetBounds</code></summary>
+  <summary><code>SetWidgetBounds</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetBounds" func="yes">
@@ -5786,7 +5786,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetBoundsFromOtherWidget</code></summary>
+  <summary><code>SetWidgetBoundsFromOtherWidget</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetBoundsFromOtherWidget" func="yes">
@@ -5799,7 +5799,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetCurveValue</code></summary>
+  <summary><code>SetWidgetCurveValue</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetCurveValue" func="yes">
@@ -5813,7 +5813,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetFillColor</code></summary>
+  <summary><code>SetWidgetFillColor</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetFillColor" func="yes">
@@ -5826,7 +5826,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetHideOnPresentation</code></summary>
+  <summary><code>SetWidgetHideOnPresentation</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetHideOnPresentation" func="yes">
@@ -5839,7 +5839,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetLabel</code></summary>
+  <summary><code>SetWidgetLabel</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetLabel" func="yes">
@@ -5852,7 +5852,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetOutlineColor</code></summary>
+  <summary><code>SetWidgetOutlineColor</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetOutlineColor" func="yes">
@@ -5865,7 +5865,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetOutlineRoundness</code></summary>
+  <summary><code>SetWidgetOutlineRoundness</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetOutlineRoundness" func="yes">
@@ -5878,7 +5878,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetOutlineThickness</code></summary>
+  <summary><code>SetWidgetOutlineThickness</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetOutlineThickness" func="yes">
@@ -5891,7 +5891,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetResetValue</code></summary>
+  <summary><code>SetWidgetResetValue</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetResetValue" func="yes">
@@ -5904,7 +5904,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetValue</code></summary>
+  <summary><code>SetWidgetValue</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetValue" func="yes">
@@ -5917,7 +5917,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWidgetValueEx</code></summary>
+  <summary><code>SetWidgetValueEx</code></summary>
 
 ```xml
 <KeyWord name="SetWidgetValueEx" func="yes">
@@ -5930,7 +5930,7 @@
 </details>
 
 <details>
-  <summary>+<code>SetWindowTitle</code></summary>
+  <summary><code>SetWindowTitle</code></summary>
 
 ```xml
 <KeyWord name="SetWindowTitle" func="yes">
@@ -5942,7 +5942,7 @@
 </details>
 
 <details>
-  <summary>+<code>Shell</code></summary>
+  <summary><code>Shell</code></summary>
 
 ```xml
 <KeyWord name="Shell" func="yes">
@@ -5954,7 +5954,7 @@
 </details>
 
 <details>
-  <summary>+<code>ShellEx</code></summary>
+  <summary><code>ShellEx</code></summary>
 
 ```xml
 <KeyWord name="ShellEx" func="yes">
@@ -5966,7 +5966,7 @@
 </details>
 
 <details>
-  <summary>+<code>ShiftKeyDown</code></summary>
+  <summary><code>ShiftKeyDown</code></summary>
 
 ```xml
 <KeyWord name="ShiftKeyDown" func="yes">
@@ -5976,7 +5976,7 @@
 </details>
 
 <details>
-  <summary>+<code>ShowChordProWindow</code></summary>
+  <summary><code>ShowChordProWindow</code></summary>
 
 ```xml
 <KeyWord name="ShowChordProWindow" func="yes">
@@ -5988,7 +5988,7 @@
 </details>
 
 <details>
-  <summary>+<code>ShowEditorForSelectedPlugin</code></summary>
+  <summary><code>ShowEditorForSelectedPlugin</code></summary>
 
 ```xml
 <KeyWord name="ShowEditorForSelectedPlugin" func="yes">
@@ -5998,7 +5998,7 @@
 </details>
 
 <details>
-  <summary>+<code>ShowGlobalRackspace</code></summary>
+  <summary><code>ShowGlobalRackspace</code></summary>
 
 ```xml
 <KeyWord name="ShowGlobalRackspace" func="yes">
@@ -6010,7 +6010,7 @@
 </details>
 
 <details>
-  <summary>+<code>ShowRigManager</code></summary>
+  <summary><code>ShowRigManager</code></summary>
 
 ```xml
 <KeyWord name="ShowRigManager" func="yes">
@@ -6022,7 +6022,7 @@
 </details>
 
 <details>
-  <summary>+<code>Sign</code></summary>
+  <summary><code>Sign</code></summary>
 
 ```xml
 <KeyWord name="Sign" func="yes">
@@ -6034,7 +6034,7 @@
 </details>
 
 <details>
-  <summary>+<code>Sin</code></summary>
+  <summary><code>Sin</code></summary>
 
 ```xml
 <KeyWord name="Sin" func="yes">
@@ -6046,7 +6046,7 @@
 </details>
 
 <details>
-  <summary>+<code>Size</code></summary>
+  <summary><code>Size</code></summary>
 
 ```xml
 <KeyWord name="Size" func="yes">
@@ -6058,7 +6058,7 @@
 </details>
 
 <details>
-  <summary>+<code>Sleep</code></summary>
+  <summary><code>Sleep</code></summary>
 
 ```xml
 <KeyWord name="Sleep" func="yes">
@@ -6070,7 +6070,7 @@
 </details>
 
 <details>
-  <summary>+<code>SmallestDouble</code></summary>
+  <summary><code>SmallestDouble</code></summary>
 
 ```xml
 <KeyWord name="SmallestDouble" func="yes">
@@ -6082,7 +6082,7 @@
 </details>
 
 <details>
-  <summary>+<code>SmallestInt</code></summary>
+  <summary><code>SmallestInt</code></summary>
 
 ```xml
 <KeyWord name="SmallestInt" func="yes">
@@ -6094,7 +6094,7 @@
 </details>
 
 <details>
-  <summary>+<code>SongMoveDown</code></summary>
+  <summary><code>SongMoveDown</code></summary>
 
 ```xml
 <KeyWord name="SongMoveDown" func="yes">
@@ -6104,7 +6104,7 @@
 </details>
 
 <details>
-  <summary>+<code>SongMoveUp</code></summary>
+  <summary><code>SongMoveUp</code></summary>
 
 ```xml
 <KeyWord name="SongMoveUp" func="yes">
@@ -6114,7 +6114,7 @@
 </details>
 
 <details>
-  <summary>+<code>SongNextPart</code></summary>
+  <summary><code>SongNextPart</code></summary>
 
 ```xml
 <KeyWord name="SongNextPart" func="yes">
@@ -6124,7 +6124,7 @@
 </details>
 
 <details>
-  <summary>+<code>SongPrevPart</code></summary>
+  <summary><code>SongPrevPart</code></summary>
 
 ```xml
 <KeyWord name="SongPrevPart" func="yes">
@@ -6134,7 +6134,7 @@
 </details>
 
 <details>
-  <summary>+<code>Sort</code></summary>
+  <summary><code>Sort</code></summary>
 
 ```xml
 <KeyWord name="Sort" func="yes">
@@ -6147,7 +6147,7 @@
 </details>
 
 <details>
-  <summary>+<code>Sqrt</code></summary>
+  <summary><code>Sqrt</code></summary>
 
 ```xml
 <KeyWord name="Sqrt" func="yes">
@@ -6159,7 +6159,7 @@
 </details>
 
 <details>
-  <summary>+<code>StartAttackPhase</code></summary>
+  <summary><code>StartAttackPhase</code></summary>
 
 ```xml
 <KeyWord name="StartAttackPhase" func="yes">
@@ -6171,7 +6171,7 @@
 </details>
 
 <details>
-  <summary>+<code>StartRecording</code></summary>
+  <summary><code>StartRecording</code></summary>
 
 ```xml
 <KeyWord name="StartRecording" func="yes">
@@ -6181,7 +6181,7 @@
 </details>
 
 <details>
-  <summary>+<code>StartReleasePhase</code></summary>
+  <summary><code>StartReleasePhase</code></summary>
 
 ```xml
 <KeyWord name="StartReleasePhase" func="yes">
@@ -6193,7 +6193,7 @@
 </details>
 
 <details>
-  <summary>+<code>StopAllPendingNotes</code></summary>
+  <summary><code>StopAllPendingNotes</code></summary>
 
 ```xml
 <KeyWord name="StopAllPendingNotes" func="yes">
@@ -6206,7 +6206,7 @@
 </details>
 
 <details>
-  <summary>+<code>StopAllPendingNotes</code></summary>
+  <summary><code>StopAllPendingNotes</code></summary>
 
 ```xml
 <KeyWord name="StopAllPendingNotes" func="yes">
@@ -6218,7 +6218,7 @@
 </details>
 
 <details>
-  <summary>+<code>StopOneShotRamp</code></summary>
+  <summary><code>StopOneShotRamp</code></summary>
 
 ```xml
 <KeyWord name="StopOneShotRamp" func="yes">
@@ -6230,7 +6230,7 @@
 </details>
 
 <details>
-  <summary>+<code>StopRecording</code></summary>
+  <summary><code>StopRecording</code></summary>
 
 ```xml
 <KeyWord name="StopRecording" func="yes">
@@ -6240,7 +6240,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringAfterFirstOccurence</code></summary>
+  <summary><code>StringAfterFirstOccurence</code></summary>
 
 ```xml
 <KeyWord name="StringAfterFirstOccurence" func="yes">
@@ -6255,7 +6255,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringAfterFirstOccurrence</code></summary>
+  <summary><code>StringAfterFirstOccurrence</code></summary>
 
 ```xml
 <KeyWord name="StringAfterFirstOccurrence" func="yes">
@@ -6270,7 +6270,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringAfterLastOccurence</code></summary>
+  <summary><code>StringAfterLastOccurence</code></summary>
 
 ```xml
 <KeyWord name="StringAfterLastOccurence" func="yes">
@@ -6285,7 +6285,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringAfterLastOccurrence</code></summary>
+  <summary><code>StringAfterLastOccurrence</code></summary>
 
 ```xml
 <KeyWord name="StringAfterLastOccurrence" func="yes">
@@ -6300,7 +6300,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringToBool</code></summary>
+  <summary><code>StringToBool</code></summary>
 
 ```xml
 <KeyWord name="StringToBool" func="yes">
@@ -6312,7 +6312,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringToDouble</code></summary>
+  <summary><code>StringToDouble</code></summary>
 
 ```xml
 <KeyWord name="StringToDouble" func="yes">
@@ -6324,7 +6324,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringToHex</code></summary>
+  <summary><code>StringToHex</code></summary>
 
 ```xml
 <KeyWord name="StringToHex" func="yes">
@@ -6336,7 +6336,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringToHexString</code></summary>
+  <summary><code>StringToHexString</code></summary>
 
 ```xml
 <KeyWord name="StringToHexString" func="yes">
@@ -6348,7 +6348,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringToInt</code></summary>
+  <summary><code>StringToInt</code></summary>
 
 ```xml
 <KeyWord name="StringToInt" func="yes">
@@ -6360,7 +6360,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringUpToFirstOccurence</code></summary>
+  <summary><code>StringUpToFirstOccurence</code></summary>
 
 ```xml
 <KeyWord name="StringUpToFirstOccurence" func="yes">
@@ -6375,7 +6375,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringUpToFirstOccurrence</code></summary>
+  <summary><code>StringUpToFirstOccurrence</code></summary>
 
 ```xml
 <KeyWord name="StringUpToFirstOccurrence" func="yes">
@@ -6390,7 +6390,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringUpToLastOccurence</code></summary>
+  <summary><code>StringUpToLastOccurence</code></summary>
 
 ```xml
 <KeyWord name="StringUpToLastOccurence" func="yes">
@@ -6405,7 +6405,7 @@
 </details>
 
 <details>
-  <summary>+<code>StringUpToLastOccurrence</code></summary>
+  <summary><code>StringUpToLastOccurrence</code></summary>
 
 ```xml
 <KeyWord name="StringUpToLastOccurrence" func="yes">
@@ -6420,7 +6420,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToNextRack</code></summary>
+  <summary><code>SwitchToNextRack</code></summary>
 
 ```xml
 <KeyWord name="SwitchToNextRack" func="yes">
@@ -6430,7 +6430,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToNextVariation</code></summary>
+  <summary><code>SwitchToNextVariation</code></summary>
 
 ```xml
 <KeyWord name="SwitchToNextVariation" func="yes">
@@ -6440,7 +6440,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToPanelView</code></summary>
+  <summary><code>SwitchToPanelView</code></summary>
 
 ```xml
 <KeyWord name="SwitchToPanelView" func="yes">
@@ -6450,7 +6450,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToPreset</code></summary>
+  <summary><code>SwitchToPreset</code></summary>
 
 ```xml
 <KeyWord name="SwitchToPreset" func="yes">
@@ -6462,7 +6462,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToPrevRack</code></summary>
+  <summary><code>SwitchToPrevRack</code></summary>
 
 ```xml
 <KeyWord name="SwitchToPrevRack" func="yes">
@@ -6472,7 +6472,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToPrevVariation</code></summary>
+  <summary><code>SwitchToPrevVariation</code></summary>
 
 ```xml
 <KeyWord name="SwitchToPrevVariation" func="yes">
@@ -6482,7 +6482,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToProgramNumber</code></summary>
+  <summary><code>SwitchToProgramNumber</code></summary>
 
 ```xml
 <KeyWord name="SwitchToProgramNumber" func="yes">
@@ -6495,7 +6495,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToProgramNumberEx</code></summary>
+  <summary><code>SwitchToProgramNumberEx</code></summary>
 
 ```xml
 <KeyWord name="SwitchToProgramNumberEx" func="yes">
@@ -6509,7 +6509,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToRack</code></summary>
+  <summary><code>SwitchToRack</code></summary>
 
 ```xml
 <KeyWord name="SwitchToRack" func="yes">
@@ -6522,7 +6522,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToRackspace</code></summary>
+  <summary><code>SwitchToRackspace</code></summary>
 
 ```xml
 <KeyWord name="SwitchToRackspace" func="yes">
@@ -6535,7 +6535,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToRackspaceAndVariationByNames</code></summary>
+  <summary><code>SwitchToRackspaceAndVariationByNames</code></summary>
 
 ```xml
 <KeyWord name="SwitchToRackspaceAndVariationByNames" func="yes">
@@ -6548,7 +6548,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToRackspaceByName</code></summary>
+  <summary><code>SwitchToRackspaceByName</code></summary>
 
 ```xml
 <KeyWord name="SwitchToRackspaceByName" func="yes">
@@ -6561,7 +6561,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToSetlistByIndex</code></summary>
+  <summary><code>SwitchToSetlistByIndex</code></summary>
 
 ```xml
 <KeyWord name="SwitchToSetlistByIndex" func="yes">
@@ -6573,7 +6573,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToSetlistByName</code></summary>
+  <summary><code>SwitchToSetlistByName</code></summary>
 
 ```xml
 <KeyWord name="SwitchToSetlistByName" func="yes">
@@ -6585,7 +6585,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToSetlistView</code></summary>
+  <summary><code>SwitchToSetlistView</code></summary>
 
 ```xml
 <KeyWord name="SwitchToSetlistView" func="yes">
@@ -6595,7 +6595,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToSongByIndex</code></summary>
+  <summary><code>SwitchToSongByIndex</code></summary>
 
 ```xml
 <KeyWord name="SwitchToSongByIndex" func="yes">
@@ -6608,7 +6608,7 @@
 </details>
 
 <details>
-  <summary>+<code>SwitchToWiringView</code></summary>
+  <summary><code>SwitchToWiringView</code></summary>
 
 ```xml
 <KeyWord name="SwitchToWiringView" func="yes">
@@ -6618,7 +6618,7 @@
 </details>
 
 <details>
-  <summary>+<code>TakeSongPartSnapshot</code></summary>
+  <summary><code>TakeSongPartSnapshot</code></summary>
 
 ```xml
 <KeyWord name="TakeSongPartSnapshot" func="yes">
@@ -6628,7 +6628,7 @@
 </details>
 
 <details>
-  <summary>+<code>Tan</code></summary>
+  <summary><code>Tan</code></summary>
 
 ```xml
 <KeyWord name="Tan" func="yes">
@@ -6640,7 +6640,7 @@
 </details>
 
 <details>
-  <summary>+<code>Tap</code></summary>
+  <summary><code>Tap</code></summary>
 
 ```xml
 <KeyWord name="Tap" func="yes">
@@ -6650,7 +6650,7 @@
 </details>
 
 <details>
-  <summary>+<code>TestSomething</code></summary>
+  <summary><code>TestSomething</code></summary>
 
 ```xml
 <KeyWord name="TestSomething" func="yes">
@@ -6664,7 +6664,7 @@
 </details>
 
 <details>
-  <summary>+<code>ThresholdDetector_Detect</code></summary>
+  <summary><code>ThresholdDetector_Detect</code></summary>
 
 ```xml
 <KeyWord name="ThresholdDetector_Detect" func="yes">
@@ -6677,7 +6677,7 @@
 </details>
 
 <details>
-  <summary>+<code>ThresholdDetector_Setup</code></summary>
+  <summary><code>ThresholdDetector_Setup</code></summary>
 
 ```xml
 <KeyWord name="ThresholdDetector_Setup" func="yes">
@@ -6692,7 +6692,7 @@
 </details>
 
 <details>
-  <summary>+<code>TimeNow</code></summary>
+  <summary><code>TimeNow</code></summary>
 
 ```xml
 <KeyWord name="TimeNow" func="yes">
@@ -6702,7 +6702,7 @@
 </details>
 
 <details>
-  <summary>+<code>TimeSinceStartup</code></summary>
+  <summary><code>TimeSinceStartup</code></summary>
 
 ```xml
 <KeyWord name="TimeSinceStartup" func="yes">
@@ -6712,7 +6712,7 @@
 </details>
 
 <details>
-  <summary>+<code>TimeStringToDouble</code></summary>
+  <summary><code>TimeStringToDouble</code></summary>
 
 ```xml
 <KeyWord name="TimeStringToDouble" func="yes">
@@ -6724,7 +6724,7 @@
 </details>
 
 <details>
-  <summary>+<code>ToLowercase</code></summary>
+  <summary><code>ToLowercase</code></summary>
 
 ```xml
 <KeyWord name="ToLowercase" func="yes">
@@ -6736,7 +6736,7 @@
 </details>
 
 <details>
-  <summary>+<code>ToUppercase</code></summary>
+  <summary><code>ToUppercase</code></summary>
 
 ```xml
 <KeyWord name="ToUppercase" func="yes">
@@ -6748,7 +6748,7 @@
 </details>
 
 <details>
-  <summary>+<code>ToggleTunerVisible</code></summary>
+  <summary><code>ToggleTunerVisible</code></summary>
 
 ```xml
 <KeyWord name="ToggleTunerVisible" func="yes">
@@ -6758,7 +6758,7 @@
 </details>
 
 <details>
-  <summary>+<code>Transpose</code></summary>
+  <summary><code>Transpose</code></summary>
 
 ```xml
 <KeyWord name="Transpose" func="yes">
@@ -6771,7 +6771,7 @@
 </details>
 
 <details>
-  <summary>+<code>TriggerOneShotRamp</code></summary>
+  <summary><code>TriggerOneShotRamp</code></summary>
 
 ```xml
 <KeyWord name="TriggerOneShotRamp" func="yes">
@@ -6785,7 +6785,7 @@
 </details>
 
 <details>
-  <summary>+<code>TrimString</code></summary>
+  <summary><code>TrimString</code></summary>
 
 ```xml
 <KeyWord name="TrimString" func="yes">
@@ -6797,7 +6797,7 @@
 </details>
 
 <details>
-  <summary>+<code>UpdateRackspaceBPM</code></summary>
+  <summary><code>UpdateRackspaceBPM</code></summary>
 
 ```xml
 <KeyWord name="UpdateRackspaceBPM" func="yes">
@@ -6809,7 +6809,7 @@
 </details>
 
 <details>
-  <summary>+<code>WithCCNumber</code></summary>
+  <summary><code>WithCCNumber</code></summary>
 
 ```xml
 <KeyWord name="WithCCNumber" func="yes">
@@ -6822,7 +6822,7 @@
 </details>
 
 <details>
-  <summary>+<code>WithCCValue</code></summary>
+  <summary><code>WithCCValue</code></summary>
 
 ```xml
 <KeyWord name="WithCCValue" func="yes">
@@ -6835,7 +6835,7 @@
 </details>
 
 <details>
-  <summary>+<code>WithChannel</code></summary>
+  <summary><code>WithChannel</code></summary>
 
 ```xml
 <KeyWord name="WithChannel" func="yes">
@@ -6848,7 +6848,7 @@
 </details>
 
 <details>
-  <summary>+<code>WithNoteNumber</code></summary>
+  <summary><code>WithNoteNumber</code></summary>
 
 ```xml
 <KeyWord name="WithNoteNumber" func="yes">
@@ -6861,7 +6861,7 @@
 </details>
 
 <details>
-  <summary>+<code>WithNoteNumberAndVelocity</code></summary>
+  <summary><code>WithNoteNumberAndVelocity</code></summary>
 
 ```xml
 <KeyWord name="WithNoteNumberAndVelocity" func="yes">
@@ -6875,7 +6875,7 @@
 </details>
 
 <details>
-  <summary>+<code>WithProgramChangeNumber</code></summary>
+  <summary><code>WithProgramChangeNumber</code></summary>
 
 ```xml
 <KeyWord name="WithProgramChangeNumber" func="yes">
@@ -6888,7 +6888,7 @@
 </details>
 
 <details>
-  <summary>+<code>WithTranspose</code></summary>
+  <summary><code>WithTranspose</code></summary>
 
 ```xml
 <KeyWord name="WithTranspose" func="yes">
@@ -6901,7 +6901,7 @@
 </details>
 
 <details>
-  <summary>+<code>WithVelocity</code></summary>
+  <summary><code>WithVelocity</code></summary>
 
 ```xml
 <KeyWord name="WithVelocity" func="yes">
@@ -6914,7 +6914,7 @@
 </details>
 
 <details>
-  <summary>+<code>iMax</code></summary>
+  <summary><code>iMax</code></summary>
 
 ```xml
 <KeyWord name="iMax" func="yes">
@@ -6926,7 +6926,7 @@
 </details>
 
 <details>
-  <summary>+<code>iMin</code></summary>
+  <summary><code>iMin</code></summary>
 
 ```xml
 <KeyWord name="iMin" func="yes">
