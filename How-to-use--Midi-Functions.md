@@ -15,3 +15,34 @@ Funzioni che elaborano l'oggetto NoteMessage per leggere il contenuto
 </KeyWord>
 ```
 </details> 
+
+GetVelocity
+GetReleaseVelocity
+
+
+Funzioni che costruiscono un oggetto tipo oteMessage
+
+Transpose   
+MakeNoteMessage   
+MakeNoteMessageEx   
+MakeNoteOffMessage   
+MakeNoteOffMessageEx   
+ReinterpretAsNoteOffMessage   
+ReinterpretAsNoteOnMessage  
+WithNoteNumber  
+WithNoteNumberAndVelocity  
+WithTranspose  
+WithVelocity  
+
+Una volta costruito un oggetto NoteMessage  o MidiMessage ci sono altre funzioni che permettono l'invio sui diversi blocchi MIDI a seconda   
+del contesto 
+
+SendNow   
+SendLater  
+SendNowToMidiOutDevice    
+
+
+In questo esempio nello script del rackspace inseriamo un codice per intercettare le  NoteMessage  ed elaborare il contenuto  con altre funzioni  
+specifiche come  GetNoteNumber , GetVelocity .  
+Se inseriamo gli eventi a livello di workspace , bisognerà  inserire una funzione di Send altrimenti il   messaggio verrà bloccato 
+
