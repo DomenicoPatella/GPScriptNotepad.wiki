@@ -1,6 +1,0 @@
-GetCurrentProgramChangeOrBankNumber : Returns the PC MSB or LSB of the current varation or song part defined by itemNumber 0 1 2 respectively
-Declaration: function GetCurrentProgramChangeOrBankNumber (itemNumber : integer) returns Integer
-Category: Rackspaces
-Parameters
-itemNumber : integer
-returns Integer
