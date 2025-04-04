@@ -155,7 +155,10 @@ del contesto
 In questo esempio nello script del rackspace inseriamo un codice per intercettare le  NoteMessage  ed elaborare il contenuto  con altre funzioni  
 specifiche come  `GetNoteNumber` , `GetVelocity`  
 
-Se inseriamo gli eventi a livello di workspace , bisognerà  inserire una funzione di Send altrimenti il   messaggio verrà bloccato 
+>💡 **Tip:**  
+> Se inseriamo gli eventi a livello di workspace , bisognerà  inserire una funzione di Send altrimenti il   messaggio non verrà inviato  
+> nel rackspace corrente
+
 
 
 ```
