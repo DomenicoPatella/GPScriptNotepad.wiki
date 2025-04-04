@@ -1,3 +1,5 @@
+[Official link ](https://gigperformer.com/docs_5_0/SystemFunctionList.html)
+
 <details>
   <summary><code>ACos</code></summary>
 
