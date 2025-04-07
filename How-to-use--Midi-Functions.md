@@ -57,14 +57,117 @@ Funzioni che costruiscono un oggetto tipo `NoteMessage`
 ```
 </details>
 
-MakeNoteMessage   
-MakeNoteMessageEx   
-MakeNoteOffMessage   
-MakeNoteOffMessageEx   
+<details>
+  <summary><code>MakeNoteMessage</code></summary>
+
+```xml
+<KeyWord name="MakeNoteMessage" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a Note MIDI message with the specified note number and velocity. The MIDI channel is 1">
+      <Param name="number : int" />
+      <Param name="velocity : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>MakeNoteMessageEx</code></summary>
+
+```xml
+<KeyWord name="MakeNoteMessageEx" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a Note MIDI message with the specified note number and velocity and MIDI channel">
+      <Param name="number : int" />
+      <Param name="velocity : int" />
+      <Param name="channel : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>MakeNoteOffMessage</code></summary>
+
+```xml
+<KeyWord name="MakeNoteOffMessage" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a NoteOff MIDI message with the specified note number and release. The MIDI channel is 1">
+      <Param name="number : int" />
+      <Param name="release : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>MakeNoteOffMessageEx</code></summary>
+
+```xml
+<KeyWord name="MakeNoteOffMessageEx" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a NoteOff MIDI message with the specified note number and release and MIDI channel">
+      <Param name="number : int" />
+      <Param name="release : int" />
+      <Param name="channel : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
 ReinterpretAsNoteOffMessage   
-ReinterpretAsNoteOnMessage  
+ReinterpretAsNoteOnMessage 
+
+<details>
+  <summary><code>ReinterpretAsNoteOffMessage</code></summary>
+
+```xml
+<KeyWord name="ReinterpretAsNoteOffMessage" func="yes">
+    <Overload retVal="NoteMessage" descr="Reinterpret an arbitrary MIDI message - you need to know what you are doing">
+      <Param name="m : MidiMessage" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>ReinterpretAsNoteOnMessage</code></summary>
+
+```xml
+<KeyWord name="ReinterpretAsNoteOnMessage" func="yes">
+    <Overload retVal="NoteMessage" descr="Reinterpret an arbitrary MIDI message - you need to know what you are doing">
+      <Param name="m : MidiMessage" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+ 
 WithNoteNumber  
-WithNoteNumberAndVelocity  
+WithNoteNumberAndVelocity 
+
+<details>
+  <summary><code>WithNoteNumber</code></summary>
+
+```xml
+<KeyWord name="WithNoteNumber" func="yes">
+    <Overload retVal="NoteMessage" descr="Changes the note number of a NoteMessage MIDI event">
+      <Param name="m : NoteMessage" />
+      <Param name="number : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>WithNoteNumberAndVelocity</code></summary>
+
+```xml
+<KeyWord name="WithNoteNumberAndVelocity" func="yes">
+    <Overload retVal="NoteMessage" descr="Changes the note number and the velocity value of a NoteMessage MIDI event. Setting to 0 will make the message be a NoteOff">
+      <Param name="m : NoteMessage" />
+      <Param name="n : int" />
+      <Param name="v : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+ 
 WithTranspose  
 WithVelocity  
 
