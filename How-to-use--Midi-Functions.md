@@ -71,8 +71,6 @@ WithVelocity
 Una volta costruito un oggetto NoteMessage  o MidiMessage ci sono altre funzioni che permettono l'invio sui diversi blocchi MIDI a seconda   
 del contesto 
 
-/details>
-
 <details>
   <summary><code>SendNow</code></summary>
 
