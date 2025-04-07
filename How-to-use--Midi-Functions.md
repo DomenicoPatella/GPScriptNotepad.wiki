@@ -191,3 +191,52 @@ On NoteEvent(m : NoteMessage) from KeyboardIn
 End
 
 ```
+
+
+![NoteEvent](https://github.com/user-attachments/assets/3fa74bb3-7fc5-4142-89a4-a0ea33866c14)
+
+
+`NoteMessage` ha due eventi specifici che vengono elaborati quando la nota viene premuta o rilasciata 
+
+
+
+```
+/******************************************************
+//
+// Rackspace Script 
+// 
+******************************************************/
+var KeyboardIn: MidiInBlock
+
+Initialization
+	
+	Print("Rackspace script ")
+	
+End
+
+On NoteOnEvent(m : NoteMessage) from KeyboardIn
+	var 
+	note : int 
+	vel : int
+	
+	note= GetNoteNumber(m) //return a note number 
+	vel = GetVelocity(m)  //return a velocity [0..127] 
+	Print ("Note On->" + note + " Vel On->" + vel)
+	
+End
+
+
+On NoteOffEvent(m : NoteMessage) from KeyboardIn
+	var 
+	note : int 
+	vel : int
+	rel : int
+	
+	note= GetNoteNumber(m) //return a note number 
+	rel = GetReleaseVelocity(m)  //return the release velocity [0..127]
+	Print ("Note Off->" + note + " Release Vel->" + rel)
+	
+End	
+
+```
+	
