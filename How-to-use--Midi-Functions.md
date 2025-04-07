@@ -196,7 +196,7 @@ End
 ![NoteEvent](https://github.com/user-attachments/assets/3fa74bb3-7fc5-4142-89a4-a0ea33866c14)
 
 
-`NoteMessage` ha due eventi specifici che vengono elaborati quando la nota viene premuta o rilasciata 
+`NoteMessage` ha due eventi specifici che vengono elaborati quando la nota viene premuta 'NoteOnEvent'   o rilasciata  `NoteOffEvent`
 
 
 
