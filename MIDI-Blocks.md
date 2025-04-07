@@ -1,4 +1,3 @@
-#  MIDI Blocks 
 MIDI Blocks represent our interface with the hardware controller 
 
 In general, all blocks (Internal Plugins) to be used within scripts must have an alias (handle).

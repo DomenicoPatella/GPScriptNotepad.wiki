@@ -1,8 +1,10 @@
-Ci sono varie funzioni che consento di leggere informazioni MIDI  ,modificare e  creare nuovi messaggi e di inviarli all'interno del programma stesso oppure verso l'esterno.All'interno delle system functions troviamo una sezione di metodi specifice per ogni tipo di mesaggio ricevuto
+Ci sono varie funzioni che consento di leggere informazioni MIDI ,modificare e  creare nuovi messaggi e di inviarli all'interno del programma stesso   oppure verso l'esterno.  
+All'interno delle system functions troviamo una sezione di metodi specifici per ogni tipo di messaggio ricevuto  
 
-Per il messaggio NoteMessage abbiamo due categorie di funzioni 
 
-Funzioni che elaborano l'oggetto NoteMessage per leggere il contenuto
+Per il messaggio `NoteMessage` abbiamo due categorie di funzioni 
+
+* Funzioni che elaborano l'oggetto NoteMessage per leggere il contenuto
 
 <details>
   <summary><code>GetNoteNumber</code></summary>
@@ -42,7 +44,7 @@ Funzioni che elaborano l'oggetto NoteMessage per leggere il contenuto
 
 
 
-Funzioni che costruiscono un oggetto tipo `NoteMessage`
+* Funzioni che costruiscono un oggetto tipo `NoteMessage`
 
 <details>
   <summary><code>Transpose</code></summary>
@@ -57,21 +59,148 @@ Funzioni che costruiscono un oggetto tipo `NoteMessage`
 ```
 </details>
 
-MakeNoteMessage   
-MakeNoteMessageEx   
-MakeNoteOffMessage   
-MakeNoteOffMessageEx   
-ReinterpretAsNoteOffMessage   
-ReinterpretAsNoteOnMessage  
-WithNoteNumber  
-WithNoteNumberAndVelocity  
-WithTranspose  
-WithVelocity  
+
+<details>
+  <summary><code>MakeNoteMessage</code></summary>
+
+```xml
+<KeyWord name="MakeNoteMessage" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a Note MIDI message with the specified note number and velocity. The MIDI channel is 1">
+      <Param name="number : int" />
+      <Param name="velocity : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>MakeNoteMessageEx</code></summary>
+
+```xml
+<KeyWord name="MakeNoteMessageEx" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a Note MIDI message with the specified note number and velocity and MIDI channel">
+      <Param name="number : int" />
+      <Param name="velocity : int" />
+      <Param name="channel : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>MakeNoteOffMessage</code></summary>
+
+```xml
+<KeyWord name="MakeNoteOffMessage" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a NoteOff MIDI message with the specified note number and release. The MIDI channel is 1">
+      <Param name="number : int" />
+      <Param name="release : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>MakeNoteOffMessageEx</code></summary>
+
+```xml
+<KeyWord name="MakeNoteOffMessageEx" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a NoteOff MIDI message with the specified note number and release and MIDI channel">
+      <Param name="number : int" />
+      <Param name="release : int" />
+      <Param name="channel : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+
+
+<details>
+  <summary><code>ReinterpretAsNoteOffMessage</code></summary>
+
+```xml
+<KeyWord name="ReinterpretAsNoteOffMessage" func="yes">
+    <Overload retVal="NoteMessage" descr="Reinterpret an arbitrary MIDI message - you need to know what you are doing">
+      <Param name="m : MidiMessage" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>ReinterpretAsNoteOnMessage</code></summary>
+
+```xml
+<KeyWord name="ReinterpretAsNoteOnMessage" func="yes">
+    <Overload retVal="NoteMessage" descr="Reinterpret an arbitrary MIDI message - you need to know what you are doing">
+      <Param name="m : MidiMessage" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+ 
+Le funzioni WithNote.. sono simili a MakeNoteMessage , la differenza è che in questo caso hanno come parametro della funzione  
+un oggetto NoteMessage esistente e lo restituiscono modificato. Questo è utile nel caso stiamo elaborando all'interno in un evento    
+NoteEvent dove viene passato come parametro l'oggetto NoteMessage  
+
+
+
+<details>
+  <summary><code>WithNoteNumber</code></summary>
+
+```xml
+<KeyWord name="WithNoteNumber" func="yes">
+    <Overload retVal="NoteMessage" descr="Changes the note number of a NoteMessage MIDI event">
+      <Param name="m : NoteMessage" />
+      <Param name="number : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>WithNoteNumberAndVelocity</code></summary>
+
+```xml
+<KeyWord name="WithNoteNumberAndVelocity" func="yes">
+    <Overload retVal="NoteMessage" descr="Changes the note number and the velocity value of a NoteMessage MIDI event. Setting to 0 will make the message be a NoteOff">
+      <Param name="m : NoteMessage" />
+      <Param name="n : int" />
+      <Param name="v : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+ 
+<details>
+  <summary><code>WithTranspose</code></summary>
+
+```xml
+<KeyWord name="WithTranspose" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a note that has been transposed chromatically by the number of steps">
+      <Param name="m : NoteMessage" />
+      <Param name="steps : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>WithVelocity</code></summary>
+
+```xml
+<KeyWord name="WithVelocity" func="yes">
+    <Overload retVal="NoteMessage" descr="Changes the velocity value of a NoteMessage MIDI event. Setting to 0 will make the message be a NoteOff">
+      <Param name="m : NoteMessage" />
+      <Param name="v : int" />
+    </Overload>
+  </KeyWord>
+```
+</details> 
 
 Una volta costruito un oggetto NoteMessage  o MidiMessage ci sono altre funzioni che permettono l'invio sui diversi blocchi MIDI a seconda   
 del contesto 
-
-/details>
 
 <details>
   <summary><code>SendNow</code></summary>
@@ -152,7 +281,7 @@ del contesto
 </details>
 
 
-In questo esempio nello script del rackspace inseriamo un codice per intercettare le  NoteMessage  ed elaborare il contenuto  con altre funzioni  
+In questo esempio nello script del rackspace inseriamo un codice per intercettare  `NoteMessage`  ed elaborare il contenuto  con altre funzioni  
 specifiche come  `GetNoteNumber` , `GetVelocity`  
 
 >💡 **Tip:**  
@@ -193,3 +322,52 @@ On NoteEvent(m : NoteMessage) from KeyboardIn
 End
 
 ```
+
+
+![NoteEvent](https://github.com/user-attachments/assets/3fa74bb3-7fc5-4142-89a4-a0ea33866c14)
+
+
+`NoteMessage` ha due eventi specifici che vengono elaborati quando la nota viene premuta `NoteOnEvent` o rilasciata `NoteOffEvent`
+
+
+
+```
+/******************************************************
+//
+// Rackspace Script 
+// 
+******************************************************/
+var KeyboardIn: MidiInBlock
+
+Initialization
+	
+	Print("Rackspace script ")
+	
+End
+
+On NoteOnEvent(m : NoteMessage) from KeyboardIn
+	var 
+	note : int 
+	vel : int
+	
+	note= GetNoteNumber(m) //return a note number 
+	vel = GetVelocity(m)  //return a velocity [0..127] 
+	Print ("Note On->" + note + " Vel On->" + vel)
+	
+End
+
+
+On NoteOffEvent(m : NoteMessage) from KeyboardIn
+	var 
+	note : int 
+	vel : int
+	rel : int
+	
+	note= GetNoteNumber(m) //return a note number 
+	rel = GetReleaseVelocity(m)  //return the release velocity [0..127]
+	Print ("Note Off->" + note + " Release Vel->" + rel)
+	
+End	
+
+```
+	
