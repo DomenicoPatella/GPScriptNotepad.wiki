@@ -49,7 +49,7 @@ Scriptlet | Rackspace |  
 ##  Gig Script
 This script operates at a higher level , can intercept all system events , and it can eventually redirect or filter the flow of MIDI / SYSEX /OSC messages coming to the program.
 The GiG File script cannot access widgets or plugins that are present in the  Rackspace  
-An important concept to understand is that if callback functions are inserted on MIDI events in this context , the message will no longer be forwarded in the underlying scripts 
+**An important concept to understand is that if callback functions are inserted on MIDI events in this context , the message will no longer be forwarded in the underlying scripts** 
 
 Priority order 
 1. Level GiG script 
@@ -79,10 +79,10 @@ _Similar to rackspace script, you can associate a song script with individual so
 
 ## Scriptlet
 
-Gig Performer allows you to create your own plugins to perform specialized MIDI processing. You can define parameters that can be controlled by rackspace widgets, respond to incoming MIDI events, process them and pass them on. Scriptlets are inserted into the wiring view just like any other plugin. Double-clicking on a Scriptlet block will open its plugin editor (just like any other plugin) from where you can see any scriptlet parameters you have defined. Click on the Edit Script icon (the first icon in that plugin editor window) to open the scriptlet's editor window.
-Be aware however that there are some important differences between scriptlet and other scripts since scriptlets are essentially custom developed plugins that live in Gig Performer's wiring view just like any other plugin and receive MIDI Messages directly through their MIDI input port. In particular, this means that a) callbacks do not reference MIDI In blocks and b) the functions used for sending out MIDI messages (SendNow, SendLater, etc) do not require a MIDI In block as their first parameter.
+_Gig Performer allows you to create your own plugins to perform specialized MIDI processing. You can define parameters that can be controlled by rackspace widgets, respond to incoming MIDI events, process them and pass them on. Scriptlets are inserted into the wiring view just like any other plugin. Double-clicking on a Scriptlet block will open its plugin editor (just like any other plugin) from where you can see any scriptlet parameters you have defined. Click on the Edit Script icon (the first icon in that plugin editor window) to open the scriptlet's editor window.
+Be aware however that there are some important differences between scriptlet and other scripts since scriptlets are essentially custom developed plugins that live in Gig Performer's wiring view just like any other plugin and receive MIDI Messages directly through their MIDI input port. In particular, this means that a) callbacks do not reference MIDI In blocks and b) the functions used for sending out MIDI messages (SendNow, SendLater, etc) do not require a MIDI In block as their first parameter._
 
-Da <https://gigperformer.com/docs_5_0/LanguageManual/different-kinds-of-scripts.html> 
+<https://gigperformer.com/docs_5_0/LanguageManual/different-kinds-of-scripts.html> 
 
 
 
