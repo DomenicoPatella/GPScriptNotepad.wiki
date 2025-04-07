@@ -141,8 +141,9 @@ Per il messaggio `NoteMessage` abbiamo due categorie di funzioni
 </details>
  
 Le funzioni WithNote.. sono simili a MakeNoteMessage , la differenza è che in questo caso hanno come parametro della funzione  
-un oggetto NoteMessage esistente e lo restituiscono modificato.  Questo è utile nel caso stiamo elaborando all'interno in un evento  
-NoteEvent dove viene passato come parametro l'oggetto NoteMessage
+un oggetto NoteMessage esistente e lo restituiscono modificato. Questo è utile nel caso stiamo elaborando all'interno in un evento    
+NoteEvent dove viene passato come parametro l'oggetto NoteMessage  
+
 
 
 <details>
