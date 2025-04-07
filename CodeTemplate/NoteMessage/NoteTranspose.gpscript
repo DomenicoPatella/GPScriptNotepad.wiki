@@ -47,16 +47,12 @@ On NoteEvent(m : NoteMessage) from KeyboardIn
 	SetWidgetLabel(wVel, vel) 
 	SetWidgetLabel(wRel, rel) 
 	
-	//SendNow ( KeyboardIn , m )
 	
 	// Catch note and transponse calculation
 	If bTranspose and not bTransposeDone Then
-	   //statements here
-	   iNoteTranspCatch  = 1
-	   octave= Ceiling (note/12 )
-	   iNoteTranspCatch = note -  (octave * 12 ) 
-	   
-	   bTransposeDone = true
+		octave= Ceiling (note/12 )
+		iNoteTranspCatch = note -  (octave * 12 ) 
+		bTransposeDone = true
 	end	
 	
 	
@@ -64,15 +60,16 @@ On NoteEvent(m : NoteMessage) from KeyboardIn
 		//statements here
 		iNoteTranspose= note + iNoteTranspCatch
 		SetWidgetValue(wLedTr,127 )
-		bTransposeDone = true;
 		Print( "Catch " + iNoteTranspCatch )
+		Notify( "Catch " + iNoteTranspCatch )
 		else
 		iNoteTranspose= note
 		SetWidgetValue(wLedTr,0 )
-	    iNoteTranspCatch = 0
-	    Print("Transpose false")
+		iNoteTranspCatch = 0
+		Print("Transpose false")
 	end
-    MyNoteMessage= MakeNoteMessage(iNoteTranspose , vel)
+	
+	MyNoteMessage= MakeNoteMessage(iNoteTranspose , vel)
 	SendNow ( KeyboardIn , MyNoteMessage )
 	SetWidgetLabel(wLabTr, NoteNumberToNoteName (iNoteTranspose))
 	SetWidgetLabel(wLabTrNum, iNoteTranspCatch )
@@ -97,6 +94,6 @@ On WidgetValueChanged(newValue : double) from  wbtnTrs
 	
 End
 
-	
-	
+
+
 
