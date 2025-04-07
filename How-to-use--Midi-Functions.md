@@ -1,8 +1,10 @@
-Ci sono varie funzioni che consento di leggere informazioni MIDI  ,modificare e  creare nuovi messaggi e di inviarli all'interno del programma stesso oppure verso l'esterno.All'interno delle system functions troviamo una sezione di metodi specifice per ogni tipo di mesaggio ricevuto
+Ci sono varie funzioni che consento di leggere informazioni MIDI ,modificare e  creare nuovi messaggi e di inviarli all'interno del programma stesso   oppure verso l'esterno.  
+All'interno delle system functions troviamo una sezione di metodi specifici per ogni tipo di messaggio ricevuto  
 
-Per il messaggio NoteMessage abbiamo due categorie di funzioni 
 
-Funzioni che elaborano l'oggetto NoteMessage per leggere il contenuto
+Per il messaggio `NoteMessage` abbiamo due categorie di funzioni 
+
+* Funzioni che elaborano l'oggetto NoteMessage per leggere il contenuto
 
 <details>
   <summary><code>GetNoteNumber</code></summary>
@@ -42,7 +44,7 @@ Funzioni che elaborano l'oggetto NoteMessage per leggere il contenuto
 
 
 
-Funzioni che costruiscono un oggetto tipo `NoteMessage`
+* Funzioni che costruiscono un oggetto tipo `NoteMessage`
 
 <details>
   <summary><code>Transpose</code></summary>
@@ -56,6 +58,7 @@ Funzioni che costruiscono un oggetto tipo `NoteMessage`
   </KeyWord>
 ```
 </details>
+
 
 <details>
   <summary><code>MakeNoteMessage</code></summary>
@@ -111,8 +114,7 @@ Funzioni che costruiscono un oggetto tipo `NoteMessage`
 ```
 </details>
 
-ReinterpretAsNoteOffMessage   
-ReinterpretAsNoteOnMessage 
+
 
 <details>
   <summary><code>ReinterpretAsNoteOffMessage</code></summary>
@@ -138,8 +140,10 @@ ReinterpretAsNoteOnMessage
 ```
 </details>
  
-WithNoteNumber  
-WithNoteNumberAndVelocity 
+Le funzioni WithNote.. sono simili a MakeNoteMessage , la differenza è che in questo caso hanno come parametro della funzione  
+un oggetto NoteMessage esistente e lo restituiscono modificato.  Questo è utile nel caso stiamo elaborando all'interno in un evento  
+NoteEvent dove viene passato come parametro l'oggetto NoteMessage
+
 
 <details>
   <summary><code>WithNoteNumber</code></summary>
@@ -168,8 +172,31 @@ WithNoteNumberAndVelocity
 ```
 </details>
  
-WithTranspose  
-WithVelocity  
+<details>
+  <summary><code>WithTranspose</code></summary>
+
+```xml
+<KeyWord name="WithTranspose" func="yes">
+    <Overload retVal="NoteMessage" descr="Returns a note that has been transposed chromatically by the number of steps">
+      <Param name="m : NoteMessage" />
+      <Param name="steps : int" />
+    </Overload>
+  </KeyWord>
+```
+</details>
+
+<details>
+  <summary><code>WithVelocity</code></summary>
+
+```xml
+<KeyWord name="WithVelocity" func="yes">
+    <Overload retVal="NoteMessage" descr="Changes the velocity value of a NoteMessage MIDI event. Setting to 0 will make the message be a NoteOff">
+      <Param name="m : NoteMessage" />
+      <Param name="v : int" />
+    </Overload>
+  </KeyWord>
+```
+</details> 
 
 Una volta costruito un oggetto NoteMessage  o MidiMessage ci sono altre funzioni che permettono l'invio sui diversi blocchi MIDI a seconda   
 del contesto 
@@ -253,7 +280,7 @@ del contesto
 </details>
 
 
-In questo esempio nello script del rackspace inseriamo un codice per intercettare le  NoteMessage  ed elaborare il contenuto  con altre funzioni  
+In questo esempio nello script del rackspace inseriamo un codice per intercettare  `NoteMessage`  ed elaborare il contenuto  con altre funzioni  
 specifiche come  `GetNoteNumber` , `GetVelocity`  
 
 >💡 **Tip:**  
@@ -299,7 +326,7 @@ End
 ![NoteEvent](https://github.com/user-attachments/assets/3fa74bb3-7fc5-4142-89a4-a0ea33866c14)
 
 
-`NoteMessage` ha due eventi specifici che vengono elaborati quando la nota viene premuta 'NoteOnEvent'   o rilasciata  `NoteOffEvent`
+`NoteMessage` ha due eventi specifici che vengono elaborati quando la nota viene premuta `NoteOnEvent` o rilasciata `NoteOffEvent`
 
 
 
