@@ -4,4 +4,5 @@
 * [Beat-Tempo-TimeLine](Beat-Tempo-TimeLine)
 * [Midi Blocks](MIDI-Blocks)
 * [How to use Midi Functions](How-to-use--Midi-Functions)
+* [Demo : Transponse note ](How-to-use--Midi-Functions)
 * [System Function List ](System-Function-list)
