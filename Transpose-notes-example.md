@@ -1,15 +1,8 @@
-In questo esempio vedremo come impostare un trasporto premendo una nota da una tastiera esterna
-Useremo alcuni widget per mostrare le note ed impostare il trasporto. Anche se non abbiamo ancora parlato delle  
-funzioni relative a questi oggetti sono disponibili metodi per intercettare il cambio di valore , e modificare alcune proprietà  
+In this example we will see how to set a transport by pressing a note from an external keyboard. We will use some widgets to show the notes and set the transport. Although we have not yet discussed the related functions for these widgets there are methods available to intercept the value change , and modify some properties
 
-Lo script verrà inserito a livello di rackspace locale 
-In questo esempio usiamo una tastiera simulata con TouchOSC che invierà la nota con messaggio midi tramite  TouchOSC Bridge che 
-rappresenta il nostro device collegato al  RigManager
+The script will be inserted at the local rackspace level. In this example we use a simulated keyboard with TouchOSC that will send the note with midi message via TouchOSC Bridge representing our device connected to the RigManager
 
-In un pannello del workspace posizioniamo dei widget che mostreranno la nota ricevuta
-Con il pulsante SET attiviamo la funzione transponse. Quando suoneremo una delle note sulla tastiera calcoleremo l'intervallo e 
-applicheremo il trasporto per il rackspace corrente
-
+In a panel of the workspace we place widgets that will show the received note. With the SET button we activate the transponse function. When we play one of the notes on the keyboard we will calculate the interval and apply the transport for the current rackspace
 
 
 ![image](https://github.com/user-attachments/assets/08a44688-72cd-4b0c-ad3e-7e7534c9a8b4)
@@ -54,14 +47,14 @@ TextLabel | wLabTrNum | Display value of the transposed range
 
 </html>
 
-Nel rackspace è presente anche il blocco `MidiOutBlock` che utilizzeremo per verificare il funzionamento del transpose
+In the rackspace there is also the `MidiOutBlock` which we will use to verify the operation of the transpose
 
 
 ![image](https://github.com/user-attachments/assets/00754f60-d16f-4969-83f2-458177812f7f)
 
 
-Vediamo in dettaglio il codice 
-Nella prima parte sono presenti le dichiarazioni delle variabili usate dallo script
+Let's look at the code in detail 
+In the first part are the declarations of the variables used by the script
 
 ```
 /******************************************************
@@ -93,10 +86,10 @@ Initialization
 	
 End
 ```
-Nella seconda parte vengono elaborati due eventi  NoteEvent  dove viene calcolato il transpose 
-WidgetValueChanged che serve per intercettare l'evento del pulsante ON/OFF
+In the second part, two NoteEvent events are processed where the transpose is calculated 
+`WidgetValueChanged`  is the function used  to intercept the ON/OFF button event.
 
-Quando viene intercettato il messaggio si ottiene il numero della nota , il nome della nota e la velocità in entrata e uscita
+When the message is intercepted we get the note number , the note name and the velocity
  
 ```
 note= GetNoteNumber(m) //return a note number 
@@ -105,7 +98,7 @@ vel = GetVelocity(m)  //return a velocity [0..127]
 rel = GetReleaseVelocity(m)  //return the release velocity [0..127]
 ```
 
-Quando è premuto il pulsante la variabile bTranspose indica che viene  richiesto di eseguire il calcolo del transponse
+When the button is pressed, the variable `bTranspose` indicates that the note transport calculation can be performed 
 
 ```
 On WidgetValueChanged(newValue : double) from  wbtnTrs
@@ -124,7 +117,7 @@ On WidgetValueChanged(newValue : double) from  wbtnTrs
 	End	
 End
 ```
-Il calcolo viene eseguito e memorizzato nella variabile `iNoteTranspCatch`
+The calculation is performed and stored in the variable `iNoteTranspCatch`
 
 ```
 // Catch note and transponse calculation
@@ -137,9 +130,9 @@ Il calcolo viene eseguito e memorizzato nella variabile `iNoteTranspCatch`
 	end	
 ```	
 
-La nota originale viene sommata dello step calcolato e inviata in uscita al blocco midi
-Per modificare il messaggio originale ed inserire il valore della nuova nota si è usata la funzione 
-WithNoteNumber
+The original note is summed of the calculated step and output to the midi block
+To change the original message and enter the value of the new note, the function 
+`WithNoteNumber`
 
 ```	
 NoteTranspose= note + iNoteTranspCatch
@@ -149,8 +142,7 @@ MyNoteMessage=WithNoteNumber(m,iNoteTranspose)
 SendNow ( KeyboardIn , MyNoteMessage )
 
 ```	
-
-Codice completo
+Complete code
 ```	
 /******************************************************
 //
