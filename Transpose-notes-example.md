@@ -150,4 +150,113 @@ SendNow ( KeyboardIn , MyNoteMessage )
 
 ```	
 
+Codice completo
+```	
+/******************************************************
+//
+// Rackspace Script 
+// 
+******************************************************/
+
+Var
+KeyboardIn : MidiInBlock
+KeyboardOut : MidiOutBlock
+wNote : Widget
+wVel : Widget
+wRel : Widget
+wbtnTrs : Widget
+wLedTr : Widget
+wLabTr : Widget
+wLabTrNum : widget
+
+bTranspose ,bTransposeDone : boolean
+iNoteTranspCatch  :  integer
+iNoteTranspose : integer
+
+
+
+Initialization
+	
+	Print("Rackspace Transpose script ")
+	
+End
+
+
+
+On NoteEvent(m : NoteMessage) from KeyboardIn 
+	var 
+	note : int 
+	vel : int
+	rel : int
+	octave : int 
+	noteName: string
+	MyNoteMessage: NoteMessage
+	
+	note= GetNoteNumber(m) //return a note number 
+	noteName= NoteNumberToNoteName(note) // return note name
+	vel = GetVelocity(m)  //return a velocity [0..127] 
+	rel = GetReleaseVelocity(m)  //return the release velocity [0..127]
+	Print ("Note Num -> "+ note + " Note Name ->" + noteName + " Vel->" + vel +  "Relase Vel->" + rel)
+	SetWidgetLabel(wNote, noteName) 
+	SetWidgetLabel(wVel, vel) 
+	SetWidgetLabel(wRel, rel) 
+	
+	
+	// Catch note and transponse calculation
+	If bTranspose and not bTransposeDone Then
+	 	// Get octave from note
+	    octave= Ceiling (note/12 )
+	    // Get the note number within range  ) 0..12
+		iNoteTranspCatch = note -  (octave * 12 )
+		Notify( "Catch " + iNoteTranspCatch )
+		bTransposeDone = true
+	end	
+	
+	
+	If bTranspose Then
+		//Add transpone note 
+		iNoteTranspose= note + iNoteTranspCatch
+		// Led Active 
+		SetWidgetValue(wLedTr,127 )
+		Print( "Catch " + iNoteTranspCatch )
+		else
+		//PAsstrought note message 
+		iNoteTranspose= note
+		SetWidgetValue(wLedTr,0 )
+		iNoteTranspCatch = 0
+		Print("Transpose false")
+	end
+	
+	MyNoteMessage=WithNoteNumber(m,iNoteTranspose)
+	SendNow ( KeyboardIn , MyNoteMessage )
+	SetWidgetLabel(wLabTr, NoteNumberToNoteName (iNoteTranspose))
+	SetWidgetLabel(wLabTrNum, iNoteTranspCatch )
+	
+	
+End
+
+On WidgetValueChanged(newValue : double) from  wbtnTrs
+// Button ON  newValue= 127 
+// Button OFF newValue= 0 
+	
+	If newValue>0  Then
+		bTranspose= true
+		Print("Transpose true")
+		else
+		bTranspose= false
+		bTransposeDone = false
+		SetWidgetValue(wLedTr,0 )
+		Print("Transpose false")
+		
+	End	
+	
+	
+End
+
+
+
+
+
+```	
+
 
