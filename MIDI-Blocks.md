@@ -142,7 +142,7 @@ SysexEvent | SysexMessage | Y | Y | Y | Y | N
 
 # Callback Functions
 
-Gpscript provides a generic ` MidiEvent ` function that uses a `MidiMessage` object to process any type of MIDI message excluding notes.
+GPScript provides a generic ` MidiEvent ` function that uses a `MidiMessage` object to process any type of MIDI message excluding notes.
  Another generic function ` NoteEvent ` that uses a  `NoteMessage` object responds for any type of message containing only notes
 
 If we want to process a specific MIDI message, we have callbacks  
