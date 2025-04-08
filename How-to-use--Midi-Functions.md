@@ -1,10 +1,10 @@
-Ci sono varie funzioni che consento di leggere informazioni MIDI ,modificare e  creare nuovi messaggi e di inviarli all'interno del programma stesso   oppure verso l'esterno.  
-All'interno delle system functions troviamo una sezione di metodi specifici per ogni tipo di messaggio ricevuto  
+There are various functions that allow you to read received MIDI information , modify it or create new messages, and send them  
+Within the system functions we find a section of specific methods for each type of message received  
 
 
-Per il messaggio `NoteMessage` abbiamo due categorie di funzioni 
+For the `NoteMessage` we have two classes of functions.
 
-* Funzioni che elaborano l'oggetto NoteMessage per leggere il contenuto
+* Functions that process the NoteMessage object to read the content
 
 <details>
   <summary><code>GetNoteNumber</code></summary>
@@ -44,7 +44,7 @@ Per il messaggio `NoteMessage` abbiamo due categorie di funzioni
 
 
 
-* Funzioni che costruiscono un oggetto tipo `NoteMessage`
+* Functions that return an object of type `NoteMessage`
 
 <details>
   <summary><code>Transpose</code></summary>
@@ -140,9 +140,7 @@ Per il messaggio `NoteMessage` abbiamo due categorie di funzioni
 ```
 </details>
  
-Le funzioni WithNote.. sono simili a MakeNoteMessage , la differenza è che in questo caso hanno come parametro della funzione  
-un oggetto NoteMessage esistente e lo restituiscono modificato. Questo è utile nel caso stiamo elaborando all'interno in un evento    
-NoteEvent dove viene passato come parametro l'oggetto NoteMessage  
+The `WithNote..` functions are similar to `MakeNoteMessage` the difference is that in this case they have an existing `NoteMessage` object as a function parameter and return it modified. This is useful for example , in case we are processing inside in a `NoteEvent` event where the `NoteMessage` object is passed as parameter.
 
 
 
@@ -199,8 +197,7 @@ NoteEvent dove viene passato come parametro l'oggetto NoteMessage
 ```
 </details> 
 
-Una volta costruito un oggetto NoteMessage  o MidiMessage ci sono altre funzioni che permettono l'invio sui diversi blocchi MIDI a seconda   
-del contesto 
+Once a `NoteMessage` or `MidiMessage` object is constructed there are other functions that allow sending on the different MIDI blocks depending on  the context 
 
 <details>
   <summary><code>SendNow</code></summary>
@@ -280,13 +277,12 @@ del contesto
 ```
 </details>
 
-
-In questo esempio nello script del rackspace inseriamo un codice per intercettare  `NoteMessage`  ed elaborare il contenuto  con altre funzioni  
-specifiche come  `GetNoteNumber` , `GetVelocity`  
+In this example in the rackspace script we insert code to catch`NoteMessage` and process the content with other functions    
+specifications such as `GetNoteNumber` , `GetVelocity`  
 
 >💡 **Tip:**  
-> Se inseriamo gli eventi a livello di workspace , bisognerà  inserire una funzione di Send altrimenti il   messaggio non verrà inviato  
-> nel rackspace corrente
+> If we add event callbacks in the workspace , we will need to insert a Send function otherwise the message will not be sent  
+> in the current rackspace
 
 
 
@@ -327,7 +323,7 @@ End
 ![NoteEvent](https://github.com/user-attachments/assets/3fa74bb3-7fc5-4142-89a4-a0ea33866c14)
 
 
-`NoteMessage` ha due eventi specifici che vengono elaborati quando la nota viene premuta `NoteOnEvent` o rilasciata `NoteOffEvent`
+`NoteMessage` has two specific events that are processed when the note is pressed `NoteOnEvent` or released `NoteOffEvent`
 
 
 
