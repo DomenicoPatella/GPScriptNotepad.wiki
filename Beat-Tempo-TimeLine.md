@@ -1,4 +1,4 @@
-Le funzioni di sistema per gestire gli eventi globali relativi al cambiamenti del tempo sono 
+The system functions to handle global events related to tempo changes are  
 `BeatChanged`
 `TempoChanged`
 `Timeline`
