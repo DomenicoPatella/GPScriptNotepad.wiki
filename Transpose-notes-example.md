@@ -119,19 +119,23 @@ On NoteEvent(m : NoteMessage) from KeyboardIn
 	
 	// Catch note and transponse calculation
 	If bTranspose and not bTransposeDone Then
-		octave= Ceiling (note/12 )
+	 	// Get octave from note
+	    octave= Ceiling (note/12 )
+	    // Get the note number within range  ) 0..12
 		iNoteTranspCatch = note -  (octave * 12 ) 
 		bTransposeDone = true
 	end	
 	
 	
 	If bTranspose Then
-		//statements here
+		//Add transpone note 
 		iNoteTranspose= note + iNoteTranspCatch
+		// Led Active 
 		SetWidgetValue(wLedTr,127 )
 		Print( "Catch " + iNoteTranspCatch )
 		Notify( "Catch " + iNoteTranspCatch )
 		else
+		//PAsstrought note message 
 		iNoteTranspose= note
 		SetWidgetValue(wLedTr,0 )
 		iNoteTranspCatch = 0
@@ -148,9 +152,10 @@ On NoteEvent(m : NoteMessage) from KeyboardIn
 End
 
 On WidgetValueChanged(newValue : double) from  wbtnTrs
+// Button ON  newValue= 127 
+// Button OFF newValue= 0 
 	
 	If newValue>0  Then
-		//statements here
 		bTranspose= true
 		Print("Transpose true")
 		else
@@ -163,6 +168,7 @@ On WidgetValueChanged(newValue : double) from  wbtnTrs
 	
 	
 End
+
 
 
 
