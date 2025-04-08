@@ -1,6 +1,6 @@
 # Introduction
 
-The purpose of this wiki is to present the use of simple scripts to better understand the mechanism, and in particular the scope of the scripts and their functionality. I apologize for any errors that may be made during the explanation; the intention is to provide some working examples and to test the proposed solutions
+The purpose of this wiki is to present the use of simple scripts to better understand the mechanism, and in particular the scope of the scripts and their functionality. I apologize for any errors that may be made during the explanation, the intention is to provide some working examples and to test the proposed solutions
 
 * Official documentation 
  https://gigperformer.com/docs_5_0/LanguageManual/
