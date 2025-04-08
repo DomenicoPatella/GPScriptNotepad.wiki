@@ -8,6 +8,47 @@ rappresenta il nostro device collegato al  RigManager
 
 In un pannello del workspace posizioniamo dei widget 
 
+![image](https://github.com/user-attachments/assets/08a44688-72cd-4b0c-ad3e-7e7534c9a8b4)
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=OneNote.File>
+<meta name=Generator content="Microsoft OneNote 15">
+</head>
+
+<body lang=it style='font-family:Calibri;font-size:11.0pt'>
+<!--StartFragment-->
+
+<div style='direction:ltr'>
+
+
+Widget | Handle | Description
+-- | -- | --
+TextLabel |   | Caption NOTE
+TextLabel | wNote | Display name of the played  note
+TextLabel |   | Caption VELOCITY
+TextLabel | wVel | Display Velocity of the played  note
+TextLabel |   | Caption RELEASE   Velocity
+TextLabel | wRel | Release velocity of the played  note
+TextLabel |   | Caption SET
+Buitton | wbtnTrs | When the button is   ON, the first note played is used to calculate the transpose interval.       When the button is   OFF, the transpose is erased.
+TextLabel |   | Caption   ACTIVE  ( Light mean the transpose is   active )
+TextLabel | wLabTr | Display name of the transposed note
+TextLabel | wLabTrNum | Display value of the transposed range
+
+
+
+</div>
+
+<!--EndFragment-->
+</body>
+
+</html>
 
  
 
