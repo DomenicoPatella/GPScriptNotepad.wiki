@@ -86,8 +86,8 @@ Initialization
 	
 End
 ```
-In the second part, two NoteEvent events are processed where the transpose is calculated 
-`WidgetValueChanged`  is the function used  to intercept the ON/OFF button event.
+In the second part, the NoteEvent event is processed, in which the transposition is calculated  
+`WidgetValueChanged` is the function used to intercept the ON/OFF button event.
 
 When the message is intercepted we get the note number , the note name and the velocity
  
