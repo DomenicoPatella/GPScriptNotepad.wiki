@@ -1,4 +1,4 @@
-There are various functions that allow you to read received MIDI information , modify it or create new messages, and send them  
+There are various functions that allow you to read received MIDI information , modify it or create new messages, and send them.
 Within the system functions we find a section of specific methods for each type of message received  
 
 
