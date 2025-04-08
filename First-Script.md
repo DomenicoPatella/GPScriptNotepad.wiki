@@ -1,12 +1,11 @@
 # Initialitation
-Creiamo il primo script nel file GiG Script Ctrl+Shift+3
-La funzione di sistema initialitaion  viene richiamata in fase di creazione dello script, può essere presente ma non è obbligatoria
-All'interno di questa funzione possono essere svolte le operazioni che riteniamo debbano essere eseguite prima di elaborare il resto del programma 
-
+Let's create the first script in the GiG Script file Ctrl+Shift+3
+The system function initialitation is called at the first execution of the script , it may be present but is not mandatory
+Within this function can be executed the operations that we require to be performed before processing the rest of the program 
 
 >💡 **Tip:**  
-> GPScript non prevede un ambiente di debug ma è possibile utilizzare  il terminale per poter eventualmente tenere traccia dell'elaborazione del programma 
-
+>GPScript does not provide a debugging environment, but you can write with the Print(s: string) function in the log window to keep  
+ track of program processing
 
 
 ```
@@ -26,8 +25,7 @@ End
 
 ![FirstScript](https://github.com/user-attachments/assets/ffee590e-8ca5-4e3d-a18b-0fad63120d48)
 
-
-Un'altra funzione di sistema permette di potere scrivere un messaggio nel banner di GIG dove viene scritto il nome del Rackspace
+The system function Notify (s: string ) writes a message in the GIG window 
 
 ```
 /******************************************************
@@ -46,4 +44,4 @@ End
 
 ![FirstScript2](https://github.com/user-attachments/assets/56e97f8a-f440-40e0-bd51-dc77ad5ad4c7)
 
-Il messaggio inserito in notify non ha priorità , viene inserito in un buffer e scodato dopo un certo tempo. Da usare per messaggi non continui 
+The notify message has a low execution priority , it is placed in a buffer and queued after a certain time. To be used for non-continuous messages 
