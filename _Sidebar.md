@@ -2,6 +2,6 @@
 * [First Script](First-Script)
 * [System Event](System-Event)
 * [Beat-Tempo-TimeLine](Beat-Tempo-TimeLine)
-* [Midi Blocks](MIDI)
+* [Midi Blocks](MIDI-Blocks)
 * [How to use Midi Functions](How-to-use--Midi-Functions)
 * [System Function List ](System-Function-list)
