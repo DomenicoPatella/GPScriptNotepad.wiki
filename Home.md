@@ -1,5 +1,3 @@
-![image](https://github.com/user-attachments/assets/7196d24f-19d6-484b-b882-1ef606811706)
-
 # Introduction
 
 The purpose of this wiki is to present the use of simple scripts to better understand the mechanism, and in particular the scope of the scripts and their functionality. I apologize for any errors that may be made during the explanation; the intention is to provide some working examples and to test the proposed solutions
