@@ -1,5 +1,5 @@
 
-GIG consente di interecettare gli stati globali dell'applicazione
+GIGScript allows you to intercept global states of the application
 
 ` PlayheadStateChanged `
 ` GigLoaded `
@@ -40,11 +40,9 @@ GlobalTransposeChanged | SystemEvent | Y | Y | Y | X | Y
 
 >💡 **Tip:**  
 
->Se inserite nel contesto GIG File / Global /Rackspace gli eventi rispondono in tutti i contesti
-
+>If placed in the GIG File / Global /Rackspace context, events respond in all contexts
 >💡 **Song**
-
->Nel contesto Scriptlet  PlayheadStateChanged  /  GlobalTransposeChanged  sono ammesse ma non rispondono agli eventi
+>In the context Scriptlet `PlayheadStateChanged`  `GlobalTransposeChanged` are allowed but do not respond to events
 
 
 ```
