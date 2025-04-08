@@ -190,9 +190,11 @@ On SysexEvent(s : SysexMessage) from touch
 	Print ("GiG Script SysexEvent")	
 End
 ```
-The from clause is needed to intercept events sent from that specific device 
+The **from** keyword is needed to indicate from which device the events are to be received  
 >💡 **Tip:**  
-> This signature `from `  is not present in scriptlets because the MIDI source is implicit in the connection to the MIDI block during wiring
+>  `from ` keyword  is not present in scriptlets because the MIDI source is implicit in the connection to the MIDI block during wiring
+![image](https://github.com/user-attachments/assets/c23430a5-2462-41a8-a52e-ab6c44fc8d6b)
+
 
 
 ```
