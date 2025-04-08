@@ -54,8 +54,120 @@ TextLabel | wLabTrNum | Display value of the transposed range
 
 </html>
 
- 
+Nel  rackspace  è  presente un plugin interno che useremo per testare il funzionamento all'uscita del blocco MidiInBlock  (KeyboardIn)
+
+
+![image](https://github.com/user-attachments/assets/b6956b94-7a8a-43f5-b4e7-e80d911368cf)
 
 
 
- 
+
+
+
+Vediamo in dettaglio il codice 
+
+```
+/******************************************************
+//
+// Rackspace Script 
+// 
+******************************************************/
+
+Var
+KeyboardIn : MidiInBlock
+KeyboardOut : MidiOutBlock
+wNote : Widget
+wVel : Widget
+wRel : Widget
+wbtnTrs : Widget
+wLedTr : Widget
+wLabTr : Widget
+wLabTrNum : widget
+
+bTranspose ,bTransposeDone : boolean
+iNoteTranspCatch  :  integer
+iNoteTranspose : integer
+
+
+
+Initialization
+	
+	Print("Rackspace Transpose script ")
+	
+End
+
+
+
+On NoteEvent(m : NoteMessage) from KeyboardIn 
+	var 
+	note : int 
+	vel : int
+	rel : int
+	octave : int 
+	noteName: string
+	MyNoteMessage: NoteMessage
+	
+	note= GetNoteNumber(m) //return a note number 
+	noteName= NoteNumberToNoteName(note) // return note name
+	vel = GetVelocity(m)  //return a velocity [0..127] 
+	rel = GetReleaseVelocity(m)  //return the release velocity [0..127]
+	Print ("Note Num -> "+ note + " Note Name ->" + noteName + " Vel->" + vel +  "Relase Vel->" + rel)
+	SetWidgetLabel(wNote, noteName) 
+	SetWidgetLabel(wVel, vel) 
+	SetWidgetLabel(wRel, rel) 
+	
+	
+	// Catch note and transponse calculation
+	If bTranspose and not bTransposeDone Then
+		octave= Ceiling (note/12 )
+		iNoteTranspCatch = note -  (octave * 12 ) 
+		bTransposeDone = true
+	end	
+	
+	
+	If bTranspose Then
+		//statements here
+		iNoteTranspose= note + iNoteTranspCatch
+		SetWidgetValue(wLedTr,127 )
+		Print( "Catch " + iNoteTranspCatch )
+		Notify( "Catch " + iNoteTranspCatch )
+		else
+		iNoteTranspose= note
+		SetWidgetValue(wLedTr,0 )
+		iNoteTranspCatch = 0
+		Print("Transpose false")
+	end
+	
+	//MyNoteMessage= MakeNoteMessage(iNoteTranspose , vel)
+	MyNoteMessage=WithNoteNumber(m,iNoteTranspose)
+	SendNow ( KeyboardIn , MyNoteMessage )
+	SetWidgetLabel(wLabTr, NoteNumberToNoteName (iNoteTranspose))
+	SetWidgetLabel(wLabTrNum, iNoteTranspCatch )
+	
+	
+End
+
+On WidgetValueChanged(newValue : double) from  wbtnTrs
+	
+	If newValue>0  Then
+		//statements here
+		bTranspose= true
+		Print("Transpose true")
+		else
+		bTranspose= false
+		bTransposeDone = false
+		SetWidgetValue(wLedTr,0 )
+		Print("Transpose false")
+		
+	End	
+	
+	
+End
+
+
+
+
+
+
+
+```
