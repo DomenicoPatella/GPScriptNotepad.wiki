@@ -3,10 +3,14 @@ Useremo alcuni widget per mostrare le note ed impostare il trasporto. Anche se n
 funzioni relative a questi oggetti sono disponibili metodi per intercettare il cambio di valore , e modificare alcune proprietà  
 
 Lo script verrà inserito a livello di rackspace locale 
-In questo esempio usiamo una tastiera simulata con TouchOSC che invierà la nota con messaggio midi tramite  TouchOSC Bride che 
+In questo esempio usiamo una tastiera simulata con TouchOSC che invierà la nota con messaggio midi tramite  TouchOSC Bridge che 
 rappresenta il nostro device collegato al  RigManager
 
-In un pannello del workspace posizioniamo dei widget 
+In un pannello del workspace posizioniamo dei widget che mostreranno la nota ricevuta
+Con il pulsante SET attiviamo la funzione transponse. Quando suoneremo una delle note sulla tastiera calcoleremo l'intervallo e 
+applicheremo il trasporto per il rackspace corrente
+
+
 
 ![image](https://github.com/user-attachments/assets/08a44688-72cd-4b0c-ad3e-7e7534c9a8b4)
 
