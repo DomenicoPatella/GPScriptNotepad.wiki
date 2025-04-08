@@ -253,10 +253,7 @@ On WidgetValueChanged(newValue : double) from  wbtnTrs
 	
 End
 
-
-
-
-
 ```	
 
+![NoteTransponse](https://github.com/user-attachments/assets/04d28445-bff9-4ae4-967c-9b4ab51a8ab1)
 
