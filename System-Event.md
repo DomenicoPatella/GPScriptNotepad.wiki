@@ -39,9 +39,7 @@ GlobalTransposeChanged | SystemEvent | Y | Y | Y | X | Y
 
 
 >💡 **Tip:**  
-
->If placed in the GIG File / Global /Rackspace context, events respond in all contexts
->💡 **Song**
+>If placed in the GIG File / Global /Rackspace context, events respond in all contexts  
 >In the context Scriptlet `PlayheadStateChanged`  `GlobalTransposeChanged` are allowed but do not respond to events
 
 
