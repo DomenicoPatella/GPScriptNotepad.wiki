@@ -11,11 +11,82 @@ CHANNELL PRESSURE
 
 # Program Change
 Il messaggio program change viene utilizzato in GIG ed associato automaticamente per cambiare la selezione dei Rackspace e delle Song nella SetList
-Con impostazioni di default in messaggi PC vengono indicizzati con offset non zero, questo significa che se riceviamo un messaggio PC con valore zero si attiva il primo rackspace o Song presente nella lista 
+I messaggi PC vengono indicizzati con offset, questo significa che se riceviamo un messaggio PC con valore zero si attiva il primo rackspace o Song presente nella lista 
 
-PC 0     Rackspace 1    Song 1
-PC 1     Rackspace 2    Song 2
+La numerazione dell'ordine Rackspace/Songs viene cambiata con l'impostazione  Option->General->Global Midi
 
+![image](https://github.com/user-attachments/assets/6302c4d7-c297-488f-b836-014fa9c5cd8c)
+
+d
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=OneNote.File>
+<meta name=Generator content="Microsoft OneNote 15">
+</head>
+
+<body lang=it style='font-family:Calibri;font-size:11.0pt'>
+<!--StartFragment-->
+
+<div style='direction:ltr'>
+
+
+PC 0 | Rackspace 1 | Song 1
+-- | -- | --
+PC 1 | Rackspace 2 | Song 2
+… | … | …
+PC 99 | Rackspace 100 | Song 100
+
+
+
+</div>
+
+<!--EndFragment-->
+</body>
+
+</html>
+
+
+
+
+
+![image](https://github.com/user-attachments/assets/6128fc49-39f3-4385-b485-4f202d8a7673)
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=OneNote.File>
+<meta name=Generator content="Microsoft OneNote 15">
+</head>
+
+<body lang=it style='font-family:Calibri;font-size:11.0pt'>
+<!--StartFragment-->
+
+<div style='direction:ltr'>
+
+
+PC 0 | Rackspace 0 | Song 0
+-- | -- | --
+PC 1 | Rackspace 1 | Song 1
+… | … | …
+PC 99 | Rackspace 99 | Song 99
+
+
+
+</div>
+
+<p style='margin:0in;font-family:Calibri;font-size:11.0pt'>&nbsp;</p>
+
+<!--EndFragment-->
+</body>
+
+</html>
 
 
 
