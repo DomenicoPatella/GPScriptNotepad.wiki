@@ -91,7 +91,7 @@ PC 99 | Rackspace 99 | Song 99
 
 Un esempio di applicazione che prevede di intercettare i program change message e manipolarli   
 Supponiamo di usare una tastiera che ha un range di programmi da P001 -- P256  ( esempio con Numa X Piano )  
-Abbiamo deciso di mantenere i programmi da P001 - P100 con i suoni interni e  utilizza un range da utilizzare con GIG (P101-P130)  
+Abbiamo deciso di mantenere i programmi da P001 - P099 con i suoni interni e  utilizza un range da utilizzare con GIG (P100-P130)  
 Per default il controller invierà il PC selezionato corrispondente. Noi vogliamo attivare la nostra setlist sono con il programmi  compresi 101-130  
 
 
@@ -100,7 +100,7 @@ Per default il controller invierà il PC selezionato corrispondente. Noi vogliam
 Lo scopo è di scrivere uno script che sia in grado di:
 
 1. Intercettare i messaggi PC provenienti dal controller
-2. Cambiare il messaggio PC a livello alto per convertirlo nel range (0-30)
+2. Cambiare il messaggio PC a livello alto per convertirlo nel range (0-30) per GiG
 
 Scriviamo il codice in GiG Script
 
@@ -191,3 +191,31 @@ InjectMidiEvent("TouchOSC Bridge", p)
   </KeyWord>
 ```
 </details>
+
+Proseguendo nell'esempio ora andiamo a filtrare i messaggi e cambieremo il numero del programma in base al range ricevuto
+Se il numero programma è compreso tra 100-130 , all'interno di GIG invieremo il programma 0-30
+Con la funzione `WithProgramChangeNumber` sostituiremo il mumero programma con quello calcolato 
+
+
+
+```
+On ProgramChangeEvent(p : ProgramChangeMessage) from touch 
+	var PC : integer
+	const PC_MIN : integer= 100
+	const PC_MAX : integer= 130
+	
+	PC=GetProgramChangeNumber(p)
+	Print("Channel " + GetChannel(p) + " Program Change " + PC)  	
+	
+	If PC>=PC_MIN && PC<=PC_MAX Then
+		PC=PC - PC_MIN
+		Notify("PC changed" + PC) 
+		p= WithProgramChangeNumber(p, PC)
+		InjectMidiEventViaRigManager(touch, p)
+		
+	end	
+
+	
+	
+End
+```
