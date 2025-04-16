@@ -166,7 +166,16 @@ Con questa funzione viene inviato il messaggio contenuto nella variabile `p` tra
 
 
 
+>💡 **Tip:** 
+> E' possibile utilizzare la funzione `InjectMidiEvent` che ha come parametro il nome del dispositivo fisico collegato 
 
+![image](https://github.com/user-attachments/assets/240270f8-4cb8-4e77-91c1-6972ba262725)
+
+In questo la funzione verrà utilzzata in questo modo
+```
+InjectMidiEvent("TouchOSC Bridge", p)
+
+```
 <!--EndFragment-->
 </body>
 </html>
