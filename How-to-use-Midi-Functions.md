@@ -197,7 +197,6 @@ Se il numero programma è compreso tra 100-130 , all'interno di GIG invieremo il
 Con la funzione `WithProgramChangeNumber` sostituiremo il mumero programma con quello calcolato 
 
 
-
 ```
 On ProgramChangeEvent(p : ProgramChangeMessage) from touch 
 	var PC : integer
@@ -219,3 +218,15 @@ On ProgramChangeEvent(p : ProgramChangeMessage) from touch
 	
 End
 ```
+
+
+> [!IMPORTANT]
+> In questo modo tutti gli altri valori di program change vberranno ingnorati 
+
+
+
+![PC_adv_1](https://github.com/user-attachments/assets/fc84ab83-c1ec-453b-be6f-1451318ea976)
+
+
+> [!TIP]
+> Da GiG impostiamo in trasmissione il Program Change verso il MIDI Out con lo stesso valore per essere sincronizzati con il dispositivo esterno
