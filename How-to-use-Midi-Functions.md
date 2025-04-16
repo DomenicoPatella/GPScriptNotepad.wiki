@@ -91,7 +91,7 @@ PC 99 | Rackspace 99 | Song 99
 
 Un esempio di applicazione che prevede di intercettare i program change message e manipolarli   
 Supponiamo di usare una tastiera che ha un range di programmi da P001 -- P256  ( esempio con Numa X Piano )  
-Abbiamo deciso di mantenere i programmi da P001 - P100 con i suoni interni e programmare una are di programmi da utilizzare con GIG (P101-P130)  
+Abbiamo deciso di mantenere i programmi da P001 - P100 con i suoni interni e  utilizza un range da utilizzare con GIG (P101-P130)  
 Per default il controller invierà il PC selezionato corrispondente. Noi vogliamo attivare la nostra setlist sono con il programmi  compresi 101-130  
 
 
@@ -102,7 +102,38 @@ Lo scopo è di scrivere uno script che sia in grado di:
 1. Intercettare i messaggi PC provenienti dal controller
 2. Cambiare il messaggio PC a livello alto per convertirlo nel range (0-30)
 
+Scriviamo il codice in GiG Script
+
+```
+
+/******************************************************
+//
+// Gig Script
+//
+******************************************************/
+var touch : MidiInDevice
+
+Initialization
+	
+	Print("Hello")
+	
+End
 
 
+On ProgramChangeEvent(p : ProgramChangeMessage) from touch 
+	var PC : integer
+	PC=GetProgramChangeNumber(p)
+	Print("Channel " + GetChannel(p) + " Program Change " + PC)  	
+	     
+End
+
+	
+
+```
+
+La callback `ProgramChangeEvent` viene attivata alla ricezione del messaggio PC da parte del controller MIDI collegato  ( touch) 
+L'argomento contiene il messaggio MIDI  `ProgramChangeMessage`
+
+Con la funzione `GetProgramChangeNumber` otteniamo il numero del programma ricevuto 
 
 
