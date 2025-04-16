@@ -141,7 +141,34 @@ Con la funzione `GetProgramChangeNumber` otteniamo il numero del programma ricev
 
 Possiamo notare che la songlist non riceve l'evento perchè è stato "bloccato" in GiG script  
 Per poter reinviare dobbiamo utilizzare un metodo appropiato. In questo caso dobbiamo utilizzare  `InjectMidiEventViaRigManager`
+Con questa funzione viene inviato il messaggio contenuto nella variabile `p` tramite l'alias del device presente nel Rig manager `touch`
+
+<details>
+  <summary><code>InjectMidiEventViaRigManager</code></summary>
+
+```xml
+<KeyWord name="InjectMidiEventViaRigManager" func="yes">
+    <Overload retVal="" descr="Inject a message to a MidiInDeviceAlias using its Rig Manager name directly">
+      <Param name="rmDeviceAliasName : MidiInDeviceAlias" />
+      <Param name="m : MidiMessage" />
+    </Overload>
+  </KeyWord>
+```
+</details>
 
 
 
 
+
+<details>
+  <summary><code>InjectMidiEvent</code></summary>
+
+```xml
+<KeyWord name="InjectMidiEvent" func="yes">
+    <Overload retVal="" descr="Inject a message to any Midi Input Port with the specified physical device name">
+      <Param name="physicalDeviceName : String" />
+      <Param name="m : midiMessage" />
+    </Overload>
+  </KeyWord>
+```
+</details>
