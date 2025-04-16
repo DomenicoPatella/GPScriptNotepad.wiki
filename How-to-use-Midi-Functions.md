@@ -97,9 +97,10 @@ Per default il controller invierà il PC selezionato corrispondente. Noi vogliam
 
 ![image](https://github.com/user-attachments/assets/5d187192-fa11-40dd-8274-e0a900529917)
 
+Lo scopo è di scrivere uno script che sia in grado di:
 
 1. Intercettare i messaggi PC provenienti dal controller
-1. Cambiare il messaggio PC a livello alto per convertirlo nel range (0-30)
+2. Cambiare il messaggio PC a livello alto per convertirlo nel range (0-30)
 
 
 
