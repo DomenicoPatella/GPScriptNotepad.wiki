@@ -137,3 +137,11 @@ L'argomento contiene il messaggio MIDI  `ProgramChangeMessage`
 Con la funzione `GetProgramChangeNumber` otteniamo il numero del programma ricevuto 
 
 
+![PC_base](https://github.com/user-attachments/assets/ec2c62a8-9cf6-492a-8384-cfb8cfd59b5a)
+
+Possiamo notare che la songlist non riceve l'evento perchè è stato "bloccato" in GiG script  
+Per poter reinviare dobbiamo utilizzare un metodo appropiato. In questo caso dobbiamo utilizzare  `InjectMidiEventViaRigManager`
+
+
+
+
