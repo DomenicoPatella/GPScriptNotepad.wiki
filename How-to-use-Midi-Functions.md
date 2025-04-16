@@ -89,4 +89,19 @@ PC 99 | Rackspace 99 | Song 99
 </html>
 
 
+Un esempio di applicazione che prevede di intercettare i program change message e manipolarli   
+Supponiamo di usare una tastiera che ha un range di programmi da P001 -- P256  ( esempio con Numa X Piano )  
+Abbiamo deciso di mantenere i programmi da P001 - P100 con i suoni interni e programmare una are di programmi da utilizzare con GIG (P101-P130)  
+Per default il controller invierà il PC selezionato corrispondente. Noi vogliamo attivare la nostra setlist sono con il programmi  compresi 101-130  
+
+
+![image](https://github.com/user-attachments/assets/5d187192-fa11-40dd-8274-e0a900529917)
+
+
+1. Intercettare i messaggi PC provenienti dal controller
+1. Cambiare il messaggio PC a livello alto per convertirlo nel range (0-30)
+
+
+
+
 
