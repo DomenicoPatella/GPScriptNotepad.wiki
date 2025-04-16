@@ -158,6 +158,7 @@ Con questa funzione viene inviato il messaggio contenuto nella variabile `p` tra
 
 
 
+![PC_adv](https://github.com/user-attachments/assets/a3335136-83c9-49fc-906b-e7e823d6be2e)
 
 
 <details>
