@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GIGRACK activeRackSpace="0" gbpm="120.0" gtimeNum="4" gtimeDen="4" gTranspose="0"
+         version="5.0" scriptWindowPos="420 130 1418 911" globalStereoCount="2"
+         globalPanelVisible="1">
+  <SCRIPT_CONTENT>/******************************************************
+//
+// Gig Script
+//
+******************************************************/
+
+var
+ArturiaMidiEx : MidiInDevice
+Arturia : MidiInDevice
+
+
+gv_Knob : integer   // index of Program Chnage Number
+sngCnt: integer     //Max program number
+const 
+
+CH_NUM : integer = 60  
+CH_VAL_INC: integer = 1 
+CH_VAL_DEC: integer = 65 
+
+
+
+// Knob CC60 CW =1 CCW=65 
+On ControlChangeEvent(c : ControlChangeMessage) matching CH_NUM from ArturiaMidiEx 
+&#9;var iVal: integer
+&#9;var channel : integer
+&#9;var pchange : ProgramChangeMessage
+&#9;var ccm_1    : ControlChangeMessage
+&#9;
+&#9;channel = GetChannel(c)
+&#9;iVal= GetCCValue(c)
+&#9;Print(&quot;CC: &quot; +iVal )
+&#9;if InSetlistMode() then
+&#9;sngCnt= GetSongCount()
+&#9;Print(&quot;Song Count&quot; + sngCnt)
+&#9;// Knob rotation inc/dec Program Change Number
+&#9;If iVal== CH_VAL_INC Then
+&#9;&#9;//Inc Knob
+&#9;&#9;gv_Knob =gv_Knob+ 1
+&#9;&#9;
+&#9;&#9;if gv_Knob&gt;sngCnt then
+&#9;&#9;&#9;gv_Knob=sngCnt
+&#9;&#9;end
+&#9;end&#9;
+&#9;
+&#9;If iVal== CH_VAL_DEC Then
+&#9;&#9;//Dec Knob
+&#9;&#9;gv_Knob =gv_Knob - 1
+&#9;&#9;if gv_Knob&lt;0 then
+&#9;&#9;&#9;gv_Knob=0
+&#9;&#9;end
+&#9;&#9;
+&#9;end&#9;
+&#9;end
+&#9;Print(&quot;Knob: &quot; +gv_Knob )
+&#9;
+&#9;pchange = MakeProgramChangeMessageEx(gv_Knob ,1)
+&#9;// Send a PC to Arturia MidiInDevice
+&#9;InjectMidiEventViaRigManager(Arturia ,pchange) 
+&#9;// Send throught Control Change Message
+&#9;ccm_1= MakeControlChangeMessageEx(CH_NUM,iVal,1)
+&#9;
+&#9;InjectMidiEventViaRigManager(Arturia ,ccm_1) 
+&#9;InjectMidiEvent(&quot;Local GP Port&quot;, c)
+&#9;
+&#9;
+End
+
+
+//Called when a NoteOn message is received at some MidiIn device
+On NoteOnEvent(m : NoteMessage) matching E6 from ArturiaMidiEx
+&#9;var iVal: integer
+&#9;var channel : integer
+&#9;var index,count : integer
+&#9;iVal = GetVelocity(m)
+&#9;if InSetlistMode() and iVal&gt;0  then
+&#9;&#9;
+&#9;&#9;index= GetCurrentSetlistIndex()
+&#9;&#9;count = GetSetlistCount()
+&#9;&#9;Print(&quot;setlist&quot; + index)
+&#9;&#9;If  index&lt;count  and index&lt;&gt;-1 Then
+&#9;&#9;&#9;//Inc Knob
+&#9;&#9;&#9;index=index +1 
+&#9;&#9;&#9;SwitchToSetlistByIndex(index)
+&#9;&#9;&#9;Print(&quot;setlist +&quot; + index)
+&#9;&#9;&#9;
+&#9;&#9;end&#9;
+&#9;end
+&#9;
+end
+
+//Called when a NoteOn message is received at some MidiIn device
+On NoteOnEvent(m : NoteMessage) matching F6 from ArturiaMidiEx
+&#9;var iVal: integer
+&#9;var channel : integer
+&#9;var index,count : integer
+&#9;iVal = GetVelocity(m)
+&#9;if InSetlistMode() and iVal&gt;0  then 
+&#9;&#9;index= GetCurrentSetlistIndex()
+&#9;&#9;count = GetSetlistCount()
+&#9;If    index&lt;count  and index&lt;&gt;-1 Then
+&#9;&#9;//Inc Knob
+&#9;&#9;index= GetCurrentSetlistIndex()
+&#9;&#9;count = GetSetlistCount()
+&#9;&#9;Print(&quot;setlist&quot; + index)
+&#9;&#9;index=index -1 
+&#9;&#9;SwitchToSetlistByIndex(index)
+&#9;&#9;Print(&quot;setlist -&quot; + index)
+&#9;end
+&#9;end
+End
+
+
+
+
+On NoteOnEvent(m : NoteMessage) matching D#6 from ArturiaMidiEx 
+&#9;var iVal: integer
+&#9;var channel : integer
+&#9;var index,count :integer
+&#9;
+&#9;
+&#9;iVal= GetVelocity(m)
+&#9;
+&#9;if InSetlistMode() then
+&#9;&#9;index= GetCurrentSongPartIndex()
+&#9;&#9;count = GetCurrentSongPart()
+&#9;&#9;Print(&quot;GetCurrentSongPart&quot; + count)
+&#9;&#9;If iVal== 127  Then
+&#9;&#9;&#9;//Inc Knob
+&#9;&#9;&#9;SongNextPart()
+&#9;&#9;&#9;Print(&quot;SongNextPart&quot; + index)
+&#9;&#9;&#9;
+&#9;&#9;end&#9;
+&#9;end
+End
+
+
+On NoteOnEvent(m : NoteMessage)  matching D6 from ArturiaMidiEx 
+&#9;var iVal: integer
+&#9;var channel : integer
+&#9;var index,count : integer
+&#9;
+&#9;iVal= GetVelocity(m)
+
+&#9;if InSetlistMode() then
+&#9;&#9;index= GetCurrentSongPartIndex()
+&#9;&#9;count = GetCurrentSongPart()
+&#9;&#9;Print(&quot;GetCurrentSongPart&quot; + count)
+&#9;&#9;If iVal== 127  Then
+&#9;&#9;&#9;//Inc Knob
+&#9;&#9;&#9;index=index -1 
+&#9;&#9;&#9;SongPrevPart()
+&#9;&#9;&#9;Print(&quot;SongPrevPart&quot; + index)
+&#9;&#9;end
+&#9;end&#9;
+&#9;
+End
+</SCRIPT_CONTENT>
+  <GLOBALRACKSPACE name="GLOBAL RACKSPACE" uid="4239ee52c6094f9881c045c1d8cda8fb"
+                   bpm="120.0" timeNum="4" timeDen="4" resetTimeInfo="0" syncClock="0"
+                   maxDeactivationTime="2.5" maxDeactivationTimeIn="0.0" scriptWindowPos="485 31 937 1010"
+                   usePatchPersist="0" zoomLevel="1.0" viewX="0" viewY="0" activePreset="0">
+    <PROCESSORSTATE_IN handle="" gpscript="0" osc="0" x="0.202392578125" y="0.00732421875">173.VMjLgPJ....OPwTUGkjSSQUPTUDHig1WvziHw3BLh.Ra0QWYeMFZeASOh.iHfLFZeESOhDiKvHBHsUGck80Xn8UL8HBLh.xXn8kL8HRLt.iHfzVczU1Wig1WxziHvHBHig1WyziHw3BLh.Ra0QWYeMFZeMSOh.iHfLFZeQSOhDiKvHBHsUGck80Xn8EM8HBLh.xXn8UM8HRLt.iHfzVczU1Wig1W0ziHvHxK9..</PROCESSORSTATE_IN>
+    <PROCESSORSTATE_OUT handle="" gpscript="0" osc="0" x="0.202392578125" y="0.216552734375">73.VMjLg.D....OPwTUGkjSSQUPTUDHig1WvziHw3BLh.Ra0QWYeMFZeASOh.iHfLFZeESOhDiKvHBHsUGck80Xn8UL8HBLh7hO..</PROCESSORSTATE_OUT>
+    <PROCESSOR id="4" bypass="0" bypassSmoothing="0" prop_str_nodeName="To Rackspaces"
+               prop_dbl_x="0.34406739473342895508" prop_dbl_y="0.20922851562500000000"
+               prop_int_MaxInputPins="256" prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="To Rackspaces" format="Internal" category="Global" manufacturer="Deskew Technologies, LLC"
+              version="1.0" file="1010970" uid="f6d1a" isInstrument="0" fileTime="0"
+              infoUpdateTime="0" numInputs="4" numOutputs="0" isShell="0" isEnabled="1"
+              useDelayedLoading="0" explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>8.3o8......D.</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="5" bypass="0" bypassSmoothing="0" prop_str_nodeName="From Rackspaces"
+               prop_dbl_x="0.20410156250000000000" prop_dbl_y="0.14257812500000000000"
+               prop_int_MaxInputPins="256" prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="From Rackspaces" format="Internal" category="Global" manufacturer="Deskew Technologies, LLC"
+              version="1.0" file="10104242" uid="9a2db2" isInstrument="0" fileTime="0"
+              infoUpdateTime="0" numInputs="0" numOutputs="4" isShell="0" isEnabled="1"
+              useDelayedLoading="0" explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>8.3o8......D.</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="6" bypass="0" bypassSmoothing="0" prop_str_nodeName="MIDI In (Arturia)"
+               prop_int_uiLastX="221" prop_int_uiLastY="364" prop_dbl_x="0.05957031250000000000"
+               prop_dbl_y="0.04150390625000000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" prop_str_nodeHandleName="Arturia"
+               prop_bool_nodeGPScriptEnabled="1" cmp="1">
+      <PLUGIN name="MIDI In (keyboard)" descriptiveName="TouchOSC Bridge" format="Internal"
+              category="MIDI IN Processor" manufacturer="Deskew Technologies, LLC"
+              version="1.0" file="424242" uid="67932" isInstrument="0" fileTime="0"
+              infoUpdateTime="0" numInputs="0" numOutputs="0" isShell="0" isEnabled="1"
+              useDelayedLoading="0" explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>6920.3ocabksbhjjrc9T5a8prNFxfcy5tMKIyDDRrD.4hPuTFaZAg.I.swGx78dcQ3aUMS2OzTtSfmdDgeb+bxx57H6+2+o++5e8WtdYc5NXRZXZxeD8vrsaWsIX3aGe4si+8OJYJUyV8GjcqXOPYtrxbi5h8Jhc02tpXsr9Wolxt5GotXth1dCwtXroxn9AOnj33WrqxzZ5G8.UppMqR0F5G9.Ut9K+Nprso9wOfS2.Soe7G8eb6fcGWcdGG9Sy9z+mN6Kc+rsGdY2gUXtN43tWB2r46uwAbASN93hm95aK3O++k87Ua1s3wieQ6W+o8mead31eVB+twyEaAjMwjEMkn9ZkIahoJno1hopnoNpUVirIlpilBUesFjMwTSzTK8iKkCsT1nbH5OCXaVIWEik4jUrUQxVwXUNcEa037UrUWRXwXCNiEaMkTlMZKw4rXKPRZwnkSZwFkKQkXSU3bVrQYRrXpFmwhMJQRDSTZzVL0jSW1VYJI5HlB3jUrQoPnXpLmphMJEZIlnLHhy8x03DUrQYPrXpAmnhMJERXSUnLnsXJfSTwFkAcDSk4DUrQYPnXpJmnhMJEZIlnLHRJwZvIpXixfXorqDmnhMJERDSTFzVLUlSTwFkAcDSU4DUrQYPnXpNmnhMJEZIlnLHpLCRHPShMFZRLIPShMFZRLwPShIAZRrwPShIAZRrwPShIAZhsUmQlDSLvTE1jfKI1XXIwjfJI1XPIwDiIIlDHIwFiHIlD.I1VCFORLIvQhMFMRLwfQUYSBXjXiAiDSBXjXiAiDSLXjXR.iXaMYvHwj.FI1XvHwj.FI1XvHwDCFUiMIfQhMFLRLIfQhMFLplzeiQiT1D3HkQFORYS.jTFYDIkMARRYjwjT1XPo5hMAURYjgkDaABtjxHCLorwHSJaBzjxHiMorIfSJiL5jxl.OoLx3SJaL.UCYdBAgRYjgnT1DLJkQFjRYiQoT1DXJkQFmRYixEbbR8PexXkhUZzyIKlsY0x+2q3+kuyqyO+JYr+tkzzqtHZiJpD+IFzKxxehwGhpvehKkhpwehusE0f+TS4WVEDIJARXBj3DHAJPhTfDp.IVARvji9HqDMqJmjnIifEYknYknYknYknYknYknUVhVYIZkUagRzJKQSlNJprDsxRzJKQqrDsJRzpHQqhDsJpSLIZUjnUQhlL3RTEIZUjnUUhVUIZUknUUhVU0EDIZUknUUhVUIZxLEQ0jnUShVMIZ0jnUShVM08QIZ0jnUShVMIZ0knIs6ipKQqtDs5RzpKQqt55uDs5RzpKQqgDsFRzZHQS5DG0PhVCIZMjn0PUsIQqgDslRzZJQqoDslRzZJQSZRF0ThVSIZMUE25paU4cIU8cIUAdIUEdIUIdIUMdIUQdIUUdIUYdIUb+EXEUb0.KZjEMzhFaQCtnQWzvKJ7k.E.SfUimohqBiIPAxDnPYBTvLReA2iGW7v7UaWR8Au63p8G281hG96e7mAlZMgGkFMpWcUM.6e21c818wpCGGtcC2P.Ld4i2+vuZsEzC3IeSn+KK2cm1zu+.b1n9oP8U2s4q+Kiga1L73Cq1Gsa6w861rY09CZ2PWnhGVwxeb1V9tMu87JskIuc33rG+kG0jOeY+pCGdb2uXcxWGV8I1t66joMDwcefeCwP9rMuAA3OqWoY0pk8pWQ8E+kk7qFwkUyTqRoF1FeumOd0lUyN7qw4WrQg57YUkZ0fi7uWW262ta+pNa1Me1leQtHs7QYu76Vh28Akuc29NbFb8pulua19kr7Q6d47gCppz2+m6IYo1+38+7sGguZEXVfrzNC6NnyOGNI5mgwwiSlL4mtvzzjwC96e7a9SCG2II8mccz2D9As0MPDMA+1W0Mbb5e+ilkJ8sCYoCB6m78O6M868y9ci69y9If8elLHrUujX3g2657uPXZzksBm9KNySFOo6vA+bPV+VIi+6eX+w+7Wur4s6eb6OeY19YOuBR4et4wCG+CGJO1YQCcdcwB7e1J5c57Jg4sWQT1z409pr+6TSzvz4U657mZHpU57paQAqjHKoC0yB+rUDfzgBXQesJhTityRVc9vxIJU4NKPEYsA+bvfPNQCJGJ8jOgsh0xxGqHerp7QIZB3indjSTMxIhE4DQhbh1PNQSHmHEjSj.xIR+3DEebhRONQfGmHriSDzwI533D8abhrMNQtFmnRiSTmwIpx3DwXbhHLNQ6Emn4hSzZwIRr3DoUbhhJNQIEmHfhSDNwIBl3DcRbh9HNQVDmHGhSjAwIpe3DUObhXGNQjCmnsgSzzvIZY3DILbhzENQwBmnTgSTnvIBS3DAIbhNDNQ+AmH6fSjavIxL3D0EbhpBNQLAmHhfSDOvIZF3DsBbhDANQZ.mnHfSTBvIJ.3Dh+NgvuS346T76cJd8NEcdmhFuSwd2oXs6Tj0cJR5NE4bmhStSwE2onf6TTucJJ2NESamhgsSQr1oHT6T7ncJ9yNEuYmhtrSQS1oXG6TrhcJ1vNEIXmh762eVEWERSfBpIPg0Dn.aBTnMAJ3l.EdSfBvIPg3DnfbBTXNAJPm.EpSfB1IPg6Dn.dBTHOAJnm.E1SfB7IPg9DnfeB9F+gP8U.PAei.w1UwUgAEn.gBTnPAJXn.ENTfBHJPgDEnfhBTXQAJvn.EZTfBNJPgGEn.jBTHRAJHo.ElTfBTJPgJEnfkBT3RA00MKUwUAMEnvlBTfSAJzo.E7TfBeJPAPEnPnBTPTAJLp.EHUfBkJPASEnvoBT.UAJjp.ETUfBqJPAVEnPqBTvUAM0yGnFPPgWYU3UVEdkUgWYU3UVEdkUgWYU3UVEdkMPOXhJtJ7JqBuxpvqrJ7JqBuxpvqrJ7JqddH8.QJ7JqdjH8LQ5ghzSEoGKROWjdvHEdkUgWYU3U1x5QwTwUgWYU3UVEdkUgWYU3UVEdkUgWYU3UVEdkshdFPUbU3UVEdkUgWYU3UVEdkUgWYUyKYU3UV0DS1p5gOUwUgWYU3UVEdkUgWYU3UVEdkUgWYU3UVEdksldpWUbU3UVEdkUgWYU3UVEdkUgWYU3UVEdkUgWYqqG2VEWEdkUgWYU3UVEdkUgWYU3UVEdk8a7peWqfuMqdDZnG4W8HnftrJnKqB5xpftrJnKqB5xpftrJnKqB5x9MzU.8YMYiR+FS8usonc7MDllR92lT7O9FI62Ye+sYEYDEnVYEnVYEnV4uA099o6e+O+UG2jnvdI+whca1s+u+wc2UoVC6bfT8yeKQw4T34Yehbj+we79Y5pMJUpgg9m2u3waqO1t9F2c0uHs+xcyF26R2ECMYOVTcSbTvEO9xGWuXxCggMuvc+qcRNtLc6ECuXW62N0ua65W732esV6+79KtXK9SYLtUWjd9GHzD+8JJWcz8FyN+WLumwQqO1De3xYO+1pWFEZ1cr6G2Ydc9Mv5OujW6zwDiOIsZYdBdJyFb5g0FWyl9efqLwMZL46m6OA+sJFd07Fae237Ix6W02DSqJx7z9EmWWcI9Ny5MSO+uciMit9S3n44aiCcCwDXjYMkef+y+N6WbUH+7Mwr9rolMq.9KU9ouSAWn6MelrM0jBac4UbWONwL57CWoGyC4m+bSZvfyw5EvOFz4gN7GcWgIEWTq1lQnwGB47apIE+3sfeX+7lmhNrMzg64udqI0mS0+rsAOde+HD+I9+vbSpeMWdcGS+u5c9eOAwG+oVXhucj+ID7CArC7GqBwGSfUlXLT05vmelVN64XNt3NS74r+yftWZ5NsV8uOrhZw6e2ahgcoDvQ1klcQ96Bsa4vaGkumO+e3RCcSpaKd+8ASLdTd7R99QuVth0G9xNrzMOZh288lWwvpv58W+VOrEu+u1DO47s+r1cMOcdMkeZbKGdonxZ9903tljyaTydNqEe97jI9Y+0ikc46e2zxgGp2twDi2pdAVOdUeVK976YSbsQmKqBf06unueIj+9CkZOy2eackIw+3e39V746VyIejpN3J9985VN+ddkY6Lm72IMyf0ikGO2hO+ewfIR6mg06uo94KP96OJqC96g2Jf06C+WGZw2Od0bxe8Z7EWYN6D1AeGx+GOuWrXu4z4yojoWesA+4C9pEe+4f4z4qTCVUbsAgWJG.4u+pRSv+4KB27ziv5wrpBj+9SpiGMmvch2f0av6RP96OfV9l4jeO+iZv5Q2WH2+d2r1+aVKpm4C7QILx4ST6p2456t8LgHnYTDe+7cSJBO45w0+wQtYdjP2GFLPI.p28HTZ6H99K3GqJmCwek+KzIxE4OpLex3GO.wGKE5Fw2uA+9quC11iwWtJx8pORe.964qZOBwGAk6Ew2++xjh65mf3ia08ibi8q59uX7opP7ewm1Ci35CvOBZZ5y3WtHGBZN5jIEAMa22bOtWLNhqe.+3lVu9lOvMkIQNLoaUhw+F22Dhk5YQb8E3GC5M8Y7w7HGtnOA+nwkP7whtah35u.SJdSdMDe7pzT372eq9g.Fe8EH93Y0rHt9D7ikGu2mwemG4PPyIVSJBZFz2r.20WFw0uf+yMWyqTuuAgeNtJxgU5QkY76VCL99.ECuOhquA+96rWb4.Fe+gHGdRcB7isOFNvfQxsNhq+qXR864IYCLH7zGOAm+9aEqqv8GlAwGQBeNhwG.+90b88C39Gagy+yXB1zplTe5O3YH9mq9ZL4kHF+.7in5Gf3iaPuBm+dnjjZb+muf36GTI6PDiu.98Uh2TY.2e5Hb96ypRfe7w+BH93F36QL9ScSL1TJYn4.V0+Ab96m4YSct+10CMMd1OfyWQL9D3GapLZnoOtAeBN+8EH4MLX3etXnYAVUEDw3WM34eV.w2C+U0Bm+drt1MMw3UgGg3W2e.TIhw2.+Hn9NH93Ukpv4u+5sE7if1uAw2eRsnNb9iWktf6OWBhuGdrQiHG1y+YvOdUqFDeempkWD474zaWbgYsu7toww8uMwN7WBvbiQPyXmYDNdYXLgediIbMBJ1wYPj.SqX2Gme5tZMrdDz6JGc+8cvOhu9NrdDTquimOHJ1gs5qCqGKEbN598n3XB+8xvv0zjbNZl2VIwto9IIRCCo4Kxcz8+OA+H97cv5oIwb77Gsic3U48v5QPi4Np9XRmXB+tLrdZRJH+8vuQWF6vVUwsBo4WdvQ0OeA9Q78QsBWiE0O434a5F6x7I0BX8Xo9VGUekdULg+uCVOVT9Jj+XqpqicnwRv5w4iN5n5uRfe7lbXT3Zrn5CGO+TuXGxoneTXLxJ3jipOy6GS8OlBqG+orP9iihLH142H2+DrdbWupipesfer+xGv5wK0Mb77YCic31aCX8HTlYDUeW3ho9OciCWiOpQiLYH.5nXG0zNNjluq8Hp9uL3mZJCqGKU5Nhm+abriZ5BquteU8FQ3CSmDS8upBqG2JFNxTxiIzMM1QMMSBo4GGOhvOpB9olhIgq8vW6xFwyWlE6nldv5Qn5aFQ3K2lGS8+dAVOFqYP9iYUQriZZAqGmOc4HB+oF3mZJ0NbMBEb+Hd90af5eroSanV2WVudDgOMeZL0+bFrd7n7YH+wQMuM1QMMf0iUUuLhvuZ.9olBsCS8vekNLhmOdVri.8aGdxOdp88QD91h4wT+2q6DlhWU9BxebTpEwNBztSHMecvHB+qI3m.kg0iviUFwyeuL1Qftv58cpZTGxeeq5Uqho920f0iWEu.xeb.56.rR++b4kgz76QiMKP502GS82SuLjl+r8Xd9dvOB5bGrdDTo6XyAOnw8ODS8+2CqGup2arICu09HT+6KZKCqGKJGN1zveREtNllOHtKMSzkiGy7G.+3kdW2vS3k5rwl99aEO7TLM+vbX83ktaFaJgTI1.0+9KMag0iWJlA4u+PO54XZ9hSv5wCskiY9If+09McyUgmvM06g72uosdaLM+Q+qBo4iWC4ONJ7Nn92+POEVO9P8Lj+9fF+RLMexSv5wE8xXl+C3umuT+CX89IIxOL1fi29zqwz7KMf0iPAuO1fBsjuGp+8cE6dcHwe5qwFDyr8gXZ9lrqCo4uCFy7q.+3t98v58cRmWYrg3bdLll+4.rdDpo9XChjU7FT+66kVAVORJ5hwF5N66wz7Qs6ERyu2ZByeC7O2CUMtW3IjTSxDCIOwGwz7SKg0iPYWNwfShN8Sn92upWf0iWfudhAWS2uho4qBf0iy+OXByOD7iSU0pe3IbWezDC1I8kSwz7WC5GR7CRmv5+TBp+8nR2BqGmTuXhohuR75fXZ9rMv5wr51IL+Sv+d+Nwmv5wI8V.4ueT4Wswz7aMg0iPw2A4OdTUNllE45AgD+0Gg7Gk2nRLMeWwfPh+wlIL+VvOVU8Hrdbn5cP96apenZLM+2av5Qn98SX8spE6vlp0f0iCE+Fj+djhA0io4C6LLj3u7Ij+3nfferozjggmvgZKA4ONddiXZ9wUv5wVIkmv7uaF6PP8Wg0iiRVCxer89EwN7pnEVOd8r4DletIgte1Bl0DO0BSo962.9w4O+dVTrUPqTyNOn26fe796.GiuFmR8+uLLglOM0EtFG5KIk4+C9w6225X72Noz7AkA+37q2AwGGZ6xTSEOnynVIz8+MNFe9pTZ9gcfebTu8P7wgttNk0WHJgpO9zw328So4KlB9w4eKCwGa0MH0z0eR8A3GqeZ5X7cWJM+wUwIz7wwiBQj1siRY8K.+X80UiX7+Ioz7IUA+37ytQgD+mzTyTeQ23jDp9KeD2eHOkle4EvONJ6bH93PGEor9HsSn5yGFw8OllRy2LC7iyeuEhO1J+V372eo+KvOV+dbD2eYdJM+y0cRn4yOAwGa5uHk0eA7i02UGw8eVkRyGUG7iyuGNNj3ucGb96iT5kIT8emwb+oGRo4m1C9wQ06ONbMh5+XJquS2DBeXxXt+0Soz7UyA+37+Sg3iMM2.m+9JoSfejTwpwb+ssoz7W8uJg3G7DDero2tTV+HvORJ30wb+uWSo4yZ.9wg9+.hOhZuGN+86DYWmP3O1wb+wioz7aG.+X4SCH9XSm2RY8o5kP3SQS39mejRy2sD7Sh9OIj329YJ89IB.+H90vIb+0Soz7eC5mP7SxlDtFA8Kkx5eA9Q7sYS39u1TZ9vK.+zKU.hOBZWFN+QQyGjP3eOOg6OWMkle7MvOV0e.hOB5VKk0WaXBgO90Dt+ciTZ9xUfe5kVLg4meAb9ihZB9QPOSJ2e2jQye5bID+n1oL+8VYr9cfeDznWJ2+OJilO0LJg3OMNk42mjYlhhZB9whtaR44CZmQyu9A3GKJVlx7+uLi0GbbB8lpVmxyOzMilu8dvO8RWRY8AtNyrCE0D7iG5umxyWzKil+czjDheVPJqevfLV+QvOtoUOkm+XXFMebqzDh+VqLVegQYlJnnlfeLnWlwymLNile9SvOZbPFq+PZFquYVhCGJIMimeIKilu9AvO8RixX8IJxLcQQMA+3PE2kwy2bSFM+8j7Dhe3lLV+hayX8SA+3PA6y34elkQymGUjP7G+Li02XAb9ihZB9wl5ky34iVlQyueB7iaeWjw5ebWFqO6MP+YeUeRNO+z8Yz78qA+zK8Jm0G4wL58WUG7ihZNJmmuZcFM+e5zDheZQNqexlLV+WvOJE0hbd9qmyH9AI2lP7WeLm0WYGb9fhZB9Q4w1kyym8RFwenD3G6Z+VNq+x9LVe4YP+YO.Vobd9sCYD+hMfe5k1ky5y7Fb9fhZB9wgRBK346dOi3ejOOg3G2of0u4yLV+ZvO1TueAO+2WYD+j1KRH9ySJX8cJAmOnnlfero3zBd9vfLh+hE7iMsVUv5+TNi0GeIze1ip+TAO+XkLheyyfeDz+0BVenZP8IJpI3GAk+nfmurdFw+oXUBwOubAqeTyLV+cvOBp0DhOtqaxI9QWdWBweO9FVeovbR+y6.+HnvU2DR52GkS7mJC9wa5taX8mhyY88uOwgEU42DdBiT6bhe0NvOdoe9Mr9TcxI8SCe.5+6uT9.DebUcyI9WSA+3kls2v5WcUN+9C.+3g5QH99CsN8xI9YceLgzO3zMr9V8yI8We.7iaJUg3ikpCyI9aUA+3CsYJq+kKme+Dqg9+9ez1SCO4WzUiyI9cu.9Q8G5Mk0GaRNoeaqmf9+9V8imFRueirbh+2LvOBveyTV+r7b98e.9wepkP7wppaxI9gWuIgzuX8TVeso4j9uOB9w+9G7BDeDpYVNwerF3Gm598or9ayy42uxyP+e+ipEhO9WJik4D+x8feT+iFSY84VkS5GGuE5+6GUI51P58ybeNw+DxARejt2x528PN+9a.+3VwvaCO4KOmrNm3m1aWBoeR1sr9dOkS5O+D3G+6OvLvOBU9bNwesA3G0W49aY8+1lyuenWf9+9s5mgmOjf0K4D+1CfeT+kC2x5C9ZNoecxqP+eeU+WP7wB0C4D+2kfeTelJ2x5GdLme+Sfe7n7BH9Hp464D+3A6SH8aRlw5K9QNo+8FvO99oudVH89q9Jm3O2D7irpFMi0e7TN+9sN.8+8WUJlEtFUZKHm3W+F3G0+YwLVeRaNoedmiP+eeSiGg3iU8UxI92q.+n9P6lw5WVMme+Yfe7p3aP7Ql90yI94t2X94AyX8MalS7y2B96320qOi4meQNwO27NyOu0bledXA+94dm4me4bledqBhe96uy7yGLm4mGWP7yu7Cled5bledRAwO+9OX942Nm4m2ofe+eev7yuaNyO+xBhe9nOY94aly7yupf3mu6Sle994L+7qKH94gew7y+bNyOueA+9E+h4mWdNyOePAwO+yuX94Mmy7ycED+7qNw7yiWv7yGUP7ye3DyO+pEL+7IE76u7DyO2sf4mmVP7ymTh4mmuf4mmWP7yesDyOe9BledQAwOOJf4m+vBle9zB98iFv7y2tf4meaAwO+q.le9wEL+74ED+7dVledoEL+7EED+70VledsEL+7UE76e0x7yCWx7yuqf3mmVl4m2YIyO+gBhe9dv+E9I45uj4m+XAwOOtRBou2jkL+7mJ32uK3GgJmtj4muof3mWB7i5+sZIyOeaAwOueUle9SKY946JH94OUk4m+5Rle9qE76OtJyO+ikL+78ED+77ZL+b6Rle9wBhe9wZL+7FKY94uUP7yaWm4mGsh4m+QA+9oqy7y6th4m+YAwOOnNyOe3Jle9oBhe9vFL+7rUL+7RED+7mav7ymsh4maKH94Wzf4me+Jled4BhedQSle9yqX94UKH94u0j4meXEyOuNr+8WYGVsO5s8uu5v+9e9q+M9W+S3Sp+Gw1+7u9+AnKCYTC</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="7" bypass="0" bypassSmoothing="0" prop_str_nodeName="MIDI In (ArturiaMidiEx) (1)"
+               prop_int_uiLastX="221" prop_int_uiLastY="364" prop_dbl_x="0.13989257812500000000"
+               prop_dbl_y="0.04028320312500000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" prop_bool_nodeGPScriptEnabled="1"
+               prop_str_nodeHandleName="ArturiaMidi" cmp="1">
+      <PLUGIN name="MIDI In (keyboard)" descriptiveName="TouchOSC Bridge" format="Internal"
+              category="MIDI IN Processor" manufacturer="Deskew Technologies, LLC"
+              version="1.0" file="424242" uid="67932" isInstrument="0" fileTime="0"
+              infoUpdateTime="0" numInputs="0" numOutputs="0" isShell="0" isEnabled="1"
+              useDelayedLoading="0" explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>6916.3ocabk0bhbzr86mhuyqJb8QWrGgsino6FDRrT.8hPuLAaZAg.I.swOj6u2aJpbaFesevLYRQ1YUUdx7b5Ibdj8+4+s++4+7WtdYc5NXRZXZxeD8vrsaWsIX3aGe4si+8OJYJUyV8GjcqXOPYtrxbi5h8Jhc02tpXsr9Wolxt5GotXth1dCwtXroxn9AOnj33WrqxzZ5G8.UppMqR0F5G9.Ut9K+Nprso9wOfS2.Soe7G8eb6fcGWcdGG9Sy9z+mN6Kc+rsGdY2gUXtN43tWB2r46uwAbASN93hm95aK3O++xd9pM6V73wun8q+z9yuMOb6OKge234hs.xlXxhlRTesxjMwTEzTawTUzTG0JqQ1DS0QSgpuVCxlXpIZpk9wkxgVJaTND8mArMqjqhwxbxJ1pHYqXrJmthsZb9J1pKIrXrAmwhslRJyFsk3bVrEHIsXzxIsXixknRroJbNK1nLIVLUiyXwFkHIhIJMZKlZxoKaqLkDcDSAbxJ1nTHTLUlSUwFkBsDSTFDw4d4ZbhJ1nLHVL0fSTwFkBIroJTFzVLEvIpXixfNhoxbhJ1nLHTLUkSTwFkBsDSTFDIkXM3DUrQYPrT1UhSTwFkBIhIJCZKlJyIpXixfNhopbhJ1nLHTLUmSTwFkBsDSTFDUlAIDnIwFCMIlDnIwFCMIlXnIwj.MI1XnIwj.MI1XnIwj.Mw1pyHShIFXpBaRvkDaLrjXRPkDaLnjXhwjDSBjjXiQjDSBfDaqAiGIlD3HwFiFIlXvnprIALRrwfQhIALRrwfQhIFLRLIfQrslLXjXR.iDaLXjXR.iDaLXjXhAipwlDvHwFCFIlDvHwFCFUS5uwnQJaBbjxHiGorI.RJiLhjxl.IoLxXRJaLnTcwlfJoLxvRhs.AWRYjAlT1XjIkMAZRYjwlT1DvIkQFcRYSfmTFY7IkMFfpgLOgfPoLxPTJaBFkxHCRorwnTJaBLkxHiSorQ4BNNodnOYrRwJM54jEy1rZ4++q3+OemWme9UxX+cKooWcQzFUTI9SLnWjk+DiODUg+DWJEUi+DeaKpA+olxurJHRTBjvDHwIPBTfDo.ITARrBjfIG8QVIZVUNIQSFAKxJQyJQyJQyJQyJQyJQqrDsxRzJq1BknUVhlLcTTYIZkknUVhVYIZUjnUQhVEIZUTmXRzpHQqhDMYvknJRzpHQqpDspRzpJQqpDsppKHRzpJQqpDspRzjYJhpIQqlDsZRzpIQqlDsZp6iRzpIQqlDsZRzpKQSZ2GUWhVcIZ0knUWhVc00eIZ0knUWhVCIZMjn0PhlzINpgDsFRzZHQqgpZShVCIZMkn0ThVSIZMkn0ThlzjLpoDslRzZpJt0U2px6Rp56RpB7RpJ7RpR7RpZ7Rph7Rpp7Rpx7Rp39KvJp3pAVzHKZnEM1hFbQitngWT3KAJ.l.qFOSEWEFSfBjIPgxDnfYj9BtGOt3g4q1tj5Cd2wU6Ot6sEO72+3OCL0ZBOJMZTu5pZ.1+ts65s6iUGNNb6Ftg.X7xGu+ge0ZKnGvS9lP+KK2cm1zu+.b1n9oP8U2s4q+kwvMaFd7gU6i1s839ca1rZ+AsanKTwCqX4ONaKe2l2ddk1xj2Nbb1i+xiZxmure0gCOt6WrN4qCq9DM7cxzFh3tO9WFxms4MH.+Y8JMqVsrW8Jpu3urje0HtrZlZUJ0v13687wq1rZ1geMN+hMJTmOqpTqFbj+855d+1c6W0Yyt4y17KxEokOJ6ke2R7tOn7s612gyfqW807cy1ujkOZ2KmObPUk99+bOIK09Gu+mu8H7Uq.yBjk1YX2Ac94vIQ+LLNdbxjI+zElllLdve+ieyeZ33NIo+rqi9lvOnstAhnI329ptgiS+6ezrToucHKcPX+ju+Yuoeue1uab2e1OAr+yjAgs5kDCO7dWm+EBSitrU3zewYdx3IcGN3mCx52JY7e+C6O9m+5kMuc+ia+4Ky1O64UPJ+yMOd33e3P4wNKZnyqKVf+yVQuSmWILu8JhxlNu1Wk8emZhFlNuZWm+TCQsRmWcKJXkDYIcndV3msh.jNT.K5qUQjZzcVxpyGVNQoJ2YApHqM3mCFDxIZP4Pom7IrUrVV9XE4iUkOJQS.eD0ibhpQNQrHmHRjSzFxIZB4DofbhDPNQ5Gmn3iST5wIB73DgcbhfNNQGGmneiSjswIx03DUZbh5LNQUFmHFiSDgwIZu3DMWbhVKNQhEmHshSTTwIJo3DATbhvINQvDmnShSzGwIxh3D4PbhLHNQ8Cmn5gSD6vIhb3DsMbhlFNQKCmHggSjtvIJV3DkJbhBENQXBmHHgSzgvI5O3DYGbhbCNQlAmntfSTUvIhI3DQDbh3ANQy.mnUfSjHvIRC3DEAbhR.NQA.mP72ID9cBOemheuSwq2ony6Tz3cJ16NEqcmhrtSQR2oHm6TbxcJt3NEEbmh5sSQ41oXZ6TLrcJh0NEgZmhGsSwe1o3M6TzkcJZxNE6XmhUrSwF1oHA6Tje+9yp3pPZBTPMAJrl.EXSfBsIPA2DnvaBT.NAJDm.EjSfByIPA5DnPcBTvNAJbm.EvSfB4IPA8DnvdBTfOAJzm.E7Sv23ODpuB.J3aDH1tJtJLn.EHTfBEJPACEnvgBT.QAJjn.ETTfBKJPAFEnPiBTvQAJ7n.EfTfBQJPAIEnvjBTfRAJTo.ErTfBWJnttYoJtJno.E1TfBbJPgNEnfmBT3SAJ.p.EBUfBhJPgQEn.oBTnTAJXp.ENUfBnJPgTEnfpBTXUAJvp.EZUfBtJnod9.0.BJ7JqBuxpvqrJ7JqBuxpvqrJ7JqBuxpvqrA5ASTwUgWYU3UVEdkUgWYU3UVEdkUgWY0yCoGHRgWY0iDomIROTjdpH8XQ54hzCFovqrJ7JqBuxVVOJlJtJ7JqBuxpvqrJ7JqBuxpvqrJ7JqBuxpvqrUzy.phqBuxpvqrJ7JqBuxpvqrJ7JqZdIqBuxplXxVUO7oJtJ7JqBuxpvqrJ7JqBuxpvqrJ7JqBuxpvqr0zS8phqBuxpvqrJ7JqBuxpvqrJ7JqBuxpvqrJ7Jac831p3pvqrJ7JqBuxpvqrJ7JqBuxpvqreiW86ZE7sY0iPC8H+pGAEzkUAcYUPWVEzkUAcYUPWVEzkUAcYUPW1lZtFZxFk9Ml5eaSQ63aHLMk7uMo3e7MR1uy99ayJxHJPsxJPsxJPsxeCp8cS2+6+7WcbShB6k7GK1sY29+9G2cWkZMryAR0O+sDEm6L+7rOQNx+3Od+Lc0FkJ0vP+y6W73s0GaWei6t5Wj1e4tYi6co6hglrGKptINJ3hGe4iqWL4gvvlW3t+0NIGWlt8hgWrq8am52sc8Kd76uVq8ed+EWrE+oLF2pKRO+CDZh+dEkqN5diYm+Kl2y3n0GahOb4rmea0KiBM6N18i6LuN+FX8mWxqc5XhwmjVsLOAOkYCN8vZiqYS+OvUl3FMl78y8mf+VECuZdisuab9D48q5ahoUEYdZ+hyqqtDemY8lom+2twlQW+Ibz77swgtgXBLxrlxOv+4em8KtJje9lXVe1TylU.+kJ+z2ofKz8lOS1lZRgst7JtqGmXFc9gqzi4g7yetIMXv4X8B3GC57PG9itqvjhKpUayHz3Cgb9M0jhe7VvOredySQG1F5v87Wu0j5yo5e11fGuueDh+D+eXtI0ulKutio+W8N+umf3i+TKLw2Nx+DB9g.1A9iUg3iIvJSLFpZc3yOSKm8bLGWbmI9b1+YP2KMcmVq92GVQs38u6MwvtTB3H6RytH+cg1sb3six2ym+ObogtI0sEu+9fIFOJOdIe+nWKWw5CeYGV5lGMw69dyqXXUX89qeqG1h2+Wahmb91eV6tlmNulxOMtkCuTTYMe+ZbWSx4MpYOm0hOedxD+r+5wxt78uaZ4vC0a2XhwaUu.qGupOqEe98rIt1nykUAv58Wz2uDxe+gRsm46ustxj3e7ObeK97cq4jORUGbEe+dcKmeOuxrclS96jlYv5wximawm+uXvDo8yv582T+7EH+8Gk0A+8vaEv58g+qCs36GuZN4udM9hqLmcB6fuC4+im2KVr2b574Txzqu1f+7Ae0hu+bvb57UpAqJt1fvKkCf72eUoI3+7Egad5QX8XVUAxe+I0wilS3Nwav5M3cIH+8GPKeybxum+QMX8n6Kj6euaV6+MqE0y7A9nDF47Ipc06b8c2dlPDzLJhue9tIEgmb835+3H2LORn6CCFnD.06dDJscDe+E7iUkyg3ux+E5D4h7GUlOY7iGf3ikBci362fe+02Aa6w3KWE4d0GoO.+87UsGg3ifx8h36+eYRwc8SP7ws59Qtw9Uc+WL9TUH9u3S6gQb8A3GAMM8Y7KWjCAMGcxjhfls6atG2KFGw0OfebSqWeyG3lxjHGlzsJw3ei6aBwR8rHt9B7iA8l9L9XdjCWzmfez3RH9XQ2MQb8WfIEuIuFhOdUZJb96uU+P.iu9BDe7rZVDWeB9wxi26y3uyibHn4DqIEAMC5aVf65Ki35Wv+4lq4Up22fvOGWE4vJ8nxL9cqAFeefhg2Gw02fe+c1Ktb.iu+PjCOoNA9w1GCGXvH4VGw0+ULo987jrAFDd5imfye+sh0U39Cyf3iHgOGw3Cfe+Zt99Ab+isv4+YLAaZUSpO8G7LD+yUeMl7RDie.9QT8CP7wMnWgyeOTRRMt+yWP78CpjcHhwW.+9JwapLf6OcDN+8YUIvO93eADebC78HF+otIFaJkLzb.q5+.N+8y7roN2e65glFO6Gv4qHFeB7iMUFMzzG2fOAm+9Bj7FFL7OWLzr.qpBhX7qF77OKf36g+pZgyeOVW6llX7pviP7q6O.pDw3afeDTeGDe7pRU372e81B9QP62f36OoVTGN+wqRWv8mKAw2CO1nQjC64+L3GupUChuuS0xKhb9b5sKtvr1Wd2z3392lXG9KAXtwHnYryLBGuLLlvOuwDtFAE63LHRfoUr6iyOcWsFVOB5ckit+9N3GwWeGVOBp02wyGDE6vV80g0ikBNGc+dTbLg+dYX3ZZRNGMyaqjX2T+jDoggz7E4N59+mfeDe9NX8zjXNd9i1wN7p7dX8HnwbGUeLoSLgeWFVOMIEj+d32nKicXqp3Vgz7KO3n5mu.+H99nVgqwh5mb77McicY9jZArdrTeqipuRuJlv+2AqGKJeExerU00wNzXIX837QGcT8WIvOdSNLJbMVT8gimepWrC4TzOJLFYEbxQ0m48io9GSg0i+TVH+wQQFD67aj6eBVOtqW0Q0uVvO1e4CX83k5FNd9rgwNb6sArdDJyLhpuKbwT+mtwgqwG0nQlLD.cTriZZGGRy20dDU+WF7SMkg0ikJcGwy+MN1QMcg0W2updiH7goSho9WUg0iaECGYJ4wD5lF6nllIgz7iiGQ3GUA+TSwjv0d3qcYi34KyhcTSOX8HT8MiH7kayio9eu.qGi0LH+wrpH1QMsf0iymtbDg+TC7SMkZGtFgBteDO+5MP8O1zoMTq6KqWOhvmlOMl5eNCVOdT9Lj+3nl2F6nlFv5wppWFQ3WM.+TSg1god3uRGFwyGOK1Qf9sCO4GO099HBeaw7Xp+60cBSwqJeA4ONJ0hXGAZ2IjluNXDg+0D7Sfxv5Q3wJi34uWF6HPWX89NUMpC4uuU8pUwT+6Zv5wqhW.4ON.8c.Vo+et7xPZ98nwlEH856io96oWFRye1dLOeO3GActCVOBpzcr4fGz39Gho9+6g0iW06M1jg2ZeDp+8Eskg0iEkCGaZ3OoBWGSyGD2klI5xwiY9Cfe7Ruqa3I7Rc1XSe+shGdJlleXNrd7R2MiMkPpDaf5e+klsv5wKEyf72enG8bLMewIX83g1xwL+Dv+Z+lt4pvS3l58P962zVuMll+n+Ugz7wqg7GGEdGT+6enmBqGendFxeePieIllO4IX83hdYLy+A72yWp+Ard+jD4GFavwae50XZ9kFv5Qnf2GaPgVx2C0+9thcuNj3O80XChY19PLMeS10gz72AiY9UfebW+dX89NoyqL1PbNOFSy+b.VOB0TerAQxJdCp+88Rq.qGIEcwXCcm88XZ9n18Bo42aMg4uA9m6gpF2K7DRpIYhgjm3iXZ9okv5QnrKmXvIQm9IT+6W0Kv5wKvWOwfqo6Wwz7UAv5w4+GLg4GB9wopZ0O7DtqOZhA6j9xoXZ9qA8CI9AoSX8eJA0+dToag0iSpWLwTwWIdcPLMe1FX8XVc6Dl+I3euem3SX83jdKf72Op7q1XZ9slv5Qn36f7GOpJGSyhb8fPh+5iP9ixaTIlluqXPHw+XyDleK3GqpdDVONT8NH+8M0OTMll+6MX8HT+9Ir9V0hcXS0Zv5wgheCxeORwf5wz7gcFFR7W9DxebTPvO1TZxvvS3Pskf7GGOuQLM+3JX8XqjxSX92MicHn9qv5wQIqA4O1d+hXGdUzBqGud1bByO2jP2OaAyZhmZgoT+8a.+37meOKJ1JnUpYmGz6cvOd+cfiwWiSo9+WFlPyml5BWiC8kjx7+A+386acL9amTZ9fxfeb906f3iCscYpohGzYTqD59+FGiOeUJM+vNvONp2dH93PWWmx5KDkP0Ge5X769oz7ESA+37ukg3is5FjZ55Oo9.7i0OMcL9tKkl+3p3DZ933QgHR61Qor9Efer95pQL9+jTZ9jpfeb9Y2nPh+SZpYpunabRBU+kOh6OjmRyu7B3GGkcNDebnihTVej1IT84Ci39GSSo4alA9w4u2BwGakeKb96uz+E3GqeONh6uLOkl+45NIz74mf3iM8Wjx5u.9w56pi39OqRo4ipC9w42CGGR72tCN+8QJ8xDp9uyXt+zCoz7S6A+3n58GGtFQ8eLk02oaBgOLYL2+5oTZ9p4feb9+oP7wllafyeekzIvORpX0Xt+11TZ9q9WkP7CdBhO1zaWJqeD3GIE75Xt+2qoz7YM.+3P+e.wGQs2Cm+9chrqSH7G6Xt+3wTZ9sCfer7oADeroyaor9T8RH7onIb+yORo46VB9IQ+mDR7a+Lkd+DAfeD+Z3Dt+5oTZ9uA8SH9IYSBWif9kRY8u.+H91rIb+WaJMe3Efe5kJ.wGAsKCm+nn4CRH7ummv8mqlRyO9F3Gq5O.wGAcqkx5qMLgvG+ZB2+tQJMe4JvO8RKlv7yu.N+QQMA+HnmIk6uaxn4OctDheT6Tl+dqLV+NvOBZzKk6+GkQymZFkP7mFmx76SxLSQQMA+XQ2Mo77Asyn4W+.7iEEKSY9+Wlw5CNNgdSUqS44G5lQy2dO3mdoKor9.WmY1ghZB9wC82S44K5kQy+NZRBwOKHk0OXPFq+H3G2zpmxyeLLilOtUZBweqUFquvnLSETTSvOFzKy34SFmQyO+I3GMNHi0eHMi02LKwgCkjlwyujkQyW+.3mdoQYr9DEYltnnlfebnh6x34atIil+dRdBwObSFqewsYr9ofebnf8Y77Oyxn4yiJRH9ielw5ar.N+QQMA+XS8xY77QKyn42OA9wsuKxX8OtKi0m8Fn+rupOImme59LZ990fe5kdky5i7XF89qpC9QQMGkyyWsNil+OcZBwOsHm0OYSFq+K3GkhZQNO+0yYD+fjaSH9qOly5qrCNePQMA+n7X6x44ydIi3OTB7icseKm0eYeFqu7Ln+rG.qTNO+1gLhewFvO8R6xY8YdCNePQMA+3PIgE77cumQ7OxmmP7i6Tv527YFqeM3Gap2ufm+6qLheR6EID+4IEr9NkfyGTTSvO1TbZAOeXPFwewB9wlVqJX8eJmw5iuD5O6Q0epfmerRFwu4YvOB5+ZAqOTMn9DE0D7ifxeTvyWVOi3+TrJg3mWtf0OpYFq+N3GA0ZBwG20M4D+nKuKg3uGeCquTXNo+4cfeDT3paBI86ixI9SkA+3Mc2Mr9Sw4r992m3vhp7aBOgQpcNwuZG3GuzO+FVepN4j9ogO.8+8WJe.hOtpt4D+qofe7Ry1aX8qtJme+Afe7P8HDe+gVmd4D+rtOlP5Gb5FVeq94j9qO.9wMkpP7wR0g4D+spfe7g1Lk0+xkyueh0P+e+OZ6ogm7K5pw4D+tW.+n9C8lx5iMImzus0SP+eeq9wSCo2uQVNw+aF3GA3uYJqeVdN+9O.+3O0RH9XU0M4D+vq2jP5WrdJqu1zbR+2GA+3e+CdAhOB0LKm3OVC7iSc+9TV+s4476W4Yn+u+Q0BwG+Kkwxbhe4dvOp+Qior9bqxI8ii2B8+8ipDcaH89YtOm3eB4.oOR2aY86dHme+MfebqX3sgm7kmSVmS7S6sKgzOI6VVeumxI8meB7i+8GXF3GgJeNm3u1.7i5qb+sr9eay42OzKP+e+V8yvyGRv5kbhe6AvOp+xgaY8AeMmzuN4Un+uup+KH9Xg5gbh+6RvOpOSkaY8COlyu+IvOdTdADeD078bhe7f8Ij9MIyX8E+Hmz+dC3Ge+zWOKjd+UekS7maB9QVUilw5OdJme+VGf9+9qJEyBWiJsEjS7qeC7i5+rXFqOoMmzOuyQn+uuowiP7wp9J4D+6UfeTencyX8Kqlyu+LvOdU7MH9HS+54D+b2aL+7fYr9lMyI94aA+c7650mw7yuHm3madm4m2ZNyOOrfe+buy7yubNyOuUAwO+82Y94Cly7yiKH94W9AyOOcNyOOof3me+GL+7amy7y6Tvu+uOX942Mm4meYAwOezmL+7MyY94WUP7y28IyOe+ble90ED+7vuX94eNm4m2ufe+hew7yKOm4mOnf3m+4WL+7lyY94tBhe9UmX94wKX94iJH94Obh4me0Ble9jB98Wdh4m6Vv7ySKH94SJw7yyWv7yyKH94uVh4mOeAyOunf3mGEv7yeXAyOeZA+9QCX94aWv7yusf3m+U.yO+3Ble97BhedOKyOuzBle9hBhe9ZKyOu1Ble9pB98uZY94gKY942UP7ySKy7y6rj4m+PAwOeO3+B+jb8Wx7yerf3mGWIgz2axRle9SE762E7iPkSWx7y2TP7yKA9Q8+Vsj4musf3m2uJyO+okL+7cED+7mpx7yecIyO+0B98GWk4m+wRle99BheddMletcIyO+XAwO+XMledikL+72JH94sqy7yiVw7y+nfe+z0Y94cWw7y+rf3mGTm4mObEyO+TAwOeXCled1JledoBhe9yMX94yVw7ysED+7KZv7yueEyOubAwOunIyO+4UL+7pED+72Zx7yOrh4mWG1+9qrCq1G8192Wc3+9O+0+E+q+I7I0+iX6e9O+eT0cFy.</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="8" bypass="0" bypassSmoothing="0" prop_str_nodeName="MIDI Out (Arturia KeyLab Essential 61)"
+               prop_int_uiLastX="263" prop_int_uiLastY="362" prop_dbl_x="0.08813476562500000000"
+               prop_dbl_y="0.12500000000000000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" prop_str_nodeHandleName="ArturiaOut"
+               prop_bool_nodeGPScriptEnabled="1" cmp="1">
+      <PLUGIN name="MIDI Out (Arturia KeyLab Essential 61)" descriptiveName="Arturia KeyLab Essential 61"
+              format="Internal" category="MIDI OUT Processor" manufacturer="Deskew Technologies, LLC"
+              version="1.0" file="434343" uid="6a0a7" isInstrument="0" fileTime="0"
+              infoUpdateTime="0" numInputs="0" numOutputs="0" isShell="0" isEnabled="1"
+              useDelayedLoading="0" explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>857.3ocYW1taZiEDFN2A6sPVt.ZOy46SUZjZQcqhTIEsgs+E4lZkXsfAgMp8xuDJwuie8+l4XfmGCddGw2la+628WWc0MK+x+846t+gUeX0mtde0gpsymad+LyaLydsUF2ZG25F25G2FF2FG2lF2lG2VHMXsHuDRLgLSH0DxMgjSH6DROg7yR9Y4u2H+rjeVxOK4mk7yR9YI+rjeNxOG4mi+gk7yQ94H+bjeNxOG4mi7yS94I+7jed9IOxOO4mm7yS94I+7jeAxu.4Wf7KP9E3QCxu.4Wf7KP9EH+hjeQxuH4Wj7KR9E4YWxuH4Wj7KR9kH+RjeIxuD4Wh7KQ9k3vExuD4Wh7KS9kI+xjeYxuL4Wl7KS9k4zOxuL4Wg7qP9UH+JjeExuB4Wg7qP9U334I4yb.sgSnMbDsgynMbHsgSoMbLsgyoMbPsgMc5pD1zIKSlrMYx5jI6SlrPYxFkIqT3cJBuTQrS15wlx6UDdwhvaVDd0hLraY9yUss0at+31uWe3xYKp1+gMaVs6x0d+L4kS+25t59u19vOa5e74Kmsno89c80Cuue8mtyWa0gp1t865Ne0vrq6pa+wx4mZ9S4GqZ++yM6eb0tGNcv4lue5zEO7wg5ubodeUW2pmOb7t1G2sso8oKePMsc8GNtstseY0IqtuZ6IZyt9tgi+mlM0ud5hlez70i8e5W8GpVT20U8Tc2oyu8l8aN9TS65ye2T2WeX8llt9qWt90eZVtVFprWt6Vt1c49Z4Z+vUCCUwgpzPUdnpfOYEDPY3oySkNTBPBHI.k.VBfIflEzrp6IPyBZVPyBZVPyBZVPyBZNPyAZNPyAZNPyAZNPyAZNPyAZdPyCZdPyCZdPyCZdPyCZdPyCZAPK.ZAPK.ZA0CHfV.zBfV.zBfVDzhfVDzhfVDzhpmGAsHnEAsHnk.sDnk.sDnk.sDnkTO9CZIPKAZYPKCZYPKCZYPKCZYPKql1.sLnU.sBnU.sBnU.sBnU.sBnUTC25oa03sQMeaTC3F0DtQMhaTy3F0PtQMkaTi4FE2QwJJt5fEcxhNZQmsnCWzoK53EU9hnBXDqNOSwUkwHpPFQkxHpXFQkyHpfFQkzHpnFQk0HNjWKpzFQE2Huj27xq4s2dyaU+Y4au52bXA5BC</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="9" bypass="0" bypassSmoothing="0" prop_str_nodeName="MIDI Monitor"
+               prop_int_uiLastX="1066" prop_int_uiLastY="300" prop_dbl_x="0.07788085937500000000"
+               prop_dbl_y="0.07543945312500000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="MIDI Monitor" format="Internal" category="MIDI Utility"
+              manufacturer="Deskew Technologies, LLC" version="1.0" file="424262"
+              uid="6793c" isInstrument="0" fileTime="0" infoUpdateTime="0"
+              numInputs="0" numOutputs="1" isShell="0" isEnabled="1" useDelayedLoading="0"
+              explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>52.3o8ByYiTTYFXfAaBvmPc2S+BNDGCwUEB1C+CO3HC10H7zOW7zYWC1VkLPI8siA..s2kB1B</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="10" bypass="0" bypassSmoothing="0" prop_str_nodeName="MIDI Monitor (1)"
+               prop_int_uiLastX="1116" prop_int_uiLastY="517" prop_dbl_x="0.14648437500000000000"
+               prop_dbl_y="0.07421875000000000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="MIDI Monitor" format="Internal" category="MIDI Utility"
+              manufacturer="Deskew Technologies, LLC" version="1.0" file="424262"
+              uid="6793c" isInstrument="0" fileTime="0" infoUpdateTime="0"
+              numInputs="0" numOutputs="1" isShell="0" isEnabled="1" useDelayedLoading="0"
+              explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>52.3o8ByYiTTYFXfAaBvmPc2S+BNDGCwUEB1C+CO3HC10H7zOW7zYWC1VkLPI8siA..s2kB1B</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <CONNECTION srcID="5" srcChannel="0" dstID="2" dstChannel="0"/>
+    <CONNECTION srcID="5" srcChannel="1" dstID="2" dstChannel="1"/>
+    <CONNECTION srcID="6" srcChannel="4096" dstID="9" dstChannel="4096"/>
+    <CONNECTION srcID="7" srcChannel="4096" dstID="10" dstChannel="4096"/>
+    <CONNECTION srcID="9" srcChannel="4096" dstID="8" dstChannel="4096"/>
+    <RACKVIEW>
+      <RACKUNIT size="11" style="4" color="ff4682b4" ver="5.0">
+        <WIDGET type="4" style="0" id="2" x="0.1378653113087675" y="0.1090686274509804"
+                width="0.1588310038119441" height="0.1642156862745098" sendScaledValueChangedOnly="0"
+                caption="FXA" captionIncludesAttribute="0" hideTemporaryValueDisplay="0"
+                hideInPresentationView="0" widgetIgnoresMouse="1" overrideName="1"
+                captionVisible="0" captionHeight="0.2000000029802322" reflectMIDI=""
+                reflectMIDIOn="0" midiThru="0" midiSource="" midiDevice="" midiData="1065353216"
+                rigId="4096" textColor="ffffffff" nodeId="0" paramIndex="-1"
+                widgetValue="1.0" backPlate="10" backPlateVisible="1" invertMIDI="0"
+                displayRange="0" ignoresVariations="0" followHardware="0" relativeMode="0"
+                enableDirectedOSC="0" directedOSCAddressPattern="" directedOSCIPAddress=""
+                directedOSCPort="9001" directedOSCTargetName="" widgetDirectedOSCType="0"
+                widgetDirectedMinIntValue="0" widgetDirectedMaxIntValue="127"
+                widgetDirectedMinDoubleValue="0.0" widgetDirectedMaxDoubleValue="1.0"
+                widgetDirectedStringListValue="T2ZmCk9u" widgetHandle="" enableOSC="0"
+                invertOSC="0" groupName="" widgetMoveBehavior="0" updateOnLoadGig="0"
+                updateOnActivateRackspace="0" setDefaultDoubleClickResetValue="0.0"
+                globalParam="-1" globalAssignedParameterNumber="-1" bckgColor="3c3c3c"
+                outlineColor="ff808080" outlineRound="4" outlineThick="2" fontSize="30.0"
+                textPos="36" usesDimming="1.0">
+          <GPSCALE color="ff4682b4" min="0.0" max="100.0" v="2">8008...........flYlYlYlYt+nYlYlYlYl7OzLyLyLyLS+ilYlYlYlY1+.........9OzLyLyLyLi+yYlYlYlYl4+nYlYlYlYl9OMyLyLyLyr+C........7+nYlYlYlYF+OzLyLyLyLy+SyLyLyLyL8+blYlYlYlY+O........3+ilYlYlYlY9+PyLyLyLyr+OMyLyLyLy7+yYlYlYlYl++..........PMyLyLyLy..jlYlYlYlY..clYlYlYlI.PzLyLyLyLC.D........A.0LyLyLyLS.PZlYlYlYlE.zYlYlYlYlA.QyLyLyLyb.P........H.TyLyLyLyLB.oYlYlYlYl.PmYlYlYlYJ.DMyLyLyLyB.A.......v.PMyLyLyLyL.jlYlYlYlYC.clYlYlYl4.PzLyLyLyLO.D........D.clYlYlYlAAPMyLyLyLyP.zLyLyLyLSD.oYlYlYlYFAP........R.zYlYlYlYlD.0LyLyLyLKAPzLyLyLyLS.jlYlYlYl4D.A.......PAPmYlYlYlYT.TyLyLyLyLE.QyLyLyLyTAPZlYlYlYlU.D.......fE.clYlYlYlYAPMyLyLyLyV.DMyLyLyLyE.oYlYlYlYdAP........X.zYlYlYlYFF.0LyLyLyLiAPzLyLyLyLY.jlYlYlYlYF.A.......nAPmYlYlYlYZ.TyLyLyLyrF.QyLyLyLyrAPZlYlYlYla.D........G.clYlYlYlwAPMyLyLyLyb.DMyLyLyLSG.oYlYlYlY1AP........d.zYlYlYlYlG.0LyLyLyL6APzLyLyLyLe.jlYlYlYl4G.A........BPyLyLyLyLf.zYlYlYlYFH.oYlYlYlYBBPMyLyLyLyf.D.......PH.MyLyLyLyDBPmYlYlYlYg.jlYlYlYlYH.0LyLyLyLGBP........h.zLyLyLyLiH.clYlYlYlIBPZlYlYlYlh.TyLyLyLyrH.A.......LBPzLyLyLyLi.zYlYlYlY1H.oYlYlYlYNBPMyLyLyLyi.D........I.QyLyLyLyPBPmYlYlYlYj.jlYlYlYlII.0LyLyLyLSBP........k.DMyLyLyLSI.clYlYlYlUBPZlYlYlYlk.TyLyLyLybI.A.......XBPzLyLyLyLl.zYlYlYlYlI.oYlYlYlYZBPMyLyLyLyl.D.......vI.QyLyLyLybBPmYlYlYlYm.jlYlYlYl4I.0LyLyLyLeBP........n.DMyLyLyLCJ.clYlYlYlgBPZlYlYlYln.TyLyLyLyLJ.A.......jBPzLyLyLyLo.zYlYlYlYVJ.oYlYlYlYlBPMyLyLyLyo.D.......fJ.QyLyLyLynBPmYlYlYlYp.jlYlYlYloJ.0LyLyLyLqBP........q.DMyLyLyLyJ.clYlYlYlsBPZlYlYlYlq.TyLyLyLy7J.A.......vBPzLyLyLyLr.zYlYlYlYFK.oYlYlYlYxBPMyLyLyLyr.D.......PK.QyLyLyLyzBPmYlYlYlYs.jlYlYlYlYK.0LyLyLyL2BP........t.DMyLyLyLiK.clYlYlYl4BPZlYlYlYlt.TyLyLyLyrK.A.......7BPzLyLyLyLu.zYlYlYlY1K.oYlYlYlY9BPMyLyLyLyu.D........L.oYlYlYlY.CPyLyLyLyLv.TyLyLyLyDL.clYlYlYlACP.......fv.jlYlYlYlIL.MyLyLyLyBCPMyLyLyLyv.zYlYlYlYNL.A.......DCPZlYlYlYFw.zLyLyLyLSL.0LyLyLyLECPmYlYlYlYw.D.......XL.oYlYlYlYFCPyLyLyLyrw.TyLyLyLybL.clYlYlYlGCP........x.jlYlYlYlgL.MyLyLyLyHCPMyLyLyLSx.zYlYlYlYlL.A.......JCPZlYlYlYlx.zLyLyLyLqL.0LyLyLyLKCPmYlYlYl4x.D.......vL.oYlYlYlYLCPzLyLyLyLy.TyLyLyLyzL.clYlYlYlMCP.......fy.jlYlYlYl4L.QyLyLyLyNCPMyLyLyLyy.zYlYlYlY9L.A.......PCPZlYlYlYFz.DMyLyLyLCM.0LyLyLyLQCPmYlYlYlYz.D.......HM.oYlYlYlYRCPzLyLyLyrz.TyLyLyLyLM.clYlYlYlSCP........0.jlYlYlYlQM.QyLyLyLyTCPMyLyLyLS0.zYlYlYlYVM.A.......VCPZlYlYlYl0.DMyLyLyLaM.0LyLyLyLWCPmYlYlYl40.D.......fM.oYlYlYlYXCPzLyLyLyL1.TyLyLyLyjM.clYlYlYlYCP.......f1.jlYlYlYloM.QyLyLyLyZCPMyLyLyLy1.zYlYlYlYtM.A.......bCPZlYlYlYF2.DMyLyLyLyM.0LyLyLyLcCPmYlYlYlY2.D.......3M.oYlYlYlYdCPzLyLyLyr2.TyLyLyLy7M.clYlYlYleCP........3.jlYlYlYlAN.QyLyLyLyfCPMyLyLyLS3.zYlYlYlYFN.A.......hCPZlYlYlYl3.DMyLyLyLKN.0LyLyLyLiCPmYlYlYl43.D.......PN.oYlYlYlYjCPzLyLyLyL4.TyLyLyLyTN.clYlYlYlkCP.......f4.jlYlYlYlYN.QyLyLyLylCPMyLyLyLy4.zYlYlYlYdN.A.......nCPZlYlYlYF5.DMyLyLyLiN.0LyLyLyLoCPmYlYlYlY5.D.......nN.oYlYlYlYpCPzLyLyLyr5.TyLyLyLyrN.clYlYlYlqCP........6.jlYlYlYlwN.QyLyLyLyrCPMyLyLyLS6.zYlYlYlY1N.A.......tCPZlYlYlYl6.DMyLyLyL6N.0LyLyLyLuCPmYlYlYl46.D........O.oYlYlYlYvCPzLyLyLyL7.TyLyLyLyDO.clYlYlYlwCP.......f7.jlYlYlYlIO.QyLyLyLyxCPMyLyLyLy7.zYlYlYlYNO.A.......zCPZlYlYlYF8.DMyLyLyLSO.0LyLyLyL0CPmYlYlYlY8.D.......XO.oYlYlYlY1CPzLyLyLyr8.TyLyLyLybO.clYlYlYl2CP........9.jlYlYlYlgO.QyLyLyLy3CPMyLyLyLS9.zYlYlYlYlO.A.......5CPZlYlYlYl9.DMyLyLyLqO.0LyLyLyL6CPmYlYlYl49.D.......vO.oYlYlYlY7CPzLyLyLyL+.TyLyLyLyzO.clYlYlYl8CP.......f+.jlYlYlYl4O.QyLyLyLy9CPMyLyLyLy+.zYlYlYlY9O.A........DPMyLyLyLC.AjlYlYlYlAP.clYlYlYl.DPyLyLyLyL.AD.......DP.0LyLyLyLADPZlYlYlYV.AzYlYlYlYFP.MyLyLyLyADP.......f.ATyLyLyLyHP.oYlYlYlYBDPmYlYlYlo.AzLyLyLyLKP.A.......CDPMyLyLyLy.AjlYlYlYlMP.clYlYlYlCDPyLyLyLy7.AD.......PP.0LyLyLyLDDPZlYlYlYFAAzYlYlYlYRP.MyLyLyLyDDP.......PAATyLyLyLyTP.oYlYlYlYEDPmYlYlYlYAAzLyLyLyLWP.A.......FDPMyLyLyLiAAjlYlYlYlYP.clYlYlYlFDPyLyLyLyrAAD.......bP.0LyLyLyLGDPZlYlYlY1AAzYlYlYlYdP.MyLyLyLyGDP........BATyLyLyLyfP.oYlYlYlYHDPmYlYlYlIBAzLyLyLyLiP.A.......IDPMyLyLyLSBAjlYlYlYlkP.clYlYlYlIDPyLyLyLybBAD.......nP.0LyLyLyLJDPZlYlYlYlBAzYlYlYlYpP.MyLyLyLyJDP.......vBATyLyLyLyrP.oYlYlYlYKDPmYlYlYl4BAzLyLyLyLuP.A.......LDPMyLyLyLCCAjlYlYlYlwP.clYlYlYlLDPzLyLyLyLCAD.......zP.0LyLyLyLMDPZlYlYlYVCAzYlYlYlY1P.QyLyLyLyMDP.......fCATyLyLyLy3P.oYlYlYlYNDPmYlYlYloCADMyLyLyL6P.A.......ODPMyLyLyLyCAjlYlYlYl8P.clYlYlYlODPzLyLyLy7CAD........Q.0LyLyLyLPDPZlYlYlYFDAzYlYlYlYBQ.QyLyLyLyPDP.......PDATyLyLyLyDQ.oYlYlYlYQDPmYlYlYlYDADMyLyLyLGQ.A.......RDPMyLyLyLiDAjlYlYlYlIQ.clYlYlYlRDPzLyLyLyrDAD.......LQ.0LyLyLyLSDPZlYlYlY1DAzYlYlYlYNQ.QyLyLyLySDP........EATyLyLyLyPQ.oYlYlYlYTDPmYlYlYlIEADMyLyLyLSQ.A.......UDPMyLyLyLSEAjlYlYlYlUQ.clYlYlYlUDPzLyLyLybEAD.......XQ.0LyLyLyLVDPZlYlYlYlEAzYlYlYlYZQ.QyLyLyLyVDP.......vEATyLyLyLybQ.oYlYlYlYWDPmYlYlYl4EADMyLyLyLeQ.A.......XDPMyLyLyLCFAjlYlYlYlgQ.clYlYlYlXDPzLyLyLyLFAD.......jQ.0LyLyLyLYDPZlYlYlYVFAzYlYlYlYlQ.QyLyLyLyYDP.......fFATyLyLyLynQ.oYlYlYlYZDPmYlYlYloFADMyLyLyLqQ.A.......aDPMyLyLyLyFAjlYlYlYlsQ.clYlYlYlaDPzLyLyLy7FAD.......vQ.0LyLyLyLbDPZlYlYlYFGAzYlYlYlYxQ.QyLyLyLybDP.......PGATyLyLyLyzQ.oYlYlYlYcDPmYlYlYlYGADMyLyLyL2Q.A.......dDPMyLyLyLiGAjlYlYlYl4Q.clYlYlYldDPzLyLyLyrGAD.......7Q.0LyLyLyLeDPZlYlYlY1GAzYlYlYlY9Q.QyLyLyLyeDP........HATyLyLyLy.R.oYlYlYlYfDPmYlYlYlIHADMyLyLyLCR.A.......gDPMyLyLyLSHAjlYlYlYlER.clYlYlYlgDPzLyLyLybHAD.......HR.0LyLyLyLhDPZlYlYlYlHAzYlYlYlYJR.QyLyLyLyhDP.......vHATyLyLyLyLR.oYlYlYlYiDPmYlYlYl4HADMyLyLyLOR.A.......jDPMyLyLyLCIAjlYlYlYlQR.clYlYlYljDPzLyLyLyLIAD.......TR.0LyLyLyLkDPZlYlYlYVIAzYlYlYlYVR.QyLyLyLykDP.......fIATyLyLyLyXR.oYlYlYlYlDPmYlYlYloIADMyLyLyLaR.A.......mDPMyLyLyLyIAjlYlYlYlcR.clYlYlYlmDPzLyLyLy7IAD.......fR.0LyLyLyLnDPZlYlYlYFJAzYlYlYlYhR.QyLyLyLynDP.......PJATyLyLyLyjR.oYlYlYlYoDPmYlYlYlYJADMyLyLyLmR.A.......pDPMyLyLyLiJAjlYlYlYloR.clYlYlYlpDPzLyLyLyrJAD.......rR.0LyLyLyLqDPZlYlYlY1JAzYlYlYlYtR.QyLyLyLyqDP........KATyLyLyLyvR.oYlYlYlYrDPmYlYlYlIKADMyLyLyLyR.A.......sDPMyLyLyLSKAjlYlYlYl0R.clYlYlYlsDPzLyLyLybKAD.......3R.0LyLyLyLtDPZlYlYlYlKAzYlYlYlY5R.QyLyLyLytDP.......vKATyLyLyLy7R.oYlYlYlYuDPmYlYlYl4KADMyLyLyL+R.A.......vDPMyLyLyLCLAjlYlYlYlAS.clYlYlYlvDPzLyLyLyLLAD.......DS.0LyLyLyLwDPZlYlYlYVLAzYlYlYlYFS.QyLyLyLywDP.......fLATyLyLyLyHS.oYlYlYlYxDPmYlYlYloLADMyLyLyLKS.A.......yDPMyLyLyLyLAjlYlYlYlMS.clYlYlYlyDPzLyLyLy7LAD.......PS.0LyLyLyLzDPZlYlYlYFMAzYlYlYlYRS.QyLyLyLyzDP.......PMATyLyLyLyTS.oYlYlYlY0DPmYlYlYlYMADMyLyLyLWS.A.......1DPMyLyLyLiMAjlYlYlYlYS.clYlYlYl1DPzLyLyLyrMAD.......bS.0LyLyLyL2DPZlYlYlY1MAzYlYlYlYdS.QyLyLyLy2DP........NATyLyLyLyfS.oYlYlYlY3DPmYlYlYlINADMyLyLyLiS.A.......4DPMyLyLyLSNAjlYlYlYlkS.clYlYlYl4DPzLyLyLybNAD.......nS.0LyLyLyL5DPZlYlYlYlNAzYlYlYlYpS.QyLyLyLy5DP.......vNATyLyLyLyrS.oYlYlYlY6DPmYlYlYl4NADMyLyLyLuS.A.......7DPMyLyLyLCOAjlYlYlYlwS.clYlYlYl7DPzLyLyLyLOAD.......zS.0LyLyLyL8DPZlYlYlYVOAzYlYlYlY1S.QyLyLyLy8DP.......fOATyLyLyLy3S.oYlYlYlY9DPmYlYlYloOADMyLyLyL6S.A.......+DPMyLyLyLyOAjlYlYlYl8S.clYlYlYl+DPzLyLyLy7OAD........T.clYlYlYF.EPMyLyLyLCPAzLyLyLyLAT.oYlYlYlY.EP.......HPAzYlYlYlYBT.0LyLyLyr.EPyLyLyLyLPAjlYlYlYlCT.A.......AEPmYlYlYlQPATyLyLyLyDT.MyLyLyLSAEPZlYlYlYVPAD.......FT.clYlYlYlAEPMyLyLyLaPAzLyLyLyLGT.oYlYlYl4AEP.......fPAzYlYlYlYHT.0LyLyLyLBEPyLyLyLyjPAjlYlYlYlIT.A......fBEPmYlYlYloPATyLyLyLyJT.MyLyLyLyBEPZlYlYlYtPAD.......LT.clYlYlYFCEPMyLyLyLyPAzLyLyLyLMT.oYlYlYlYCEP.......3PAzYlYlYlYNT.0LyLyLyrCEPyLyLyLy7PAjlYlYlYlOT.A.......DEPmYlYlYlAQATyLyLyLyPT.MyLyLyLSDEPZlYlYlYFQAD.......RT.clYlYlYlDEPMyLyLyLKQAzLyLyLyLST.oYlYlYl4DEP.......PQAzYlYlYlYTT.0LyLyLyLEEPyLyLyLyTQAjlYlYlYlUT.A......fEEPmYlYlYlYQATyLyLyLyVT.MyLyLyLyEEPZlYlYlYdQAD.......XT.clYlYlYFFEPMyLyLyLiQAzLyLyLyLYT.oYlYlYlYFEP.......nQAzYlYlYlYZT.0LyLyLyrFEPyLyLyLyrQAjlYlYlYlaT.A.......GEPmYlYlYlwQATyLyLyLybT.MyLyLyLSGEPZlYlYlY1QAD.......dT.clYlYlYlGEPMyLyLyL6QAzLyLyLyLeT.oYlYlYl4GEP........RAzYlYlYlYfT.0LyLyLyLHEPyLyLyLyDRAjlYlYlYlgT.A......fHEPmYlYlYlIRATyLyLyLyhT.MyLyLyLyHEPZlYlYlYNRAD.......jT.clYlYlYFIEPMyLyLyLSRAzLyLyLyLkT.oYlYlYlYIEP.......XRAzYlYlYlYlT.0LyLyLyrIEPyLyLyLybRAjlYlYlYlmT.A.......JEPmYlYlYlgRATyLyLyLynT.MyLyLyLSJEPZlYlYlYlRAD.......pT.clYlYlYlJEPMyLyLyLqRAzLyLyLyLqT.oYlYlYl4JEP.......vRAzYlYlYlYrT.0LyLyLyLKEPyLyLyLyzRAjlYlYlYlsT.A......fKEPmYlYlYl4RATyLyLyLytT.MyLyLyLyKEPZlYlYlY9RAD.......vT.clYlYlYFLEPMyLyLyLCSAzLyLyLyLwT.oYlYlYlYLEP.......HSAzYlYlYlYxT.0LyLyLyrLEPzLyLyLyLSAjlYlYlYlyT.A.......MEPmYlYlYlQSATyLyLyLyzT.QyLyLyLSMEPZlYlYlYVSAD.......1T.clYlYlYlMEPMyLyLyLaSADMyLyLyL2T.oYlYlYl4MEP.......fSAzYlYlYlY3T.0LyLyLyLNEPzLyLyLyjSAjlYlYlYl4T.A......fNEPmYlYlYloSATyLyLyLy5T.QyLyLyLyNEPZlYlYlYtSAD.......7T.clYlYlYFOEPMyLyLyLySADMyLyLyL8T.oYlYlYlYOEP.......3SAzYlYlYlY9T.0LyLyLyrOEPzLyLyLy7SAjlYlYlYl+T.A.......PEPmYlYlYlATATyLyLyLy.U.QyLyLyLSPEPZlYlYlYFTAD.......BU.clYlYlYlPEPMyLyLyLKTADMyLyLyLCU.oYlYlYl4PEP.......PTAzYlYlYlYDU.0LyLyLyLQEPzLyLyLyTTAjlYlYlYlEU.A......fQEPmYlYlYlYTATyLyLyLyFU.QyLyLyLyQEPZlYlYlYdTAD.......HU.clYlYlYFREPMyLyLyLiTADMyLyLyLIU.oYlYlYlYREP.......nTAzYlYlYlYJU.0LyLyLyrREPzLyLyLyrTAjlYlYlYlKU.A.......SEPmYlYlYlwTATyLyLyLyLU.QyLyLyLSSEPZlYlYlY1TAD.......NU.clYlYlYlSEPMyLyLyL6TADMyLyLyLOU.oYlYlYl4SEP........UAzYlYlYlYPU.0LyLyLyLTEPzLyLyLyDUAjlYlYlYlQU.A......fTEPmYlYlYlIUATyLyLyLyRU.QyLyLyLyTEPZlYlYlYNUAD.......TU.clYlYlYFUEPMyLyLyLSUADMyLyLyLUU.oYlYlYlYUEP.......XUAzYlYlYlYVU.0LyLyLyrUEPzLyLyLybUAjlYlYlYlWU.A.......VEPmYlYlYlgUATyLyLyLyXU.QyLyLyLSVEPZlYlYlYlUAD.......ZU.clYlYlYlVEPMyLyLyLqUADMyLyLyLaU.oYlYlYl4VEP.......vUAzYlYlYlYbU.0LyLyLyLWEPzLyLyLyzUAjlYlYlYlcU.A......fWEPmYlYlYl4UATyLyLyLydU.QyLyLyLyWEPZlYlYlY9UAD.......fU.clYlYlYFXEPMyLyLyLCVADMyLyLyLgU.oYlYlYlYXEP.......HVAzYlYlYlYhU.0LyLyLyrXEPzLyLyLyLVAjlYlYlYliU.A.......YEPmYlYlYlQVATyLyLyLyjU.QyLyLyLSYEPZlYlYlYVVAD.......lU.clYlYlYlYEPMyLyLyLaVADMyLyLyLmU.oYlYlYl4YEP.......fVAzYlYlYlYnU.0LyLyLyLZEPzLyLyLyjVAjlYlYlYloU.A......fZEPmYlYlYloVATyLyLyLypU.QyLyLyLyZEPZlYlYlYtVAD.......rU.clYlYlYFaEPMyLyLyLyVADMyLyLyLsU.oYlYlYlYaEP.......3VAzYlYlYlYtU.0LyLyLyraEPzLyLyLy7VAjlYlYlYluU.A.......bEPmYlYlYlAWATyLyLyLyvU.QyLyLyLSbEPZlYlYlYFWAD.......xU.clYlYlYlbEPMyLyLyLKWADMyLyLyLyU.oYlYlYl4bEP.......PWAzYlYlYlYzU.0LyLyLyLcEPzLyLyLyTWAjlYlYlYl0U.A......fcEPmYlYlYlYWATyLyLyLy1U.QyLyLyLycEPZlYlYlYdWAD.......3U.clYlYlYFdEPMyLyLyLiWADMyLyLyL4U.oYlYlYlYdEP.......nWAzYlYlYlY5U.0LyLyLyrdEPzLyLyLyrWAjlYlYlYl6U.A.......eEPmYlYlYlwWATyLyLyLy7U.QyLyLyLSeEPZlYlYlY1WAD.......9U.clYlYlYleEPMyLyLyL6WADMyLyLyL+U.oYlYlYl4eEP........XAzYlYlYlY.V.0LyLyLyLfEPzLyLyLyDXAjlYlYlYlAV.A......ffEPmYlYlYlIXATyLyLyLyBV.QyLyLyLyfEPZlYlYlYNXAD.......DV.clYlYlYFgEPMyLyLyLSXADMyLyLyLEV.oYlYlYlYgEP.......XXAzYlYlYlYFV.0LyLyLyrgEPzLyLyLybXAjlYlYlYlGV.A.......hEPmYlYlYlgXATyLyLyLyHV.QyLyLyLShEPZlYlYlYlXAD.......JV.clYlYlYlhEPMyLyLyLqXADMyLyLyLKV.oYlYlYl4hEP.......vXAzYlYlYlYLV.0LyLyLyLiEPzLyLyLyzXAjlYlYlYlMV.A......fiEPmYlYlYl4XATyLyLyLyNV.QyLyLyLyiEPZlYlYlY9XAD.......PV.A<UserCurves/>
+          </GPSCALE>
+          <FONTPROPERTIES FontName="&lt;Sans-Serif&gt;" FontHeight="30" Bold="0" Italic="0"
+                          Underlined="0"/>
+        </WIDGET>
+      </RACKUNIT>
+    </RACKVIEW>
+    <PRESET name="Default"/>
+    <SCRIPT_CONTENT>/******************************************************
+//
+// Global Script
+//
+******************************************************/
+var 
+Arturia : MidiInBlock
+//ArturiaMidi : MidiInBlock
+//ArturiaOut : MidiOutBlock
+LCDRows : string[2]
+SySx : SysexMessage
+
+
+const
+
+KEYLAB_LCD_HEAD  : String  = &quot;F0 00 20 6B 7F 42 04 00 60 01 &quot; 
+KEYLAB_LCD_SEP   : String  = &quot;00 02 &quot;
+KEYLAB_LCD_END   : String  = &quot;00 F7&quot;
+KEYCOUNT         : integer = 8
+
+
+// Get SysexMessage format to send Text Row 1/2 to KeyLab LCD   
+
+Function KeylabLCD(rowStr1 : string ,rowStr2 :string) Returns String
+&#9;
+&#9;result = KEYLAB_LCD_HEAD + StringToHexString(rowStr1) + KEYLAB_LCD_SEP + StringToHexString(rowStr2) + KEYLAB_LCD_END
+&#9;
+End
+
+Initialization
+&#9;var strBlank ,rowStr1 , rowStr2 : string
+&#9;rowStr1=&quot;### WELCOME  ###&quot; 
+&#9;rowStr2=&quot;### TO GIG!  ###&quot;
+&#9;SySx=KeylabLCD(rowStr1, rowStr2)
+&#9;SendSysexInternalNow(Arturia,SySx)
+&#9;
+End
+
+
+
+// Split a string in two strings array of 16 char 
+// Row 1 
+// Row 2
+// Return global var LCDRows : string[2]
+Function SpiltStringArray(str : string) 
+&#9;
+&#9;var len: integer
+&#9;var fd: integer 
+&#9;
+&#9;LCDRows[1]=&quot;&quot;
+&#9;LCDRows[2]=&quot;&quot;
+&#9;fd= IndexOfSubstring(str,&quot;%&quot;,false)
+&#9;Print(&quot;# &quot; + fd)
+&#9;
+&#9;len= Length(str)
+&#9;if len&gt;0  and fd==-1  Then
+&#9;&#9;LCDRows[1]=CopySubstring(str,0,16)
+&#9;end
+&#9;if len&gt;16 and fd==-1  Then
+&#9;&#9;LCDRows[2]=CopySubstring(str,16,16)
+&#9;end
+&#9;
+&#9;if len&gt;0  and fd&gt;0  Then
+&#9;&#9;LCDRows[1]=CopySubstring(str,0,fd)
+&#9;end
+&#9;if len&gt;16 and fd&gt;0  Then
+&#9;&#9;LCDRows[2]=CopySubstring(str,fd+1,16)
+&#9;end
+&#9;
+&#9;Print(&quot;st1 &quot; +  LCDRows[1])
+&#9;Print(&quot;st2 &quot; +  LCDRows[2])
+&#9;
+End
+
+// Main Function to create a System Exclusive Message for the desired colour LED
+Function SendCLEDSysEx(i : integer, colour : integer)
+&#9;var
+&#9;SysExMsg : String
+&#9;RedHex : String; GreenHex : String;  BlueHex : String
+&#9;led : string
+&#9;
+&#9;i = i and 15       // limit LED index, just in case of...
+&#9;
+&#9;led = IntToHexString(i+7*16) + &quot; &quot;
+&#9;SysExMsg = &quot;F0 00 20 6B 7F 42 02 00 16 &quot; + led 
+&#9;
+&#9;Select 
+&#9;&#9;colour == 0 do    RedHex = &quot;00 &quot;; GreenHex = &quot;07 &quot;; BlueHex = &quot;00 &quot; // Green
+&#9;&#9;colour == 1 do    RedHex = &quot;07 &quot;; GreenHex = &quot;00 &quot;; BlueHex = &quot;00 &quot; // Red
+&#9;&#9;colour == 2 do    RedHex = &quot;0A &quot;; GreenHex = &quot;03 &quot;; BlueHex = &quot;00 &quot; // Orange
+&#9;&#9;colour == 3 do    RedHex = &quot;0A &quot;; GreenHex = &quot;0A &quot;; BlueHex = &quot;00 &quot; // Yellow
+&#9;&#9;colour == 99 do   RedHex = &quot;00 &quot;; GreenHex = &quot;00 &quot;; BlueHex = &quot;00 &quot; // Yellow
+&#9;&#9;true do           RedHex = &quot;00 &quot;; GreenHex = &quot;03 &quot;; BlueHex = &quot;03 &quot; // &quot;default&quot;
+&#9;end
+&#9;
+&#9;SySx = SysExMsg + RedHex + GreenHex + BlueHex + &quot;F7&quot;
+&#9;
+&#9;SendSysexInternalNow(Arturia,SySx)
+end
+
+
+// On Activate Song 
+On Song(oldSongIndex : integer , newSongIndex : integer)
+&#9;var sngArtist : string  
+&#9;if (InSetlistMode()) then
+&#9;&#9;SpiltStringArray(GetCurrentSongName())
+&#9;&#9;SySx=KeylabLCD(LCDRows[1],LCDRows[2])
+&#9;&#9;SendSysexInternalNow(Arturia,SySx)
+&#9;&#9;//SendSysexInternalLater(Arturia,SySx,1000)
+&#9;&#9;
+&#9;end
+&#9;
+&#9;
+End
+
+On Songpart(oldSongpartIndex : integer, newSongpartIndex : integer)
+var i : integer
+&#9;
+&#9;if (newSongpartIndex ==0 and InSetlistMode()) then
+&#9;&#9;
+&#9;&#9;SpiltStringArray(GetCurrentSongName())
+&#9;&#9;SySx=KeylabLCD(LCDRows[1],LCDRows[2])
+&#9;&#9;SendSysexInternalNow(Arturia,SySx)
+&#9;
+&#9;&#9;
+&#9;end
+&#9;
+&#9;
+&#9;
+&#9;if (InSetlistMode()) and newSongpartIndex &lt;&gt; oldSongpartIndex then
+&#9;&#9;// Called when you switch to another songpart
+&#9;&#9;SpiltStringArray(GetSongPartName(newSongpartIndex))
+&#9;&#9;SySx=KeylabLCD(LCDRows[1],LCDRows[2])
+&#9;&#9;//SendSysexInternalNow(Arturia,SySx)
+&#9;&#9;
+&#9;&#9;SendSysexInternalLater(Arturia,SySx,1000)
+&#9;&#9;For i = 0; i &lt; KEYCOUNT; i = i + 1 Do
+&#9;&#9;&#9;//statements here
+&#9;&#9;&#9;SendCLEDSysEx(i,99)
+&#9;&#9;end 
+&#9;&#9;
+&#9;&#9;SendCLEDSysEx(newSongpartIndex,newSongpartIndex)
+&#9;&#9;
+&#9;end
+End
+
+</SCRIPT_CONTENT>
+  </GLOBALRACKSPACE>
+  <RACKSPACE name="Rackspace" uid="abf5903b99e14b828334c8cefd7da0bd" bpm="120.0"
+             timeNum="4" timeDen="4" resetTimeInfo="0" syncClock="0" maxDeactivationTime="2.5"
+             maxDeactivationTimeIn="0.0" scriptWindowPos="10 31 602 428" usePatchPersist="0"
+             zoomLevel="1.0" viewX="0" viewY="0" activePreset="0">
+    <PROCESSORSTATE_IN handle="" gpscript="0" osc="0" x="0.202392578125" y="0.00732421875">173.VMjLgPJ....OPwTUGkjSSQUPTUDHig1WvziHw3BLh.Ra0QWYeMFZeASOh.iHfLFZeESOhDiKvHBHsUGck80Xn8UL8HBLh.xXn8kL8HRLt.iHfzVczU1Wig1WxziHvHBHig1WyziHw3BLh.Ra0QWYeMFZeMSOh.iHfLFZeQSOhDiKvHBHsUGck80Xn8EM8HBLh.xXn8UM8HRLt.iHfzVczU1Wig1W0ziHvHxK9..</PROCESSORSTATE_IN>
+    <PROCESSORSTATE_OUT handle="" gpscript="0" osc="0" x="0.138671875" y="0.189697265625">73.VMjLg.D....OPwTUGkjSSQUPTUDHig1WvziHw3BLh.Ra0QWYeMFZeASOh.iHfLFZeESOhDiKvHBHsUGck80Xn8UL8HBLh7hO..</PROCESSORSTATE_OUT>
+    <PROCESSOR id="4" bypass="0" bypassSmoothing="0" prop_str_nodeName="Jun-6 V"
+               prop_int_uiLastX="194" prop_int_uiLastY="308" prop_dbl_x="0.04760742187500000000"
+               prop_dbl_y="0.05175781250000000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="Jun-6 V" format="VST3" category="Instrument|Synth" manufacturer="Arturia"
+              version="1.6.3.5305" file="C:\Program Files\Common Files\VST3\Jun-6 V.vst3"
+              uid="c50ef9d3" isInstrument="1" fileTime="1932c4d1730" infoUpdateTime="19645c8f822"
+              numInputs="0" numOutputs="2" isShell="0" isEnabled="1" useDelayedLoading="0"
+              explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>4425.3oc6bssiiprjc+qLOOR9.1nS4Qp0QxW.C6lzMXt62.ZCFvU4YpxW.9Yle0YkYBtv1UUsmZdaD8VVcaSlw8LhUjDZ6Na3+1+85+5u9gqk8HicGSydw5P3gM+qenMa+y+m6eYyKG9Wi+m+SgAkpyTqb1EsWVIb+dO+5BwvC6yVlpMz+khcwESVoeZvT8jnYpmFTRRlmomnOOLkLLZOQQc0XW+7I328s8yLGFVVrPU.qUZPo8wytqyMeNJMcg5vAqbN71tviwOGlLfRqUD5eKNXkwAv6iwJ3eu0nrPL3EyEze2p3L82o+6R68BJQu5nvnqjjR7Kwd9h36moxFjoJPmDUnGwJqqmr0W.z3MGkvWGKFmnOLTPRIXujXPht2uOXtXcxqtARimFkZt6mIF1AuJ696jbwnD6gQElJp0iUTKjTVmJI5WLYZ7KfWUldAkNhgI4tgowtAGfLdzTDOyM30Ik9GgbUNVIrpY86JTBqgsMQ2Mtd7tfcRSUO6aoOLAxajE47.psck9A+reVMZEoZfEgaafNc8eq9tOf+amMloN4btSgF7Ci2EpTrKpB57Y7LgQflCx94Y8LcAPepsQOvInj3sFxnUJYQbx7Y5I1XMilpeXdkdoMnI9LK00uTVzmJ26w51SfMwe1R3yWmp4AeLrAEhQHNwu5bquSb4Bmcgv1D8ptCy9NTFwNuUYWWrHrfr3mS07V+bpR7SDm0uMA+1YuF+6vkv+QRdJG9N20T5Y.9+eIY6C+Gha1ZlRThOp48aHyKuZcZdAUNJwKkcCowokCJMdUVLpBxVhpPXpIc+k1BZJwRS7BX6uSrqUwyg0oJp+zw82vmQRLb98Ivy5AkqJJFFcwGDcuO4bd06eedENWjGch3DbdriQ4jg1ExdH1vMfsVXWmnsHxxwMZif857BQDCCYbNkNcd13Z+ZpcSyI3jiqe8DJsgLeg1x1olKvyeNjLVIfpyWy6B7bu.pdk4n.dm8SQ8LRkektn9M7RyA9XWmCD3uHtA4fWGTsVVlWQjrszSTQrH74G0VDP8sEv2iX3nMD9uQsYmY5+VDiUZ7BdVdrcvAD2jRyCLVf+auYGHIawrUkr3KwvRSQyBI2fRYpecnWyuAatG7gSeLdq+n7dF4Q4svixa+Gk2UOLuG8n7Nmy65+Du0dPYTa1C5adV+7CJizZJOFuqdXdW+n719AsOjGbclO35bdv0E7fqK9AWW5CttB95J+p0MNOjmaq0enXSyoWXh7YmcCn49y44bz49Au3Jo5v8DufeIwpEuLwn13WlHGcfRLiV3rxb3Oo9oxwhdyQt5SE6Belluwd1xSClgZf3L5b7wv1ulJOZCC2XZGjQqIibXB4Y5r0MmmKsK8jGKXCbKs45zqMlQvG0yQWuNZshbfGHE3SNMZqdUt0xyIyVJMfV2XpIMu5QsmiNNVvovjulypLYCw8kjVLBb8bk9PrGXS7kFKy+aSTWyw0phpWCrzE.8knefM+7GtVdM.JVCJuD8yHzOi.squr9ByBjGeKsdHuVvE43p5HCZzWl9MzypAmhWgR.s91oQqVJxsyf1qVdgFwNAzZLGLrHLYMG0ZTo3BxCEkq79ammCOJO2zRSvaBrOoDw0T674nJRkN9ul5WxR6hO+TwJAIwvIl01qn5IAxOi1Y5R5V5bZa8gzdEj6BT2tnUVzmsrdvmudKmgQ0x.C.c8T7nT7Cz0oU4w4uiQsIvp7lBEmIECj4gfm02zr+4Nh973fRRUREMlYo.ymd85tVtxH7XUKdM2q3mfs.vJkh3Zp8oVE1GaT2kZq8m6twIOLUSggQIQExaz7viZt9uVjGdxYQLA9o8HGVpDxoclKy.WwJifZuY34GC1wwQjLSUcRgINarthrCmK8Bt54yadd5baEg5PDu2jGdKy2H1dlEwUH+peAQFXI7BNJTyyCiOL6bPEKef.YH2tGLSmvxWVhyJ2QK92GXYUg3pS.6mAxqjg7y07yBDAa9GQVdpOa+YLrKp6o9ko5Bpv9M2hLDwWkF2KWL7O.yyqvWROiyN+GwiwOg5Ok5e1dDh2ahdajg8BxS0cxiCC2lUr25ZhxZNdDDK9hc7gw6Hr7hH9aioS7AZdrw1w0mu1dKdGMkcDjP7ZrnE5KwxHHOHiESg3DfstlFS.ckyCEyYiq8lB6WtrM2FNmma.HtIr3mNqq0+rbr6ZfEFzdNSFN0HCyI0VaNma9Kp7A5cDqmiqL6J9w2+NmiMweC6t+IBNvA5evwy+Up7.YVLwhbx25N41H1whiMcJuNQmmYIKF2l+TrK8INQBxHdlV+glSo02YhZIzyVZhVGZy+0kdNO66h9sXw9pM6gpq37u.pizdlnyuakJw0uV9qG.9eatTiq2COdXAStG0ceLLzcxi2wt+9yuAiMEONp6UNnqOemyL4ZOZdz2scyt5YKPsrhhl5y1sw1BFJiKLPepASDZp29AOyXrH67g.q1BW9bI4lz7RhswX1zZCs425v6.tbYbqclSeyRzKAk1z5ArZd1crer0HPw2Z7Fql5JRcxk5PWKKTacqrLnhT9d8JT+ry5PuQrZr5U7ZVIz9irV1UdWALK73YWNe40qsTFmquowmt2zcMqOIlsF6+D9cjO+y7qmuZ+79rbj5VCeJoDxRYTFolUy450WX9L8tIZwNz4YBNoAdA6PNp23mK0SPIk4EyY8hePhd2BMwC0yskmTZ+ZAKFA0XWD2FiSl3XdoNiY6Y3UVFNH14rX3Vzu7MzaIidiKP7Mpiz9LxyVaYX7Z3G54jkuD1jCwtLbV0IVKq7Ywu570HvkIf7hkGF0sGY.aJ87e2meIGI02uxJE0vNhZ6SDDo2OSLs+Bja4crHz5r019Y.OHvWXjBbltPODbb0o7oznAiUDGmIA3jJG6piyy9iBb7e0wKfQS6VZZQX48tPSDGHsyI8rabApGPwgU2faaH6r96xn8Xk3zycWaIh343lD5pOZ2nO4yz47t5JdWBdml9bG5Mc44FdW0k2ZeLuG1XiF0k2ja3chUi9zfutg2UO4X71X23ClOyriiPeUr5l1bbjb6nn9FMaeZMgt1mt9jpq7I6XzpUG.OUqT6PKGNdIcfmpVt1ulc2hBg6grpgbTEo759hzd7nmGeWV4XxZVqOsuVfm8Lhw.lCF9cwN5OQV42ciQftwjmQ9ciQDuJFojaqZv2MaYW+T0GDi7oOmKaM9atrMpircueD4Lxqzo1rQe0Z03qU.qcjwL8q74lu6yY5gO+N+9nmW8GddcSLShNKGDS+pas+mQrfomA5Absnih8Qf8oF0iv4YVOZmZnqTG5RqaT9jLesoE57ZPTLjWulpmjY2I4DhR7djKz.4tOX5s5.p6NhUOHivtex7V+mBgEOA6DesKbY3z5D2vk6gWhaBz39tQM0eJ+.4n96JGlWKGG9x0341jSZoH5MpjmG8F4dA4Z4dEAwujRfItra7tY23c94Ol742g2chyY9e0qyAV2MOjIyFw3wnN73pXQBKVTeXSuwmL38kbgelBg0Pd3xjBggMvGXCRxX3xo2YHglC.8HXCLBEbrGpkTYFXef9DWVn761XxMjhnLj+E8rg7FbawY61bzaY1BfOyJkVeM0qIuF5AF82b9IYVMxVexWxCsFdP31.fS4wVuYiLEQi++Z4opQdn2y3gHK8xV7VpT+ApMBeUsl25Qs3zQcyRBxUYZGTYtXIK+pdStE8+f7QZjul684qjq5F4RjkenAGGqe8uRtbIb4ZHgetdKCuwmwCwFdvtyXXu30i5PaFs7t7tM5pWL8fcel77VuyiELZxhqQdaAXSqUeul3sqimeqItsEm68x.SeJ+DZH1bFZH1aYR0mnGCIsXwuSOFKy8iMxpPxmsNG15JS37B5HpOwjm3Ww5nuymp16SZxVFdzMx4AryUvtmkJdIudadWg+z9o4olrUeSm9DomapZjOArV16GD8ROu4tzVQ6KYrLvyNWs7BtBNV+S.+2nAy.d3RV9juj2TrgwxqK.cui+I+I9W3T.LtYEJwRiuVFRn3Po9GmEgfOqOJIFsg1WxD5634Y+inuy7IqtDqNI.zSagyQGf48NZ03qePZQqojnVcieXJo9NaQA5aYN68PscrqeIvue4rLsGgOvmTGcuMg1eTxqz6UWD8ArHHYd64UZOrhNr2S4c5T0+qzIWX2ORbWWWL7F8ZEhWEBeE9jKuaJTCj12nzjEft76xcD563LvXLp4tbMPeO0z2eGnywwxN6E3uyrQClZWB85BsPLvJG56F6Y+16PnZvVap9wuW87nB4gQr6O.0YbjP+ev1h3jXAIdeKBIuWyZD88QWHFcTZG52YJi9s6og9KS7ELlnY+6Sz2oHcMPen13oEKhnuCw1621E00ybDMP8w0a0ZdG579J0AMB2id+eWNnuy6sNGQsT562j0ygtE69eGRu+7mD7Z6igc9OB3Dn28iMUlK8n0yY8OLfemjUFHOhcFS92PueCF9QdOBhFsXc5RWEVtIAiY20GFx+DcxQg1yDIYz.5e34hY6aGCy7oIdA4nNLNSOitfa5qvJcxhnBSH6Xe4LRbc+Is7njxC+o2vCNdEFOzn7X6ja4Q8EdHx3wpa4g467nlxi5FdPygvtm05Pz2SzwynOYsmsRowaT7tzyM.iK580rB8z.bZqSOqL3i9CSdf8TMV3Bu1LVlIO+6z+LiJOvWkV6bQeFK3wrqpM1Uap+Rdk23K5i2F4YWQCgOhFyo1koM1dqOPNbzY115uhOUL9rrw18g7wnqO9i4CMWVxfIeAexn4LUM+J9Dw7yy+J9LhxG8uhOHGO3i8kXg64COdS4R71czfvrqS9B+KSWxl947fYO7G747HfwiQeNODX7P8KzClsHe4myiBFOZhSgetS9jMMyTAECV67XbvglailKsStkmJ3mKPtM6B2PjSK3ZZIdgVfW7b1W8bbNt44r59nWp2XuO.5c4w4Sq9bhEC0Xyl2jC68yCzXCCttj0P+2iKX68I5gkewx4e8dsXw3YM1xxa3Kc8P109LZSwakX2j63NZOi4m18Yz1lc14SosHk1IeFsqXzd+mQ6DlM4u+LZK00lbq8jkSsjzbV6l8JvrWylv46s9IVtzSS9X+jCyVZ9wzsfoOaG7wzcHyNO+ioaJktql7wz0Y464J2B8FzkH6LwzwD7zVl3XtJvwbN3AoXtoFo1ZYf8pEzXPTyL4T0uFInDl360LWTt+Z67redRcpZgjnOvms9PL9M6Ew6Dltb6SY+5uOkEcD8BefhIQJap1IqP58HmALC6JDCRF4hXdrm1ZIZSU2Iye+TRBYvWu8W+ctwzmlylQofC3bCEGFc+03b2qmcCJoqyOSMYfmeIvEA5C4pRe6fR+Wj2Ed.3uFqNUe6SOHshtgVCv20UZdWi7uebDzk7A+hMWTw6B4mUeed1dE8TLVck9HXaNA7fH2v5bPaQ78r16MFe+jZ4O+OdwfZW7QMz0OKww0knK1olqGzGqkaGLMhNOYugZxTZW9coE5i5ZZskL7aSqranUISm+dzp5NZI7so0Lxs5n322dQtUt99zJ6N45+C1q6nkz2WGWdqN9siIPOC2Fq98o0cwp5m91z51X0Ujuc7UR0cx0nuuNdW7U82kV4U2oiebdvA+5XsK8c3hbV6BPNLjqt5m.mRXsjH5sEe+kApnWJTeQv1Vdti7X57cTaKqU3HaViZR0VyKxM0blaR6g7zKC9w+nyvR+CM4emcX19WN759c617Z+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z8SOc+zS2O8z++oom9lIl9G+ia++F0+0+SY3aqS</PROCESSORSTATEZ>
+      <PROCESSORLAYOUT>
+        <BUSINPUTS/>
+        <BUSOUTPUTS>
+          <PROCESSORBUS index="0" layout="L R"/>
+        </BUSOUTPUTS>
+      </PROCESSORLAYOUT>
+    </PROCESSOR>
+    <PROCESSOR id="5" bypass="0" bypassSmoothing="0" prop_str_nodeName="MIDI In (Arturia)"
+               prop_int_uiLastX="40" prop_int_uiLastY="116" prop_dbl_x="0.04101562500000000000"
+               prop_dbl_y="0.02661132812500000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="MIDI In (Arturia)" descriptiveName="Arturia KeyLab Essential 61"
+              format="Internal" category="MIDI IN Processor" manufacturer="Deskew Technologies, LLC"
+              version="1.0" file="424242" uid="67932" isInstrument="0" fileTime="0"
+              infoUpdateTime="0" numInputs="0" numOutputs="0" isShell="0" isEnabled="1"
+              useDelayedLoading="0" explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>6917.3ocabksbhjjrc9Tpa8prIFxfcy5tMKIyDDRrD.4hPuTFaZAg.I.sw2x7wdcQ3aU2S2OzTtSfmdDgeb+bxx57H6+2+s++5e8GtdYc5NXRZXZxOhdX11sq1DL7siu71w+7mkLkpYq9SxtUrGnLWVYtQcwdEwt5aWUrVV+qTSYW8iTWLWQaugXWL1TYT+fGTRb7a1UYZM8idfJU0lUoZC8CefJW+seGU11T+3GvoafozO+Q+G2NX2wUm2wg+zrO8+oy9R2Oa6gW1cXElqSNt6kvMa99ab.WvjiOt3ou91B9y+OrmuZytEOd7KZ+5ea+02lGt8Wkvua7bwV.YSLYQSIpuVYxlXpBZpsXpJZpiZk0Haho5noP0WqAYSL0DM0R+3R4PKkMJGh92ArMqjqhwxbxJ1pHYqXrJmthsZb9J1pKIrXrAmwhslRJyFsk3bVrEHIsXzxIsXixknRroJbNK1nLIVLUiyXwFkHIhIJMZKlZxoKaqLkDcDSAbxJ1nTHTLUlSUwFkBsDSTFDw4d4ZbhJ1nLHVL0fSTwFkBIroJTFzVLEvIpXixfNhoxbhJ1nLHTLUkSTwFkBsDSTFDIkXM3DUrQYPrT1UhSTwFkBIhIJCZKlJyIpXixfNhopbhJ1nLHTLUmSTwFkBsDSTFDUlAIDnIwFCMIlDnIwFCMIlXnIwj.MI1XnIwj.MI1XnIwj.Mw1pyHShIFXpBaRvkDaLrjXRPkDaLnjXhwjDSBjjXiQjDSBfDaqAiGIlD3HwFiFIlXvnprIALRrwfQhIALRrwfQhIFLRLIfQrslLXjXR.iDaLXjXR.iDaLXjXhAipwlDvHwFCFIlDvHwFCFUS5uwnQJaBbjxHiGorI.RJiLhjxl.IoLxXRJaLnTcwlfJoLxvRhs.AWRYjAlT1XjIkMAZRYjwlT1DvIkQFcRYSfmTFY7IkMFfpgLOgfPoLxPTJaBFkxHCRorwnTJaBLkxHiSorQ4BNNodnOYrRwJM54jEy1rZ4+6U7+x2404mekL1e2RZ5UWDsQEUh+DC5EY4Ow3CQU3OwkRQ03Ow21hZvepo7KqBhDk.ILARbBj.EHQJPBUfDq.IXxQejUhlUkSRzjQvhrRzrRzrRzrRzrRzrRzJKQqrDsxpsPIZkknISGEUVhVYIZkknUVhVEIZUjnUQhVE0IlDsJRzpHQSFbIphDsJRzpJQqpDspRzpJQqp5BhDspRzpJQqpDMYlhnZRzpIQqlDsZRzpIQql59nDsZRzpIQqlDs5Rzj18Q0knUWhVcIZ0knUWc8WhVcIZ0kn0PhVCIZMjnIchiZHQqgDsFRzZnp1jn0PhVSIZMkn0ThVSIZMknIMIiZJQqoDslphac0sp7tjp9tjp.ujpBujpDujpFujpHujpJujpLujJt+FrhJtZfEMxhFZQisnAWznKZ3EE9RfBfIvpwyTwUgwDn.YBTnLAJXFouf6wiKdX9psKo9f2cb09i6dawCmMTsJ7XAYdoxkZznY0.nAvts65s6iUGNNb6Ftq.X7xGu+ge2ZKnQvS9NQ+CK2cm1ze+o3rw+1iB8U2s4q+gwvMaFd7gU6i1s839ca1rZ+AsanUTwCqXMPNaKe2l2ddk1xj2Nbb1i+1iZxmure0gCOt62rN4qCq9D648cxzFh3tOvugXHe1l2NqXSsRkqznd8U0+4Onli+1R9cipkUoRs509dYiWsY0rC+df9Ma7hJWojEh22Kp68a2seUmM6lOayuoXjVAorW96Vh28Aksc29NbBb8pulua19krBR6d47QCJrz2+m6Iko1+38+5sGgupEFGHKsyvtC57qgSh9UXb73jIS9kKLMMY7f+7m+M+ogi6jj9qtN5aB+f15FHhlf+1W0Mbb5e9ylkJ8sCYoCB6m78O6M868q9ci69q9If8ekLHrUujX3g2657uPXZzksBm9aNySFOo6vA+ZPV+VIi+NC9q+3kMuc+ia+0Ky1O64UPJ+qMOd33ObnBYm0Mz4kFKv+YqH4oyKFl2dEQbSmW9qx9uSMQFSmWvqyepgHXoyKvEErRhxjNTRK7yVQCRGpgE80pHpM5NqZ04CKmHVk6rFUj0F7yAiC4DYnbn5S9D1JVKKerh7wpxGknI3Oh.RNQ3HmnWjSzIxIxC4DYgbhZPNQEHmn9iSD8wIh83DMdbh1NNQSGmHkiSjvwIJ23DEabhPMNQfFmHLiSziwI5v3D4WbhrKNQtEmnxhSTWwIhp3DwTbhFJNQ6DmnYhSjJwIRj3DkQbhhHNQIDmH.hSD9vI5c3DcNbh7FNQVCmHmgSTwvIpW3DQKbhXENQjBmnMgSzjvIRQ3DIHbhxCNQwAmnzfSDXvIBK3D8DbhNBNQ+.mHafSjKvIpD3D0Abhn.NQL.mHBfS396DN+NgpuSQw2on16TL5cJl7NEAdmh3tSwW2o3o6T7ycJZ4NEcbmhEtSw91oXc6TjscJR1NE2ZmhSsSQk1onP6TTmcJFyNESYmhfrSQL1oHD6T7fcJ9ue+YUbUHMAJnl.EVSfBrIPg1DnfaBT3MAJ.m.EhSfBxIPg4Dn.cBTnNAJXm.EtSfB3IPg7DnfdBTXOAJvm.E5SfB9I3a7GB0WA.E7MBDaWEWEFTfBDJPgBEnfgBT3PAJfn.ERTfBJJPgEEn.iBTnQAJ3n.EdTfBPJPgHEnfjBTXRAJPo.EpTfBVJPgKETW2rTEWEzTfBaJPANEnPmBTvSAJ7o.E.UfBgJPAQEnvnBTfTAJTp.ELUfBmJPATEnPpBTPUAJrp.EXUfBsJPAWEzTOefZ.AEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1.8fIp3pvqrJ7JqBuxpvqrJ7JqBuxpvqr54gzCDovqr5QhzyDoGJROUjdrH8bQ5AiT3UVEdkUgWYKqGESEWEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1J5Y.UwUgWYU3UVEdkUgWYU3UVEdkUMujUgWYUSLYqpG9TEWEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1Z5odUwUgWYU3UVEdkUgWYU3UVEdkUgWYU3UVEdkstdbaUbU3UVEdkUgWYU3UVEdkUgWYU3UVDu5eJWv29TOGMzy8qdNT3WVE9kUgeYU3WVE9kUgeYU3WVE9kUgeY+F+Jf9rlwQo+FY8uso3d7MN1uwJ+aaJVHeim8aDv+1lhOhBWqrBWqrBWq723Ze+r8e9q+niaRTXujerX2lc6+yed2cUp0vNuxO+wyeqQw4D34Yehzj+4Od+Li0FkJ0vP+y6W73s0GaWei6t5Wj1e4tYi6co6hglrGKptINJ3hGe4iqWL4gvvlW3t+0NIGWlt8hgWrq8am52sc8Kd76uVq8ed+EWrE+oLF2pKRO+CDZh+dEkqN5diYm+Kl2y3n0GahOb4rmea0KiBM6N18i6LuN+FX8mWxqc5XhwmjVsLOAOkYCN8vZiqYS+OvUl3FMl78y8mf+VECuZdisuab9D48q5ahoUEYdZ+hyqqtDemY8lom+2twlQW+ILozy2FG5FhIvHyZJ+.+m+c1u3pP94ahY8YSMaVA7Wp7SemBtP2a9LYapIE15xq3tdbhYz4GtROlGxO+4lzfAmi0KfeLnyCc3O5tBSJtnVsMiPiODx42TSJ9waA+v94MOEcXanC2ye8VSpOmp+YaCd799QH9S7+g4lT+Zt75Nl9e067+dBhO9SsvDe6H+SH3GBXG3OVEhOl.qLwXnp0gO+Lsb1ywbbwcl3yY+mAcuzzcZs5eeXE0h2+t2DC6RIfirKM6h72EZ2xg2NJeOe9+vkF5lT2V796ClX7n73k78idsbEqO7kcXoadzDu66MuhgUg06u9sdXKd+esIdx4a+Ys6Zd57ZJ+z3VN7RQk078qwcMIm2nl8bVK974IS7y9qGK6x2+tokCOTuciIFuU8Brd7p9rV742yl3ZiNWVE.q2eQe+RH+8GJ0dlu+15JSh+w+v8s3y2slS9HUcvU7860sb987Jy1YN4uSZlAqGKOdtEe9+hASj1OCq2eS8yWf72eTVG72CuU.q2G9uNzhue7p4j+503Ktxb1IrC9Nj+OdduXwdyoymSISu9ZC9yG7UK99yAyoyWoFrp3ZCBuTN.xe+Uklf+yWDt4oGg0iYUEH+8mTGOZNg6DuAq2f2kf72e.s7MyI+d9G0f0ituPt+8tYs+2rVTOyG3iRXjymn1Uuy02c6YBQPynH9946lTDdx0iq+iiby7HgtOLXfR.Tu6Qnz1Q78WvOVUNGh+J+WnSjKxeTY9jwOd.hOVJzMhueC98WeGrsGiubUj6Uej9.72yW0dDhOBJ2Khu++kIE20OAwG2p6G4F6W08ew3SUg3+hOsGFw0GfeDzzzmwubQNDzbzISJBZ1tu4dbuXbDW+.9wMsd8MefaJShbXR2pDi+MtuIDK0yh35KvOFza5y3i4QNbQeB9QiKg3iEc2Dw0eAlT7l7ZH93Uoov4u+V8CAL95KP7wypYQb8I3GKOduOi+NOxgflSrlTDzLnuYAtquLhqeA+matlWodeCB+bbUjCqziJy32sFX78AJFdeDWeC982Yu3xAL99CQN7j5D3GaeLbfAijacDW+Wwj52ySxFXP3oOdBN+82JVWg6OLChOhD9bDiO.98q456Gv8O1Bm+mwDroUMo9zevyP7OW80XxKQL9A3GQ0O.wG2fdEN+8PII039OeAw2OnR1gHFeA76qDuox.t+zQ372mUk.+3i+EP7wMv2iX7m5lXroTxPyArp+C372Oyyl5b+sqGZZ7re.muhX7IvO1TYzPSebC9Db96KPxaXvv+bwPyBrpJHhwuZvy+r.huG9qpEN+8XcsaZhwqBOBwut+.nRDiuA9QP8cP7wqJUgye+0aK3GAseChu+jZQc37GuJcA2etDDeO7XiFQNrm+yfe7pVMH99NUKuHx4yo2t3ByZe4cSii6eahc3uDf4FiflwNyHb7xvXB+7FS3ZDTriyfHAlVwtON+zc0ZX8Hn2UN5966feDe8cX8HnVeGOePTrCa0WGVOVJ3bz86QwwD96kggqoI4bzLusRhcS8SRjFFRyWj6n6+eB9Q746f0SSh434OZG6vqx6g0ifFycT8wjNwD9cYX8zjTP96geitL1gsphaERyu7fipe9B7i36iZEtFKpexwy2zM1k4SpEv5wR8sNp9J8pXB+eGrdrn7UH+wVUWG6Pikf0iyGczQ0ek.+3M4vnv0XQ0GNd9odwNjSQ+nvXjUvIGUel2Ol5eLEVO9SYg7GGEYPryuQt+IX83tdUGU+ZA+X+kOf0iWpa334yFF6vs2Fv5QnLyHp9tvES8e5FGtFeTiFYxP.zQwNpocbHMeW6QT8eYvO0TFVOVpzcDO+23XG0zEVec+p5MhvGlNIl5eUEVOtULbjojGSnaZriZZlDRyONdDgeTE7SMESBW6gu1kMhmuLK1QM8f0iP02LhvWtMOl5+8BrdLVyf7GyphXG0zBVONe5xQD9SMvO0Tpc3ZDJ39Q77q2.0+XSm1Psturd8HBeZ9zXp+4LX83Q4yP9iiZdariZZ.qGqpdYDge0.7SMEZGl5g+JcXDOe7rXGA52N7je7T66iH7sEyio9uW2ILEup7Ej+3nTKhcDncmPZ95fQD9WSvOAJCqGgGqLhm+dYri.cg066T0nNj+9V0qVES8uqAqGuJdAj+3.z2AXk9+4xKCo42iFaVfzquOl5umdYHM+Y6w778feDz4NX8HnR2wlCdPi6eHl5+uGVOdUu2XSFdq8Qn92WzVFVOVTNbrog+jJbcLMePbWZlnKGOl4O.9wK8ttgmvK0YiM882Jd3oXZ9g4v5wKc2L1TBoRrAp+8WZ1BqGuTLCxe+gdzywz7Emf0iGZKGy7S.+q8a5lqBOgap2C4ueSa81XZ9i9WERyGuFxebT3cP8u+gdJrd7g5YH+8AM9kXZ9jmf0iK5kwL+GveOeo9Gv58SRjeXrAGu8oWio4WZ.qGgBderAEZIeOT+66J185Ph+zWiMHlY6Cwz7MYWGRyeGLl4WA9wc86g066jNuxXCw47XLM+yAX8HTS8wFDIq3Mn922KsBrdjTzEiMzc12io4iZ2Kjleu0Dl+F3etGpZbuvSHoljIFRdhOho4mVBqGgxtbhAmDc5mP8ueUu.qGu.e8DCtlteESyWE.qGm+evDleH3GmppU+vS3t9nIFrS5Kmho4uFzOj3GjNg0+oDT+6QktEVONodwDSEek30Awz7Yaf0iY0sSX9mf+89chOg0iS5s.xe+nxuZio42ZBqGghuCxe7npbLMKx0CBI9qOB4OJuQkXZ9thAgD+iMSX9sferp5QX83P06f722T+P0XZ9u2f0iP86mv5aUK1gMUqAqGGJ9MH+8HECpGSyG1YXHwe4SH+wQAA+XSoICCOgC0VBxeb77Fwz7iqf0isRJOg4e2L1gf5uBqGGkrFj+X68Khc3UQKrd75YyIL+bSBc+rELqIdpElR82uA7iye98rnXqfVolcdPu2A+382ANFeMNk5+eYXBMeZpKbMNzWRJy+G7i2uu0w3ucRo4CJC9w4WuChONz1kolJdPmQsRn6+abL97Uoz7C6.+3nd6g3iCcccJquPTBUe7oiwu6mRyWLE7iy+VFhO1paPpoq+j5CvOV+zzw36tTZ9iqhSn4iiGEhHsaGkx5W.9w5qqFw3+SRo4SpB9w4mciBI9Ooolo9htwIIT8W9Ht+PdJM+xKfebT14P7wgNJRY8QZmP0mOLh6eLMkluYF3Gm+dKDerU9sv4u+R+Wfer983Ht+x7TZ9mq6jPymeBhO1zeQJq+B3GquqNh6+rJklOpN3GmeObbHwe6N372GozKSn5+Ni49SOjRyOsG7iip2eb3ZD0+wTVemtID9vjwb+qmRo4qlC9w4+mBwGaZtAN+8URm.+HohUi49aaSo4u5eUBwO3IH9XSucor9QfejTvqi49eulRym0.7iC8+ADeD0dOb962IxtNgveri49iGSo42N.9wxmFP7wlNukx5S0Kgvmhlv8O+HkluaI3mD8eRHwu8yT58SD.9Q7qgS39qmRo4+FzOg3mjMIbMB5WJk0+B7i3aylv8esoz7gW.9oWp.DeDztLb9ihlOHgv+ddB2etZJM+3aferp+.DeDzsVJqu1vDBe7qIb+6Foz7kq.+zKsXByO+B37GE0D7ifdlTt+tIil+z4RH9QsSY96sxX86.+HnQuTt+eTFMepYTBweZbJyuOIyLEE0D7iEc2jxyGzNile8CvOVTrLk4+eYFqO33D5MUsNkmenaFMe68fe5ktjx5CbclYGJpI3GOzeOkmunWFM+6nIID+rfTV+fAYr9ifebSqdJO+wvLZ93VoID+sVYr9BixLUPQMA+XPuLimOYbFM+7mfez3fLV+gzLVeyrDGNTRZFO+RVFMe8Cfe5kFkw5STjY5hhZB9wgJtKimu4lLZ96I4ID+vMYr9E2lw5mB9wgB1mwy+LKilOOpHg3O9YFquwB37GE0D7iM0KmwyGsLile+D3G29tHi0+3tLVe1af9y9p9jbd9o6yn46WC9oW5UNqOxiYz6upN3GE0bTNOe05LZ9+zoID+zhbV+jMYr9ufeTJpE477WOmQ7CRtMg3u9XNquxN37AE0D7ixisKmmO6kLh+PIvO109sbV+k8Yr9xyf9yd.rR477aGxH9Ea.+zKsKm0m4M37AE0D7iCkDVvy28dFw+HedBwOtSAqeymYr90ferod+Bd9uuxH9IsWjP7mmTv56TBNePQMA+XSwoE77gAYD+EK3GaZspf0+obFqO9Rn+rGU+oBd9wJYD+lmA+Hn+qEr9P0f5STTSvOBJ+QAOeY8Lh+SwpDhed4BV+nlYr96feDTqIDebW2jS7it7tDh+d7Mr9Rg4j9m2A9QPgqtIjzuOJm3OUF7i2zc2v5OEmy56eehCKpxuI7DFo14D+pcfe7R+7aX8o5jS5mF9.z+2eo7AH93p5lS7ulB9wKMaug0u5pb98G.9wC0iP78GZc5kS7y59XBoevoaX8s5mS5u9.3G2TpBwGKUGlS72pB9wGZyTV+KWN+9IVC8+8+nsmFdxunqFmS76dA7i5OzaJqO1jbR+1VOA8+8s5GOMjd+FY4D+uYfeDf+lor9Y4476+.7i+TKg3iUU2jS7CudSBoew5or9ZSyI8eeD7i+8O3EH9HTyrbh+XMvON086SY82lmyuekmg9+9GUKDe7uTFKyI9k6A+n9GMlx5ysJmzONdKz+2OpRzsgz6m49bh+IjCj9Hcuk0u6gb982.9wshg2FdxWdNYcNwOs2tDR+jraY88dJmze9IvO92efYfeDp74bh+ZCvOpux82x5+sMme+Pu.8+8a0OCOeHAqWxI9sG.+n9KGtk0G70bR+5jWg9+9p9uf3iEpGxI9uKA+n9LUtk0O7XN+9m.+3Q4EP7QTy2yI9wC1mP52jLi0W7ibR+6Mfe78Se8rP58W8UNwetI3GYUMZFq+3ob98ac.5+6upTLKbMpzVPNwu9MvOp+yhYr9j1bR+7NGg9+9lFOBwGq5qjS7uWA9Q8g1Mi0urZN+9y.+3Uw2f3iL8qmS7ycuw7yClw5a1Lm3muE72wuqWeFyO+hbhet4cledq4L+7vB98y8NyO+x4L+7VED+72em4mOXNyOOtf3me4GL+7z4L+7jBhe98ev7yucNyOuSA+9+9f4me2ble9kED+7Qex7y2Lm4meUAwOe2mL+78yY94WWP7yC+h4m+4bled+B98K9EyOu7ble9fBhe9mew7yaNm4m6JH94Wch4mGuf4mOpf3m+vIle9UKX94SJ32e4IletaAyOOsf3mOoDyOOeAyOOuf3m+ZIle97EL+7hBhedT.yO+gEL+7oE76GMf4mucAyO+1Bhe9WAL+7iKX94yKH948rL+7RKX94KJH94qsL+7ZKX94qJ32+pk4mGtj4meWAwOOsLyOuyRle9CED+78f+K7Sx0eIyO+wBhedbkDReuIKY94OUvueWvOBUNcIyOeSAwOuD3G0+a0Rle91Bhed+pL+7mVx7y2UP7yepJyO+0kL+7WK32ebUle9GKY946KH9440X941kL+7iED+7i0X94MVx7yeqf3m2tNyOOZEyO+iB98SWm4m2cEyO+yBhedPcle9vUL+7SED+7gMX94YqX94kJH94O2f4mOaEyO2VP7yunAyO+9UL+7xED+7hlL+7mWw7yqVP7yeqIyO+vJledcX+6OxNrZeza6ee0g+ye8G+G7u9mvmT+uis+5e8+CCUZ7B</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="6" bypass="0" bypassSmoothing="0" prop_str_nodeName="To Global Rackspace"
+               prop_int_uiLastX="9" prop_int_uiLastY="443" prop_dbl_x="0.06201171875000000000"
+               prop_dbl_y="0.15600585937500000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="To Global Rackspace" format="Internal" category="Global"
+              manufacturer="Deskew Technologies, LLC" version="1.0" file="10104242"
+              uid="9a2db2" isInstrument="0" fileTime="0" infoUpdateTime="0"
+              numInputs="4" numOutputs="0" isShell="0" isEnabled="1" useDelayedLoading="0"
+              explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>8.3o8......D.</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <CONNECTION srcID="4" srcChannel="0" dstID="6" dstChannel="0"/>
+    <CONNECTION srcID="4" srcChannel="1" dstID="6" dstChannel="1"/>
+    <CONNECTION srcID="5" srcChannel="4096" dstID="4" dstChannel="4096"/>
+    <RACKVIEW>
+      <RACKUNIT size="11" style="0" color="ff4682b4" ver="5.0"/>
+    </RACKVIEW>
+    <PRESET name="Default"/>
+    <SCRIPT_CONTENT></SCRIPT_CONTENT>
+  </RACKSPACE>
+  <RACKSPACE name="Rackspace_1" uid="2a144656b9fd40a7adaefc97f6ef35dd" bpm="120.0"
+             timeNum="4" timeDen="4" resetTimeInfo="0" syncClock="0" maxDeactivationTime="2.5"
+             maxDeactivationTimeIn="0.0" scriptWindowPos="10 31 602 428" usePatchPersist="0"
+             zoomLevel="1.0" viewX="0" viewY="0" activePreset="0">
+    <PROCESSORSTATE_IN handle="" gpscript="0" osc="0" x="0.202392578125" y="0.00732421875">173.VMjLgPJ....OPwTUGkjSSQUPTUDHig1WvziHw3BLh.Ra0QWYeMFZeASOh.iHfLFZeESOhDiKvHBHsUGck80Xn8UL8HBLh.xXn8kL8HRLt.iHfzVczU1Wig1WxziHvHBHig1WyziHw3BLh.Ra0QWYeMFZeMSOh.iHfLFZeQSOhDiKvHBHsUGck80Xn8EM8HBLh.xXn8UM8HRLt.iHfzVczU1Wig1W0ziHvHxK9..</PROCESSORSTATE_IN>
+    <PROCESSORSTATE_OUT handle="" gpscript="0" osc="0" x="0.138671875" y="0.189697265625">73.VMjLg.D....OPwTUGkjSSQUPTUDHig1WvziHw3BLh.Ra0QWYeMFZeASOh.iHfLFZeESOhDiKvHBHsUGck80Xn8UL8HBLh7hO..</PROCESSORSTATE_OUT>
+    <PROCESSOR id="4" bypass="0" bypassSmoothing="0" prop_str_nodeName="Jun-6 V"
+               prop_int_uiLastX="194" prop_int_uiLastY="308" prop_dbl_x="0.04760742187500000000"
+               prop_dbl_y="0.05175781250000000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="Jun-6 V" format="VST3" category="Instrument|Synth" manufacturer="Arturia"
+              version="1.6.3.5305" file="C:\Program Files\Common Files\VST3\Jun-6 V.vst3"
+              uid="c50ef9d3" isInstrument="1" fileTime="1932c4d1730" infoUpdateTime="19645c8f82a"
+              numInputs="0" numOutputs="2" isShell="0" isEnabled="1" useDelayedLoading="0"
+              explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>3530.3oc6bsziipjr9r89y3tdj7.XzTdjZMRX.a3zjt.CIO7Nfxf4QU9NU4G.+5mHRvtw1U6xSc1bWPK0xsgLiHx3wWDQ5Psqrv+6+ye9G+wObscFaVtOM6M6cg6V+u9gt71W++1915218udh6eLYTklrVMsLZq5rvsa87aJ3C2sMaQptf+aEkwERKMNLZpQRjr1gQUjDE4EIFNAuS4iZJb8eWZ5x8btAuqVFlKAu22wOyRHrpXtFGrGwQUN6O5tJ250nzz4ZBiVR28QY393WCSFgzbJA+7nhrljkW3dx7n2P4gLSqA2avrXfmFIFbgbhyBpIt9GnyXzUTbV7awd97v2OhxnhsQ0nklIMf7bjOTPZZTp0Ls5Itw6fOEJf0KMMn3nqunzRe7YUT3Lp+pehoPHrO++MPqsVy03AYPTpJ5fJu+VX+0v+dO80v7hxvWEmpQlLKPH0En0LsrIkgM5BguSlq0.OKw2c06VdAURU9bftnLn7mIJYjCl1KpxsWL1ANu3Yd7FxNirexYHavgxeq93hOa+2KImelhMIwPYUptGnmAdTf1Ad+ZokjpQUVEhkQEj4+zt30vlT93z.uf+ggZr3Q2f5is5ymTUh+XBezAPVg86+DoutkeAJqIOkGsM1c0NvuvDzA+aQG+O.civnMVojYw608dg4Kzec5dA0zYwKTcCQ+lwipLKP9Z4sJEzSZSfmC5dls.reb5yhEk7BRTpwyTXJQfY2ak8YZlpyBRLk0bJlGUHUA5CpetzI8SE4F8EnapN+8kFfulYkjfSgpfmj97HapaDZ2Jj5ziJ4QGHzfiSn1asbWg7MCja3cK9063rA8L3iU5T.xZJ3afzdbOZCxYbC3uriqILm4KdIuWBuufPeYGwM.k+c90F7FYjZ3yK4UgSJXSoh7fuMueAnmNLdignl8BgbaxwQa.+jJy2lTFkG6DrC3YJFqMgq8Ye3DHpJyN+UfOlbJeXkEO3S.1YUzlI308rkEEdFrXFsV+o85yClSKCK.+pFfVqIsO6mT2WNpg5yGg20OLuadTd67n7Ni7n7V3Q4cxixavFh717q38qOn940VL2GPFqTdPYTO6g4c8ixayGk21jGS+HX7Xqa9CROuGbcu9nx2Ctt4On+fW65zt65r20hWs3j83DNqMcVXAfEi3DHlScmcfi7p8dHuPwjbVN1wilZIOQwppnLngQKHVwzwuAsSPdq0V.1tj2pcwHdyRxQeYv+SFn2RLN0Bv7.440n8STsJHXtSFFFgeDtNfVHVZe5Qa7rKJeAwY2EISpgbdh435pubcREQEVXsCtujLJ6m7ZxKP9d.zGHliBhqBmmpI7ddv4EWScmrc.76g3XKVtb7bBe+HTugBnSRKD7Z+bNcKTaBAxKeX7ThXhMQHQFj6MH1W2dUa+zht5CZeb2oDd+L1eE5zCsquvpfNKXClSDOel1FGYmuZr1H77wNOq4bVkWzRuqkMaLuMkOzqXV.lmCw3qhPZ.+czxEmoQLkYu1YzclGYCwk.9tSdHuZs2eB0irWUwxVmySBrQoD9ULcTT1YczwbYMUwx3iOUrjSjOTxpwY4E1wrV6CXmfX9Ok1KQ+LUvehIKYP7dqMBwdtk1bNbDPVf5jPYoAxwwNW9fr32t9pmnlJjBm0PcHMmzi.dingMgWqyeBkC8ZuajWyZiCFxjlD.OC8mtXcENX8FoDnlBf2bJc5AsV8+E7lPig5R72JxhcVj3q3tllGlpOiU6RhFP+Hkv85PMtE4gGnyiIf8ZKf+kJB3gP8LXc..N8RyfFOY386CJY78.jau0dgxHTiThhyL3LrkH3WQwZAbP+5fx13Zit2CzwwdODObBmlYCBp6hoE7lAelA9nXsFESbsawoA+g2bh2MojvvKnBQq2198CMML7zZsaoU62kMHDYqBo4PcwzfJn9jcVrXECNGaB6u9s3X+t8ypsIMmE+dvICpqw1fC7kA4hbibwpOhmYiX8Hv7mp64aWa761CV6dVpaa9AiakGVccDt3sVPeK5s4kFOZCyujmga5EWOQkxIB0pFyayYM29B8s+szzA99VQ9fmAaqgTgUIoEWP.ruiMyvdMfXgVdnPZrWqC4+rbM+foCWRp6hoqAYop+5NYeF2DtE7UQZyjgQcxfUi4ySTsmMgIelev5eo0tbF+SqMd5WqunEyOfK7cleUcm9eFf823YFSsIPOZbPc5cwkjywkNWvWGOtN8BheXz+cbNowBP9nks4P5QeaUuXnmjfmEOkKp24Eh01bBi17R5woWR2ejgAR3M+UdmS5Ki.X+pX7Ra71w9OmyweGCSHyP3LF7Y4BzeMdswrXs2s6u4h824awNOPbZu8cYM6K6Em068zhPVOCP9.TmdzrGV243WNSoITqcAd+RmZ1+cbVXM+5hsx2I+IWRt0E9Se56l4rmz5qwx8zF6PkA7HDqShCyYdI+lwjk4N66vup5Syf7nB01bkMc9tb8zYr0vp20IjkWJJizb86Ola87o2C0FLdTqMsomsqU9oA0r7OxFBPdmwZnsydQ+yvRJezhItqpo+RG.47A8etAiOWz2VWMRGfmC4CX1WcpeS+b5s486s+OqeqoDD+VHwF6wC6K+h0WX8Jzu6od75+NNJ1qcIfc7QaMVFIPJIkBEn1NnmWntt13RvN0n3nJU47dAqWTH2173S2ABQhZcNOj0rS8wZaB0TM+He3FH98J5sfQOL9GNKmeGTC3lV+5V9Aw0sXiT+cwtL+0lD.axOqMGDaMbsxDowrsdLPGXh8mVe4665ysM+2R6TP9KzmiXqs4cA8LO7bve2NE0WodcXXPsO5B9GeRkclw9O24zh8h32DHlppX1KRb738QDulTDkA0hnf20Dhoi94X8AM.+gX+FcuUiAeM7dYZ.YqhTZ.0xFTag8QfXbxKDLY01bedn2wCqGgG7c7.6s.zQP8jmviuKOHc7HsM2z8zO0c5GQV986IKyHsxxqsxhS1iIKzNYI9z4s9d5zNd3w5IEsWHdReZynkpbG9Z+y0b14fcmLL+vd7nmc5fSM4HfgO1oqF5aVWa+deJeoxr5m+780pWpNQ+neCMhk6vWuU1WmxzQFB.8qf9GF+6VWQqbLlwKHdAxkwjG57P.iY0dQ9HTOx50QigK4IELiE2rmBwkSn8xyC1DnV3uZ+HFOX67NYaai8pNIewuCmwsSJCqO0iizFFdGCuRZiw5S1YoV6ZcRqtgCVK6dfIm6iRikuCva2awSeiB3K2HuHNz8kWWfV6ItqZfdftTlgdytQlKfb.JZ38LrYhqeEfEd1GVMO.qA1A3eVJ+Mzp4+FZAXs7ehtnw7VcAl2J4c79L3A744Pt7SwIXsZJZXuEWnSLqu0Fh4fkpv6bveuZYDTaw4Xejedr6T91yjv+Mmo.JXe382Z48x0mK.SAuO9WZkqtdeFA0LVLOBp6MT716mjfuuB5U5CZIbV48bJv62EhoA+ESHVa+468bJT2OM.u67y06A0Otjc9X2yhUE0Mpts9QnWyBn9WgvcfeRCHimnIEpQuFjkE5XNFflmVW28YHNZCUVM2TTxCphkUW.z+FnW0cd4.zmZ8o63vmC1mafL9aani2KEZCNWGIEpWFx42i2.lo6jYgbbs4wv6p+HdG.fL0XHe5deY0bHe5N+gdYp5tabrOKzdXnV5m3zDUi5K1uQxnO6OLrn0PeedPbUpz7nBKdu0Rx3u6weC+CCS6INOsXNO.uJ5.Tm45ITDaQis.YDKpxacZCEqE9fjWP9DNO72V3Wzv9SowQ72c4IbEOypU8F4PM6q4iwWymlujO3cG8E7w+q4ivWxG.e5q3S9Wo6KtPmz7Izntub7Y1Wquz9R9Jdv+U7H9q3g5huhGh84gBxiemOJT63S+d+yJj1+Veyra16E9kZWw2q7Iug1F2m1M2k1W5GdCs8uOsEtKsuz26FZmeO84k9bGuZu02yNYcW6D4dzk+dzM9dz8Reqqoae+ppbjtbNNpJTn2BneuFGU8BppUCtGn2oFymEysziUPYf.9FO+2R7BeWZCT2jPDlGbh1RrOSsDmxvLH+IdeMvyhaBb+4Xspm+muM54pI7gMPem4zxm+y7QO+A6NAfb5AtqdUZSXJf2OQCyIO2NUuTKw2s62v164MJYZ+y2LmpevFx03s5UQH2GlW1.1OT+GzGM9aifqirYzzH72kEoOJW0ZS0xN0OFWl1Aspe9Xzp9JZM0XynJ+2TKC2A0Pw99Safyh4zmTf7cE7A63Zu6tr94k.ddLAzMi77qTcCg7VOuwG9twrt6vD9Nn61ONapNnWX+9qwkgr77RU9Ptx3JHe36P9b77HBmmCPMKf9ZUNRasuKspHGuhV7QeeZUcEspS99zp9ZZ478oUy0mQ+uOs3tVt9KPK9qkq+B5KgqoU92mVW6eU+s8Ilt3v09p+En009pUi99z5ZeUNmuOst1WsJ46Sqa7uL+13D2HWb+FbvmdZIhIsBwrJALLDqdulP3dK79gcgumLkc2DP9EaKpoCExKnSsro4NtTEKLmzyVNKmU3Xof8TLJa5O968lvoenq9R1N4sus68skkqeeXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQdZXjmFF4ogQd5+2MxSWMlS+3ue8+uO8G+GbjX+rJ</PROCESSORSTATEZ>
+      <PROCESSORLAYOUT>
+        <BUSINPUTS/>
+        <BUSOUTPUTS>
+          <PROCESSORBUS index="0" layout="L R"/>
+        </BUSOUTPUTS>
+      </PROCESSORLAYOUT>
+    </PROCESSOR>
+    <PROCESSOR id="5" bypass="0" bypassSmoothing="0" prop_str_nodeName="MIDI In (Arturia)"
+               prop_int_uiLastX="40" prop_int_uiLastY="116" prop_dbl_x="0.04101562500000000000"
+               prop_dbl_y="0.02661132812500000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="MIDI In (Arturia)" descriptiveName="Arturia KeyLab Essential 61"
+              format="Internal" category="MIDI IN Processor" manufacturer="Deskew Technologies, LLC"
+              version="1.0" file="424242" uid="67932" isInstrument="0" fileTime="0"
+              infoUpdateTime="0" numInputs="0" numOutputs="0" isShell="0" isEnabled="1"
+              useDelayedLoading="0" explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>6917.3ocabksbhjjrc9Tpa8prIFxfcy5tMKIyDDRrD.4hPuTFaZAg.I.sw2x7wdcQ3aU2S2OzTtSfmdDgeb+bxx57H6+2+s++5e8GtdYc5NXRZXZxOhdX11sq1DL7siu71w+7mkLkpYq9SxtUrGnLWVYtQcwdEwt5aWUrVV+qTSYW8iTWLWQaugXWL1TYT+fGTRb7a1UYZM8idfJU0lUoZC8CefJW+seGU11T+3GvoafozO+Q+G2NX2wUm2wg+zrO8+oy9R2Oa6gW1cXElqSNt6kvMa99ab.WvjiOt3ou91B9y+OrmuZytEOd7KZ+5ea+02lGt8Wkvua7bwV.YSLYQSIpuVYxlXpBZpsXpJZpiZk0Haho5noP0WqAYSL0DM0R+3R4PKkMJGh92ArMqjqhwxbxJ1pHYqXrJmthsZb9J1pKIrXrAmwhslRJyFsk3bVrEHIsXzxIsXixknRroJbNK1nLIVLUiyXwFkHIhIJMZKlZxoKaqLkDcDSAbxJ1nTHTLUlSUwFkBsDSTFDw4d4ZbhJ1nLHVL0fSTwFkBIroJTFzVLEvIpXixfNhoxbhJ1nLHTLUkSTwFkBsDSTFDIkXM3DUrQYPrT1UhSTwFkBIhIJCZKlJyIpXixfNhopbhJ1nLHTLUmSTwFkBsDSTFDUlAIDnIwFCMIlDnIwFCMIlXnIwj.MI1XnIwj.MI1XnIwj.Mw1pyHShIFXpBaRvkDaLrjXRPkDaLnjXhwjDSBjjXiQjDSBfDaqAiGIlD3HwFiFIlXvnprIALRrwfQhIALRrwfQhIFLRLIfQrslLXjXR.iDaLXjXR.iDaLXjXhAipwlDvHwFCFIlDvHwFCFUS5uwnQJaBbjxHiGorI.RJiLhjxl.IoLxXRJaLnTcwlfJoLxvRhs.AWRYjAlT1XjIkMAZRYjwlT1DvIkQFcRYSfmTFY7IkMFfpgLOgfPoLxPTJaBFkxHCRorwnTJaBLkxHiSorQ4BNNodnOYrRwJM54jEy1rZ4+6U7+x2404mekL1e2RZ5UWDsQEUh+DC5EY4Ow3CQU3OwkRQ03Ow21hZvepo7KqBhDk.ILARbBj.EHQJPBUfDq.IXxQejUhlUkSRzjQvhrRzrRzrRzrRzrRzrRzJKQqrDsxpsPIZkknISGEUVhVYIZkknUVhVEIZUjnUQhVE0IlDsJRzpHQSFbIphDsJRzpJQqpDspRzpJQqp5BhDspRzpJQqpDMYlhnZRzpIQqlDsZRzpIQql59nDsZRzpIQqlDs5Rzj18Q0knUWhVcIZ0knUWc8WhVcIZ0kn0PhVCIZMjnIchiZHQqgDsFRzZnp1jn0PhVSIZMkn0ThVSIZMknIMIiZJQqoDslphac0sp7tjp9tjp.ujpBujpDujpFujpHujpJujpLujJt+FrhJtZfEMxhFZQisnAWznKZ3EE9RfBfIvpwyTwUgwDn.YBTnLAJXFouf6wiKdX9psKo9f2cb09i6dawCmMTsJ7XAYdoxkZznY0.nAvts65s6iUGNNb6Ftq.X7xGu+ge2ZKnQvS9NQ+CK2cm1ze+o3rw+1iB8U2s4q+gwvMaFd7gU6i1s839ca1rZ+AsanUTwCqXMPNaKe2l2ddk1xj2Nbb1i+1iZxmure0gCOt62rN4qCq9D648cxzFh3tOvugXHe1l2NqXSsRkqznd8U0+4Onli+1R9cipkUoRs509dYiWsY0rC+df9Ma7hJWojEh22Kp68a2seUmM6lOayuoXjVAorW96Vh28Aksc29NbBb8pulua19krBR6d47QCJrz2+m6Iko1+38+5sGgupEFGHKsyvtC57qgSh9UXb73jIS9kKLMMY7f+7m+M+ogi6jj9qtN5aB+f15FHhlf+1W0Mbb5e9ylkJ8sCYoCB6m78O6M868q9ci69q9If8ekLHrUujX3g2657uPXZzksBm9aNySFOo6vA+ZPV+VIi+NC9q+3kMuc+ia+0Ky1O64UPJ+qMOd33ObnBYm0Mz4kFKv+YqH4oyKFl2dEQbSmW9qx9uSMQFSmWvqyepgHXoyKvEErRhxjNTRK7yVQCRGpgE80pHpM5NqZ04CKmHVk6rFUj0F7yAiC4DYnbn5S9D1JVKKerh7wpxGknI3Oh.RNQ3HmnWjSzIxIxC4DYgbhZPNQEHmn9iSD8wIh83DMdbh1NNQSGmHkiSjvwIJ23DEabhPMNQfFmHLiSziwI5v3D4WbhrKNQtEmnxhSTWwIhp3DwTbhFJNQ6DmnYhSjJwIRj3DkQbhhHNQIDmH.hSD9vI5c3DcNbh7FNQVCmHmgSTwvIpW3DQKbhXENQjBmnMgSzjvIRQ3DIHbhxCNQwAmnzfSDXvIBK3D8DbhNBNQ+.mHafSjKvIpD3D0Abhn.NQL.mHBfS396DN+NgpuSQw2on16TL5cJl7NEAdmh3tSwW2o3o6T7ycJZ4NEcbmhEtSw91oXc6TjscJR1NE2ZmhSsSQk1onP6TTmcJFyNESYmhfrSQL1oHD6T7fcJ9ue+YUbUHMAJnl.EVSfBrIPg1DnfaBT3MAJ.m.EhSfBxIPg4Dn.cBTnNAJXm.EtSfB3IPg7DnfdBTXOAJvm.E5SfB9I3a7GB0WA.E7MBDaWEWEFTfBDJPgBEnfgBT3PAJfn.ERTfBJJPgEEn.iBTnQAJ3n.EdTfBPJPgHEnfjBTXRAJPo.EpTfBVJPgKETW2rTEWEzTfBaJPANEnPmBTvSAJ7o.E.UfBgJPAQEnvnBTfTAJTp.ELUfBmJPATEnPpBTPUAJrp.EXUfBsJPAWEzTOefZ.AEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1.8fIp3pvqrJ7JqBuxpvqrJ7JqBuxpvqr54gzCDovqr5QhzyDoGJROUjdrH8bQ5AiT3UVEdkUgWYKqGESEWEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1J5Y.UwUgWYU3UVEdkUgWYU3UVEdkUMujUgWYUSLYqpG9TEWEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1Z5odUwUgWYU3UVEdkUgWYU3UVEdkUgWYU3UVEdkstdbaUbU3UVEdkUgWYU3UVEdkUgWYU3UVDu5eJWv29TOGMzy8qdNT3WVE9kUgeYU3WVE9kUgeYU3WVE9kUgeY+F+Jf9rlwQo+FY8uso3d7MN1uwJ+aaJVHeim8aDv+1lhOhBWqrBWqrBWq723Ze+r8e9q+niaRTXujerX2lc6+yed2cUp0vNuxO+wyeqQw4D34Yehzj+4Od+Li0FkJ0vP+y6W73s0GaWei6t5Wj1e4tYi6co6hglrGKptINJ3hGe4iqWL4gvvlW3t+0NIGWlt8hgWrq8am52sc8Kd76uVq8ed+EWrE+oLF2pKRO+CDZh+dEkqN5diYm+Kl2y3n0GahOb4rmea0KiBM6N18i6LuN+FX8mWxqc5XhwmjVsLOAOkYCN8vZiqYS+OvUl3FMl78y8mf+VECuZdisuab9D48q5ahoUEYdZ+hyqqtDemY8lom+2twlQW+ILozy2FG5FhIvHyZJ+.+m+c1u3pP94ahY8YSMaVA7Wp7SemBtP2a9LYapIE15xq3tdbhYz4GtROlGxO+4lzfAmi0KfeLnyCc3O5tBSJtnVsMiPiODx42TSJ9waA+v94MOEcXanC2ye8VSpOmp+YaCd799QH9S7+g4lT+Zt75Nl9e067+dBhO9SsvDe6H+SH3GBXG3OVEhOl.qLwXnp0gO+Lsb1ywbbwcl3yY+mAcuzzcZs5eeXE0h2+t2DC6RIfirKM6h72EZ2xg2NJeOe9+vkF5lT2V796ClX7n73k78idsbEqO7kcXoadzDu66MuhgUg06u9sdXKd+esIdx4a+Ys6Zd57ZJ+z3VN7RQk078qwcMIm2nl8bVK974IS7y9qGK6x2+tokCOTuciIFuU8Brd7p9rV742yl3ZiNWVE.q2eQe+RH+8GJ0dlu+15JSh+w+v8s3y2slS9HUcvU7860sb987Jy1YN4uSZlAqGKOdtEe9+hASj1OCq2eS8yWf72eTVG72CuU.q2G9uNzhue7p4j+503Ktxb1IrC9Nj+OdduXwdyoymSISu9ZC9yG7UK99yAyoyWoFrp3ZCBuTN.xe+Uklf+yWDt4oGg0iYUEH+8mTGOZNg6DuAq2f2kf72e.s7MyI+d9G0f0ituPt+8tYs+2rVTOyG3iRXjymn1Uuy02c6YBQPynH9946lTDdx0iq+iiby7HgtOLXfR.Tu6Qnz1Q78WvOVUNGh+J+WnSjKxeTY9jwOd.hOVJzMhueC98WeGrsGiubUj6Uej9.72yW0dDhOBJ2Khu++kIE20OAwG2p6G4F6W08ew3SUg3+hOsGFw0GfeDzzzmwubQNDzbzISJBZ1tu4dbuXbDW+.9wMsd8MefaJShbXR2pDi+MtuIDK0yh35KvOFza5y3i4QNbQeB9QiKg3iEc2Dw0eAlT7l7ZH93Uoov4u+V8CAL95KP7wypYQb8I3GKOduOi+NOxgflSrlTDzLnuYAtquLhqeA+matlWodeCB+bbUjCqziJy32sFX78AJFdeDWeC982Yu3xAL99CQN7j5D3GaeLbfAijacDW+Wwj52ySxFXP3oOdBN+82JVWg6OLChOhD9bDiO.98q456Gv8O1Bm+mwDroUMo9zevyP7OW80XxKQL9A3GQ0O.wG2fdEN+8PII039OeAw2OnR1gHFeA76qDuox.t+zQ372mUk.+3i+EP7wMv2iX7m5lXroTxPyArp+C372Oyyl5b+sqGZZ7re.muhX7IvO1TYzPSebC9Db96KPxaXvv+bwPyBrpJHhwuZvy+r.huG9qpEN+8XcsaZhwqBOBwut+.nRDiuA9QP8cP7wqJUgye+0aK3GAseChu+jZQc37GuJcA2etDDeO7XiFQNrm+yfe7pVMH99NUKuHx4yo2t3ByZe4cSii6eahc3uDf4FiflwNyHb7xvXB+7FS3ZDTriyfHAlVwtON+zc0ZX8Hn2UN5966feDe8cX8HnVeGOePTrCa0WGVOVJ3bz86QwwD96kggqoI4bzLusRhcS8SRjFFRyWj6n6+eB9Q746f0SSh434OZG6vqx6g0ifFycT8wjNwD9cYX8zjTP96geitL1gsphaERyu7fipe9B7i36iZEtFKpexwy2zM1k4SpEv5wR8sNp9J8pXB+eGrdrn7UH+wVUWG6Pikf0iyGczQ0ek.+3M4vnv0XQ0GNd9odwNjSQ+nvXjUvIGUel2Ol5eLEVO9SYg7GGEYPryuQt+IX83tdUGU+ZA+X+kOf0iWpa334yFF6vs2Fv5QnLyHp9tvES8e5FGtFeTiFYxP.zQwNpocbHMeW6QT8eYvO0TFVOVpzcDO+23XG0zEVec+p5MhvGlNIl5eUEVOtULbjojGSnaZriZZlDRyONdDgeTE7SMESBW6gu1kMhmuLK1QM8f0iP02LhvWtMOl5+8BrdLVyf7GyphXG0zBVONe5xQD9SMvO0Tpc3ZDJ39Q77q2.0+XSm1Psturd8HBeZ9zXp+4LX83Q4yP9iiZdariZZ.qGqpdYDge0.7SMEZGl5g+JcXDOe7rXGA52N7je7T66iH7sEyio9uW2ILEup7Ej+3nTKhcDncmPZ95fQD9WSvOAJCqGgGqLhm+dYri.cg066T0nNj+9V0qVES8uqAqGuJdAj+3.z2AXk9+4xKCo42iFaVfzquOl5umdYHM+Y6w778feDz4NX8HnR2wlCdPi6eHl5+uGVOdUu2XSFdq8Qn92WzVFVOVTNbrog+jJbcLMePbWZlnKGOl4O.9wK8ttgmvK0YiM882Jd3oXZ9g4v5wKc2L1TBoRrAp+8WZ1BqGuTLCxe+gdzywz7Emf0iGZKGy7S.+q8a5lqBOgap2C4ueSa81XZ9i9WERyGuFxebT3cP8u+gdJrd7g5YH+8AM9kXZ9jmf0iK5kwL+GveOeo9Gv58SRjeXrAGu8oWio4WZ.qGgBderAEZIeOT+66J185Ph+zWiMHlY6Cwz7MYWGRyeGLl4WA9wc86g066jNuxXCw47XLM+yAX8HTS8wFDIq3Mn922KsBrdjTzEiMzc12io4iZ2Kjleu0Dl+F3etGpZbuvSHoljIFRdhOho4mVBqGgxtbhAmDc5mP8ueUu.qGu.e8DCtlteESyWE.qGm+evDleH3GmppU+vS3t9nIFrS5Kmho4uFzOj3GjNg0+oDT+6QktEVONodwDSEek30Awz7Yaf0iY0sSX9mf+89chOg0iS5s.xe+nxuZio42ZBqGghuCxe7npbLMKx0CBI9qOB4OJuQkXZ9thAgD+iMSX9sferp5QX83P06f722T+P0XZ9u2f0iP86mv5aUK1gMUqAqGGJ9MH+8HECpGSyG1YXHwe4SH+wQAA+XSoICCOgC0VBxeb77Fwz7iqf0isRJOg4e2L1gf5uBqGGkrFj+X68Khc3UQKrd75YyIL+bSBc+rELqIdpElR82uA7iye98rnXqfVolcdPu2A+382ANFeMNk5+eYXBMeZpKbMNzWRJy+G7i2uu0w3ucRo4CJC9w4WuChONz1kolJdPmQsRn6+abL97Uoz7C6.+3nd6g3iCcccJquPTBUe7oiwu6mRyWLE7iy+VFhO1paPpoq+j5CvOV+zzw36tTZ9iqhSn4iiGEhHsaGkx5W.9w5qqFw3+SRo4SpB9w4mciBI9Ooolo9htwIIT8W9Ht+PdJM+xKfebT14P7wgNJRY8QZmP0mOLh6eLMkluYF3Gm+dKDerU9sv4u+R+Wfer983Ht+x7TZ9mq6jPymeBhO1zeQJq+B3GquqNh6+rJklOpN3GmeObbHwe6N372GozKSn5+Ni49SOjRyOsG7iip2eb3ZD0+wTVemtID9vjwb+qmRo4qlC9w4+mBwGaZtAN+8URm.+HohUi49aaSo4u5eUBwO3IH9XSucor9QfejTvqi49eulRym0.7iC8+ADeD0dOb962IxtNgveri49iGSo42N.9wxmFP7wlNukx5S0Kgvmhlv8O+HkluaI3mD8eRHwu8yT58SD.9Q7qgS39qmRo4+FzOg3mjMIbMB5WJk0+B7i3aylv8esoz7gW.9oWp.DeDztLb9ihlOHgv+ddB2etZJM+3aferp+.DeDzsVJqu1vDBe7qIb+6Foz7kq.+zKsXByO+B37GE0D7ifdlTt+tIil+z4RH9QsSY96sxX86.+HnQuTt+eTFMepYTBweZbJyuOIyLEE0D7iEc2jxyGzNile8CvOVTrLk4+eYFqO33D5MUsNkmenaFMe68fe5ktjx5CbclYGJpI3GOzeOkmunWFM+6nIID+rfTV+fAYr9ifebSqdJO+wvLZ93VoID+sVYr9BixLUPQMA+XPuLimOYbFM+7mfez3fLV+gzLVeyrDGNTRZFO+RVFMe8Cfe5kFkw5STjY5hhZB9wgJtKimu4lLZ96I4ID+vMYr9E2lw5mB9wgB1mwy+LKilOOpHg3O9YFquwB37GE0D7iM0KmwyGsLile+D3G29tHi0+3tLVe1af9y9p9jbd9o6yn46WC9oW5UNqOxiYz6upN3GE0bTNOe05LZ9+zoID+zhbV+jMYr9ufeTJpE477WOmQ7CRtMg3u9XNquxN37AE0D7ixisKmmO6kLh+PIvO109sbV+k8Yr9xyf9yd.rR477aGxH9Ea.+zKsKm0m4M37AE0D7iCkDVvy28dFw+HedBwOtSAqeymYr90ferod+Bd9uuxH9IsWjP7mmTv56TBNePQMA+XSwoE77gAYD+EK3GaZspf0+obFqO9Rn+rGU+oBd9wJYD+lmA+Hn+qEr9P0f5STTSvOBJ+QAOeY8Lh+SwpDhed4BV+nlYr96feDTqIDebW2jS7it7tDh+d7Mr9Rg4j9m2A9QPgqtIjzuOJm3OUF7i2zc2v5OEmy56eehCKpxuI7DFo14D+pcfe7R+7aX8o5jS5mF9.z+2eo7AH93p5lS7ulB9wKMaug0u5pb98G.9wC0iP78GZc5kS7y59XBoevoaX8s5mS5u9.3G2TpBwGKUGlS72pB9wGZyTV+KWN+9IVC8+8+nsmFdxunqFmS76dA7i5OzaJqO1jbR+1VOA8+8s5GOMjd+FY4D+uYfeDf+lor9Y4476+.7i+TKg3iUU2jS7CudSBoew5or9ZSyI8eeD7i+8O3EH9HTyrbh+XMvON086SY82lmyuekmg9+9GUKDe7uTFKyI9k6A+n9GMlx5ysJmzONdKz+2OpRzsgz6m49bh+IjCj9Hcuk0u6gb982.9wshg2FdxWdNYcNwOs2tDR+jraY88dJmze9IvO92efYfeDp74bh+ZCvOpux82x5+sMme+Pu.8+8a0OCOeHAqWxI9sG.+n9KGtk0G70bR+5jWg9+9p9uf3iEpGxI9uKA+n9LUtk0O7XN+9m.+3Q4EP7QTy2yI9wC1mP52jLi0W7ibR+6Mfe78Se8rP58W8UNwetI3GYUMZFq+3ob98ac.5+6upTLKbMpzVPNwu9MvOp+yhYr9j1bR+7NGg9+9lFOBwGq5qjS7uWA9Q8g1Mi0urZN+9y.+3Uw2f3iL8qmS7ycuw7yClw5a1Lm3muE72wuqWeFyO+hbhet4cledq4L+7vB98y8NyO+x4L+7VED+72em4mOXNyOOtf3me4GL+7z4L+7jBhe98ev7yucNyOuSA+9+9f4me2ble9kED+7Qex7y2Lm4meUAwOe2mL+78yY94WWP7yC+h4m+4bled+B98K9EyOu7ble9fBhe9mew7yaNm4m6JH94Wch4mGuf4mOpf3m+vIle9UKX94SJ32e4IletaAyOOsf3mOoDyOOeAyOOuf3m+ZIle97EL+7hBhedT.yO+gEL+7oE76GMf4mucAyO+1Bhe9WAL+7iKX94yKH948rL+7RKX94KJH94qsL+7ZKX94qJ32+pk4mGtj4meWAwOOsLyOuyRle9CED+78f+K7Sx0eIyO+wBhedbkDReuIKY94OUvueWvOBUNcIyOeSAwOuD3G0+a0Rle91Bhed+pL+7mVx7y2UP7yepJyO+0kL+7WK32ebUle9GKY946KH9440X941kL+7iED+7i0X94MVx7yeqf3m2tNyOOZEyO+iB98SWm4m2cEyO+yBhedPcle9vUL+7SED+7gMX94YqX94kJH94O2f4mOaEyO2VP7yunAyO+9UL+7xED+7hlL+7mWw7yqVP7yeqIyO+vJledcX+6OxNrZeza6ee0g+ye8G+G7u9mvmT+uis+5e8+CCUZ7B</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="6" bypass="0" bypassSmoothing="0" prop_str_nodeName="To Global Rackspace"
+               prop_int_uiLastX="9" prop_int_uiLastY="443" prop_dbl_x="0.05908203125000000000"
+               prop_dbl_y="0.09570312500000000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="To Global Rackspace" format="Internal" category="Global"
+              manufacturer="Deskew Technologies, LLC" version="1.0" file="10104242"
+              uid="9a2db2" isInstrument="0" fileTime="0" infoUpdateTime="0"
+              numInputs="4" numOutputs="0" isShell="0" isEnabled="1" useDelayedLoading="0"
+              explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>8.3o8......D.</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <CONNECTION srcID="4" srcChannel="0" dstID="6" dstChannel="0"/>
+    <CONNECTION srcID="4" srcChannel="1" dstID="6" dstChannel="1"/>
+    <CONNECTION srcID="5" srcChannel="4096" dstID="4" dstChannel="4096"/>
+    <RACKVIEW>
+      <RACKUNIT size="11" style="0" color="ff4682b4" ver="5.0"/>
+    </RACKVIEW>
+    <PRESET name="Default"/>
+    <SCRIPT_CONTENT></SCRIPT_CONTENT>
+  </RACKSPACE>
+  <RACKSPACE name="Rackspace_2" uid="977aee624276480d83482e3c8078ec94" bpm="120.0"
+             timeNum="4" timeDen="4" resetTimeInfo="0" syncClock="0" maxDeactivationTime="2.5"
+             maxDeactivationTimeIn="0.0" scriptWindowPos="10 31 602 428" usePatchPersist="0"
+             zoomLevel="1.0" viewX="0" viewY="0" activePreset="0">
+    <PROCESSORSTATE_IN handle="" gpscript="0" osc="0" x="0.202392578125" y="0.00732421875">173.VMjLgPJ....OPwTUGkjSSQUPTUDHig1WvziHw3BLh.Ra0QWYeMFZeASOh.iHfLFZeESOhDiKvHBHsUGck80Xn8UL8HBLh.xXn8kL8HRLt.iHfzVczU1Wig1WxziHvHBHig1WyziHw3BLh.Ra0QWYeMFZeMSOh.iHfLFZeQSOhDiKvHBHsUGck80Xn8EM8HBLh.xXn8UM8HRLt.iHfzVczU1Wig1W0ziHvHxK9..</PROCESSORSTATE_IN>
+    <PROCESSORSTATE_OUT handle="" gpscript="0" osc="0" x="0.138671875" y="0.189697265625">73.VMjLg.D....OPwTUGkjSSQUPTUDHig1WvziHw3BLh.Ra0QWYeMFZeASOh.iHfLFZeESOhDiKvHBHsUGck80Xn8UL8HBLh7hO..</PROCESSORSTATE_OUT>
+    <PROCESSOR id="4" bypass="0" bypassSmoothing="0" prop_str_nodeName="Jun-6 V"
+               prop_int_uiLastX="194" prop_int_uiLastY="308" prop_dbl_x="0.04760742187500000000"
+               prop_dbl_y="0.05175781250000000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="Jun-6 V" format="VST3" category="Instrument|Synth" manufacturer="Arturia"
+              version="1.6.3.5305" file="C:\Program Files\Common Files\VST3\Jun-6 V.vst3"
+              uid="c50ef9d3" isInstrument="1" fileTime="1932c4d1730" infoUpdateTime="19645c8f830"
+              numInputs="0" numOutputs="2" isShell="0" isEnabled="1" useDelayedLoading="0"
+              explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>4091.3oc67jsaqprkmek94qju.FcCszVWIGLX7YS4.FJFxa.wfwXG2chG.9m5+wdsJ.a.mAexQ22HRVYGypVyiEKscjE9u9+b+i+3WNV1iM1dLI8UqCAGV8u+0b4869e1+5pWO7ukF+vCix0j0JnaC2qnFreuqWYFevg8oKRlK38Z11nrIK0OM5Q83PYsSixIwwxZSx1FlysdIumh13QOt.9daQQ0nWmrjHLZsdrwT63QxZ3G1Ya9sVAI1P448jYZ3mxDG+XCa+sJNQuYNS6zbW+BpZzgQK0EzjWLF9b1.NyTY83oo+lebt9A6B8S18v6keW8u4u7cK04Fka7px1vDhZT1b2mKLceNEncgtrlbhiWtBuWIJ+jYQ6I7gu8VgYl31vLxre+uzUhDO63WbNeQ7TKR7CaB2G477APWohmSZanHne.9S6rmr1S.92ksMH4rpcBg+4EJNAYS.clmsWpoPPd1LsywcgKmxGlYtyJgCzEfNdJcqeBcVPIdNcZzZS2WNQUYmS9riWAA3+IM567kYYBgwFxZ1YyByl7HI9MaeQP9ZzKB2nmVpKpe8uOCzbx7YgVTmvUJaBOQn9m4JC1fzjo+VZjOQvNSQvkjo5umPe4.QsBOsd1Sf9Mw20eIUMLSQMhg63V3dB0qzz0OWzw5nIHqiR+MGZmagikv4xX32weyjG0O3IC9d3mTPGaA1fZ9SJyNAvEUjGzC7dYl.+LdIgONUmyPF340U1cv9rIx1+.XeSP8uDW028NniTjYxetM5GvGjaxC1cG+bfGNNWvs96.8qq9YluKX+0m97w4y7mQ2F.9RL6+JR028apyKm0P858P6h6l1k2KssuWZmRtWZKbuzN9doMXCQZa7czd2cpe1Uka5N3w7o2IONO8tocw8Rai6k1Vj6S+HneevM6Nwm6cB2t6k+tS3lcm9CtUvo8kvYc.xYvxSTaOLpqmXQUCxv7+lU4zJpsCbjcVGyf7uRaBvb3PsLSYool4Ya8KY3BhULrg7VfcZtPvJSau2m397gHLeyZRUtIY8b.mPbpYh4Lfe1EdTRwLi33Ih4vLrVHnU8gUCoM9nktVYaeIqJWGofgOKftEcgaRFTivw+MEmWv7lE1VjwwV.7KAZ2ltbzLrN5305kfdXrQpNOVyFpwhm8IwJ4GhqMyfZIhHeh+1j976TGqBF+JqWFmRDsAYWC3k5yBxN621YPMs14n0RI7d3GYP9juPqU919Yla8v5fLdtVWcBqUZf04TCRx5VSoKuwYi0kyj3o6MwZc.szapG.70lq3vkVUuIG9nHtM57CYK4D4ClXVZuThZ.0c7Re+RMKyC9t5q1aGcPxwXJIyFkszZc64vBcvOaQAD+i4LtEeY1.+4mPbY0vD.eDNcKR4mBOmMGzaQBTumAenkNOzCCmdUOCH74OPq3CkoQkPeE+unrBxXdXpdogE3awpCC78Nc.FSq4btSo7dIYyXxjPumsD82U3CypwSIzCkPXJI+Cf0hJDVp.8zf8w.5T0DNWEQGu0fLhwDXL2ry7AqgddlKpFxY5Zs2z4Yr2oCPL3ar3DnVZ7TaUHWFG3yt0uRWCwSKM7KcmBwXoPrXIkuyyOW+bngRShjpOxuwZfOzqnsYKgEWC72JV+H7L8NqOJV7RA4RuAP2be1YDxTiRSbpxWB57+jtK3neQc7O3+gzkvEs2D52cdUdZ9QqY1OdVdD2nBIEJmHnih3s3LmYY3uwOE4AHdVH1ZQI3yvhsY7fJjCoz8QnVvFE6.LOxA6J8Hi1lkFOIU4evOJsJ+yYP2UI65swgteoExeS33C3Dq6oxqCdpNuOWPkcnnCOXDQsHJaC3.aG6r1sOqhsKmcmdwJpk6ojRqUDpmPcdwtzjy9L00C5a0h4yLsnCOaQ240jmorK9hVWymG.ewxJaGzaeZy4sTgyOgB4xpxi246Q4ni7edi4SRTlunU1tfzJ+PRmyTaaa5E854p5ejcNpJS9KzR0GqKS3MpxizG1N8ZxhGqjMGhswJ5l.95dlO0RtYOKBxiScVVWapw2lJ62yGA7iK6f2MlqlC8IXpZeD6mG5u8p7UcdL2wDNzu.3eut4Wq7y4LTknP79L6imq3s7132eCzqNh6GIhv44gZThc3e.FVea07Hv+4WpQ0kWPe0Fd4zlTxk7zWriUvsDl2gwugEXMFcAvm77l17KjesotbMcY90m.aw7BFcVwY+7lrJ6Ay1BmG+97GTX18ali.pCddDv6dE5rZZsw0bJZenG5.uLQXCTCvKsxl0Ed+Rb9sOhuhnd7v7aPNCVtd9lZdPrONa.Iap47Ir4QCNPqiIAaEYB0LVWIXuY07vElypyOtzxfVdIe7lFZVN0VQhy7MIn95Y9t3KtBeqDKCv7sMOqPbiW7zqzClG64Rh5yKgmuC8aAefwaJ.e..lo0vPp3IYxTV+NP8sEkft9rd2meI2M5STBy5B8rbFpo8tjSzASWcTWLNDziLdu44YFXMTGH2DGExOWh8R.8z.7f.yuIsMtrRR1QSN6DkoHei+JOnmRHaCOpT.8SrM3ywIzixEbpPOB8E7lO06MpqONiG1qFjSljuwZQaYIumrHNBnK.iXX07yDnlctzVcHd0qftsEelqC06WvoUP3Zymf+BQQ8kK74TnuiM0wC8gqs7zOtItEsM4BJA39TXMZfkGp8aGbDh2JY73xEmLpjGAVreMsIEtM0cxQcCzu40YwuZGK9H6HKOADyg8P9ovtkwiB.bmrKv9G0JzZwiXNULtB5ioTozqjcWTbA6A9A5CwOKgk2B8AHrd9uPCZU+M0v5Muxe4DvSk5VXLE1C3EYrp+KE6ifdtLKiwSP7pN6tDPdukeXwM9gqIbf8UHVl0aEeK7d09tkYeKajy9v02esitqKs2KV6awjobBxmbPsTdVuVWwosjZTx419gPee5o54wEXejeNr038rGDyXKy7Yu3OX1ye.xM9YOu3addYk+TG+nxN9F752VG4yfUkvza1Pb1Hfm2.9mfrdE1Z+gyProoqQpo6y7T0Z68FrlMqu+S07qXK9siuQRkuALCONuWGXJf5NIPO9SfYL2665aHA8JZ5t7.jabbUscRdcctJ+aUBy+Fz+UvNygoSsaGCTCi4e8XfJYdFoaLvxuDF+5bAbPdHNH2m3GnKJ6EmHB5bAaX9hMU8kcgu4r8FWmWkIWL9Ksk8qUbDoJOYo20Yo4aQ2qwQfctJ1DxoISNE2sFQY63CFNeTWrcOQc4umOTyef+4uQcCfS8RPdxaGeX1K93iv6HFdCwYUsgbpYM86izCpKB7eTdl5KM99qHYgoPcJX9svp7uP7lVE9Nyl8XI1StUh4tv8It00cDbslK3A0rLy.+rFekujFyqoAoJOUSuHEeCMxqoQ48PCRMMn09WZn8.5CFr+XORiapy.yLjSfb5lrdaVv5MxtN1V6NoQVyrYeNuWVy672CuSqwaTCuW7E79VREu6xtuwCM0Sag6q1SnuMneywPt9y04+txuytX+p5unE8X3WnJuGTqU.dddb8cpbCbU2q2GxCT45YPtkt7eNcIMyGdC9jTVTcuHPbtl7Bt3OCNJCt7ZdGpA.1WFOD8F.2dosAEM22zj0rYpVorwmE2.1vzDd2qy4Vkmk66NOlebx5q8yTG6UTyeb.rr2mELme0cEMSiMafDNmvTsq80UOekN1eHNG2r..+OeTjOr4duh0v4D3YyT5l33mc9V9c72wu9T+2j381a59RedFyg1mmw4uXuOm47AIym4GOswmjZrEeWJPOebPO72fKi+R3BqCbqtvn1Oost.mOi8Nm14cTYa3lIKuD+gy+.wP8zIORDtQmjAyANUCuW70RNd4v7zWhKwYniTdNCrU2HSg+UjoLJXeBRyTiDk5IWfd1PRMPbxxp69.xgKN5QX9XmWNk.3MqBtRr+GCKVuUb3ymOKBeGcfrFrhceo37zOB97Yg6kbtfqwiVamA8.jOu08inwgxG6cAnNGl0.lm+LaV7kzCvbtGEUMyLciNzfS6rf8DgfC3LaXLkMh2FXqwKHG38K7X1rvDhPHF+JNZMna2XHNw0qfTMCIO7cvrzdYDau2x15kWaGXw6.+5.8ejRaS+0jXOt.n1XUsL8BXVXnmTb9MH1ekDsdVKr1GvqOv41LCBhywixcw5+rdVGUcexP9BRAdO.sOuIKOEobzMyMZkLYFde25360bwH7mV8QVM6T3IpJNyFI9AF.cmuAn+oIt9a.dDv+bDf1zn3BM1xnw19zv7JMxQZ30mFU83vnAAow5o8oQ4EZnhwRZuWSCLGA69SAaPI.2avb84h1dn+D16G5inqr0K1tLDlkD50xw6sIi9neX7yJIkktRMzh2c0Djex+G3OL9ArOZQbWjGP+yjYF.xr2Ot6pjR5E4QhyE6o4JNr9PbTo6QHdhUO3F9PI86oi92SmxukNVjukNdeOcD9V5.0F9N5r46z8YczIke.NJZyGej807asujuiF7eGMh9NZnr36ngXaZn2NuQga0dQf6UxZi7Ld+WMg9lwbXXtxV4SVUGW.7KcOGj6B2Ig13hzfKfVFU4j67byKOmUWmmB+ar1DlK5gNxSG6x45bXWiGZIKZ03+peQmyl2+rSaqKS6QWpd9Wh6huF2FeMt49RbmR9RbG903d7WhaqEek9riLOs2YIchU6amHeEd49J75+U3k6Kw63uBuYsvK9NdA7ZYRMroktqlSMsnarcnSMwyL2zdorzFK0rRSjGJAb8vCxu79YvGG5Ct.6qgKU6LLi45QK8OP3C1.yauC9NNyc9uGmp8OFm93CZBAGMw2Gii++8qFO9PoCde3dGE25uORU6.5yCmooVx5Qq8w8e53b2WjzVpuFvw7MidB6aXez1f2w5LSxgyC8yC8F8FvKHb7ZOpcB2cJN.+HeompEqq9bh31.nu1mVOJU63chKgd35D72oMuCQ1em+aTVlexhsiS6DqiU0AcBLCywyp3tU7z5oxKVO5wvj4tdumo5KoslrdTtWy8bKoA5tGV+zetAzKS4Qcp+AVeayzRaWyEkmMf7LxE5IxAuGa.2o5+TbILsGt.o3GiKsd3RGk4eHtz6iKqeNeYzWFS+43xtOe82.Wd84q+F5qv93x5miq99W5+behwi56q92.W88U0j+w98i66qZ+y8uFqeCe8i08iuw+R9GyWh84K6OIO3ohe+NaeVfbV9NPNLHW8CqCOJohuSZ+L3u+yQqgdMg5KDE5DSJTWHyVgPMW5SMmB0ZHRSMm6auTwbJNek9eN5W+yV6r6ulq7R5A48ud3s8a2t5sgk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk3cXIdGVh2gk38+HKwauE28W+y9+ey6e7+CLKSaRO</PROCESSORSTATEZ>
+      <PROCESSORLAYOUT>
+        <BUSINPUTS/>
+        <BUSOUTPUTS>
+          <PROCESSORBUS index="0" layout="L R"/>
+        </BUSOUTPUTS>
+      </PROCESSORLAYOUT>
+    </PROCESSOR>
+    <PROCESSOR id="5" bypass="0" bypassSmoothing="0" prop_str_nodeName="MIDI In (Arturia)"
+               prop_int_uiLastX="40" prop_int_uiLastY="116" prop_dbl_x="0.04101562500000000000"
+               prop_dbl_y="0.02661132812500000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="MIDI In (Arturia)" descriptiveName="Arturia KeyLab Essential 61"
+              format="Internal" category="MIDI IN Processor" manufacturer="Deskew Technologies, LLC"
+              version="1.0" file="424242" uid="67932" isInstrument="0" fileTime="0"
+              infoUpdateTime="0" numInputs="0" numOutputs="0" isShell="0" isEnabled="1"
+              useDelayedLoading="0" explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>6917.3ocabksbhjjrc9Tpa8prIFxfcy5tMKIyDDRrD.4hPuTFaZAg.I.sw2x7wdcQ3aU2S2OzTtSfmdDgeb+bxx57H6+2+s++5e8GtdYc5NXRZXZxOhdX11sq1DL7siu71w+7mkLkpYq9SxtUrGnLWVYtQcwdEwt5aWUrVV+qTSYW8iTWLWQaugXWL1TYT+fGTRb7a1UYZM8idfJU0lUoZC8CefJW+seGU11T+3GvoafozO+Q+G2NX2wUm2wg+zrO8+oy9R2Oa6gW1cXElqSNt6kvMa99ab.WvjiOt3ou91B9y+OrmuZytEOd7KZ+5ea+02lGt8Wkvua7bwV.YSLYQSIpuVYxlXpBZpsXpJZpiZk0Haho5noP0WqAYSL0DM0R+3R4PKkMJGh92ArMqjqhwxbxJ1pHYqXrJmthsZb9J1pKIrXrAmwhslRJyFsk3bVrEHIsXzxIsXixknRroJbNK1nLIVLUiyXwFkHIhIJMZKlZxoKaqLkDcDSAbxJ1nTHTLUlSUwFkBsDSTFDw4d4ZbhJ1nLHVL0fSTwFkBIroJTFzVLEvIpXixfNhoxbhJ1nLHTLUkSTwFkBsDSTFDIkXM3DUrQYPrT1UhSTwFkBIhIJCZKlJyIpXixfNhopbhJ1nLHTLUmSTwFkBsDSTFDUlAIDnIwFCMIlDnIwFCMIlXnIwj.MI1XnIwj.MI1XnIwj.Mw1pyHShIFXpBaRvkDaLrjXRPkDaLnjXhwjDSBjjXiQjDSBfDaqAiGIlD3HwFiFIlXvnprIALRrwfQhIALRrwfQhIFLRLIfQrslLXjXR.iDaLXjXR.iDaLXjXhAipwlDvHwFCFIlDvHwFCFUS5uwnQJaBbjxHiGorI.RJiLhjxl.IoLxXRJaLnTcwlfJoLxvRhs.AWRYjAlT1XjIkMAZRYjwlT1DvIkQFcRYSfmTFY7IkMFfpgLOgfPoLxPTJaBFkxHCRorwnTJaBLkxHiSorQ4BNNodnOYrRwJM54jEy1rZ4+6U7+x2404mekL1e2RZ5UWDsQEUh+DC5EY4Ow3CQU3OwkRQ03Ow21hZvepo7KqBhDk.ILARbBj.EHQJPBUfDq.IXxQejUhlUkSRzjQvhrRzrRzrRzrRzrRzrRzJKQqrDsxpsPIZkknISGEUVhVYIZkknUVhVEIZUjnUQhVE0IlDsJRzpHQSFbIphDsJRzpJQqpDspRzpJQqp5BhDspRzpJQqpDMYlhnZRzpIQqlDsZRzpIQql59nDsZRzpIQqlDs5Rzj18Q0knUWhVcIZ0knUWc8WhVcIZ0kn0PhVCIZMjnIchiZHQqgDsFRzZnp1jn0PhVSIZMkn0ThVSIZMknIMIiZJQqoDslphac0sp7tjp9tjp.ujpBujpDujpFujpHujpJujpLujJt+FrhJtZfEMxhFZQisnAWznKZ3EE9RfBfIvpwyTwUgwDn.YBTnLAJXFouf6wiKdX9psKo9f2cb09i6dawCmMTsJ7XAYdoxkZznY0.nAvts65s6iUGNNb6Ftq.X7xGu+ge2ZKnQvS9NQ+CK2cm1ze+o3rw+1iB8U2s4q+gwvMaFd7gU6i1s839ca1rZ+AsanUTwCqXMPNaKe2l2ddk1xj2Nbb1i+1iZxmure0gCOt62rN4qCq9D648cxzFh3tOvugXHe1l2NqXSsRkqznd8U0+4Onli+1R9cipkUoRs509dYiWsY0rC+df9Ma7hJWojEh22Kp68a2seUmM6lOayuoXjVAorW96Vh28Aksc29NbBb8pulua19krBR6d47QCJrz2+m6Iko1+38+5sGgupEFGHKsyvtC57qgSh9UXb73jIS9kKLMMY7f+7m+M+ogi6jj9qtN5aB+f15FHhlf+1W0Mbb5e9ylkJ8sCYoCB6m78O6M868q9ci69q9If8ekLHrUujX3g2657uPXZzksBm9aNySFOo6vA+ZPV+VIi+NC9q+3kMuc+ia+0Ky1O64UPJ+qMOd33ObnBYm0Mz4kFKv+YqH4oyKFl2dEQbSmW9qx9uSMQFSmWvqyepgHXoyKvEErRhxjNTRK7yVQCRGpgE80pHpM5NqZ04CKmHVk6rFUj0F7yAiC4DYnbn5S9D1JVKKerh7wpxGknI3Oh.RNQ3HmnWjSzIxIxC4DYgbhZPNQEHmn9iSD8wIh83DMdbh1NNQSGmHkiSjvwIJ23DEabhPMNQfFmHLiSziwI5v3D4WbhrKNQtEmnxhSTWwIhp3DwTbhFJNQ6DmnYhSjJwIRj3DkQbhhHNQIDmH.hSD9vI5c3DcNbh7FNQVCmHmgSTwvIpW3DQKbhXENQjBmnMgSzjvIRQ3DIHbhxCNQwAmnzfSDXvIBK3D8DbhNBNQ+.mHafSjKvIpD3D0Abhn.NQL.mHBfS396DN+NgpuSQw2on16TL5cJl7NEAdmh3tSwW2o3o6T7ycJZ4NEcbmhEtSw91oXc6TjscJR1NE2ZmhSsSQk1onP6TTmcJFyNESYmhfrSQL1oHD6T7fcJ9ue+YUbUHMAJnl.EVSfBrIPg1DnfaBT3MAJ.m.EhSfBxIPg4Dn.cBTnNAJXm.EtSfB3IPg7DnfdBTXOAJvm.E5SfB9I3a7GB0WA.E7MBDaWEWEFTfBDJPgBEnfgBT3PAJfn.ERTfBJJPgEEn.iBTnQAJ3n.EdTfBPJPgHEnfjBTXRAJPo.EpTfBVJPgKETW2rTEWEzTfBaJPANEnPmBTvSAJ7o.E.UfBgJPAQEnvnBTfTAJTp.ELUfBmJPATEnPpBTPUAJrp.EXUfBsJPAWEzTOefZ.AEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1.8fIp3pvqrJ7JqBuxpvqrJ7JqBuxpvqr54gzCDovqr5QhzyDoGJROUjdrH8bQ5AiT3UVEdkUgWYKqGESEWEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1J5Y.UwUgWYU3UVEdkUgWYU3UVEdkUMujUgWYUSLYqpG9TEWEdkUgWYU3UVEdkUgWYU3UVEdkUgWYU3U1Z5odUwUgWYU3UVEdkUgWYU3UVEdkUgWYU3UVEdkstdbaUbU3UVEdkUgWYU3UVEdkUgWYU3UVDu5eJWv29TOGMzy8qdNT3WVE9kUgeYU3WVE9kUgeYU3WVE9kUgeY+F+Jf9rlwQo+FY8uso3d7MN1uwJ+aaJVHeim8aDv+1lhOhBWqrBWqrBWq723Ze+r8e9q+niaRTXujerX2lc6+yed2cUp0vNuxO+wyeqQw4D34Yehzj+4Od+Li0FkJ0vP+y6W73s0GaWei6t5Wj1e4tYi6co6hglrGKptINJ3hGe4iqWL4gvvlW3t+0NIGWlt8hgWrq8am52sc8Kd76uVq8ed+EWrE+oLF2pKRO+CDZh+dEkqN5diYm+Kl2y3n0GahOb4rmea0KiBM6N18i6LuN+FX8mWxqc5XhwmjVsLOAOkYCN8vZiqYS+OvUl3FMl78y8mf+VECuZdisuab9D48q5ahoUEYdZ+hyqqtDemY8lom+2twlQW+ILozy2FG5FhIvHyZJ+.+m+c1u3pP94ahY8YSMaVA7Wp7SemBtP2a9LYapIE15xq3tdbhYz4GtROlGxO+4lzfAmi0KfeLnyCc3O5tBSJtnVsMiPiODx42TSJ9waA+v94MOEcXanC2ye8VSpOmp+YaCd799QH9S7+g4lT+Zt75Nl9e067+dBhO9SsvDe6H+SH3GBXG3OVEhOl.qLwXnp0gO+Lsb1ywbbwcl3yY+mAcuzzcZs5eeXE0h2+t2DC6RIfirKM6h72EZ2xg2NJeOe9+vkF5lT2V796ClX7n73k78idsbEqO7kcXoadzDu66MuhgUg06u9sdXKd+esIdx4a+Ys6Zd57ZJ+z3VN7RQk078qwcMIm2nl8bVK974IS7y9qGK6x2+tokCOTuciIFuU8Brd7p9rV742yl3ZiNWVE.q2eQe+RH+8GJ0dlu+15JSh+w+v8s3y2slS9HUcvU7860sb987Jy1YN4uSZlAqGKOdtEe9+hASj1OCq2eS8yWf72eTVG72CuU.q2G9uNzhue7p4j+503Ktxb1IrC9Nj+OdduXwdyoymSISu9ZC9yG7UK99yAyoyWoFrp3ZCBuTN.xe+Uklf+yWDt4oGg0iYUEH+8mTGOZNg6DuAq2f2kf72e.s7MyI+d9G0f0ituPt+8tYs+2rVTOyG3iRXjymn1Uuy02c6YBQPynH9946lTDdx0iq+iiby7HgtOLXfR.Tu6Qnz1Q78WvOVUNGh+J+WnSjKxeTY9jwOd.hOVJzMhueC98WeGrsGiubUj6Uej9.72yW0dDhOBJ2Khu++kIE20OAwG2p6G4F6W08ew3SUg3+hOsGFw0GfeDzzzmwubQNDzbzISJBZ1tu4dbuXbDW+.9wMsd8MefaJShbXR2pDi+MtuIDK0yh35KvOFza5y3i4QNbQeB9QiKg3iEc2Dw0eAlT7l7ZH93Uoov4u+V8CAL95KP7wypYQb8I3GKOduOi+NOxgflSrlTDzLnuYAtquLhqeA+matlWodeCB+bbUjCqziJy32sFX78AJFdeDWeC982Yu3xAL99CQN7j5D3GaeLbfAijacDW+Wwj52ySxFXP3oOdBN+82JVWg6OLChOhD9bDiO.98q456Gv8O1Bm+mwDroUMo9zevyP7OW80XxKQL9A3GQ0O.wG2fdEN+8PII039OeAw2OnR1gHFeA76qDuox.t+zQ372mUk.+3i+EP7wMv2iX7m5lXroTxPyArp+C372Oyyl5b+sqGZZ7re.muhX7IvO1TYzPSebC9Db96KPxaXvv+bwPyBrpJHhwuZvy+r.huG9qpEN+8XcsaZhwqBOBwut+.nRDiuA9QP8cP7wqJUgye+0aK3GAseChu+jZQc37GuJcA2etDDeO7XiFQNrm+yfe7pVMH99NUKuHx4yo2t3ByZe4cSii6eahc3uDf4FiflwNyHb7xvXB+7FS3ZDTriyfHAlVwtON+zc0ZX8Hn2UN5966feDe8cX8HnVeGOePTrCa0WGVOVJ3bz86QwwD96kggqoI4bzLusRhcS8SRjFFRyWj6n6+eB9Q746f0SSh434OZG6vqx6g0ifFycT8wjNwD9cYX8zjTP96geitL1gsphaERyu7fipe9B7i36iZEtFKpexwy2zM1k4SpEv5wR8sNp9J8pXB+eGrdrn7UH+wVUWG6Pikf0iyGczQ0ek.+3M4vnv0XQ0GNd9odwNjSQ+nvXjUvIGUel2Ol5eLEVO9SYg7GGEYPryuQt+IX83tdUGU+ZA+X+kOf0iWpa334yFF6vs2Fv5QnLyHp9tvES8e5FGtFeTiFYxP.zQwNpocbHMeW6QT8eYvO0TFVOVpzcDO+23XG0zEVec+p5MhvGlNIl5eUEVOtULbjojGSnaZriZZlDRyONdDgeTE7SMESBW6gu1kMhmuLK1QM8f0iP02LhvWtMOl5+8BrdLVyf7GyphXG0zBVONe5xQD9SMvO0Tpc3ZDJ39Q77q2.0+XSm1Psturd8HBeZ9zXp+4LX83Q4yP9iiZdariZZ.qGqpdYDge0.7SMEZGl5g+JcXDOe7rXGA52N7je7T66iH7sEyio9uW2ILEup7Ej+3nTKhcDncmPZ95fQD9WSvOAJCqGgGqLhm+dYri.cg066T0nNj+9V0qVES8uqAqGuJdAj+3.z2AXk9+4xKCo42iFaVfzquOl5umdYHM+Y6w778feDz4NX8HnR2wlCdPi6eHl5+uGVOdUu2XSFdq8Qn92WzVFVOVTNbrog+jJbcLMePbWZlnKGOl4O.9wK8ttgmvK0YiM882Jd3oXZ9g4v5wKc2L1TBoRrAp+8WZ1BqGuTLCxe+gdzywz7Emf0iGZKGy7S.+q8a5lqBOgap2C4ueSa81XZ9i9WERyGuFxebT3cP8u+gdJrd7g5YH+8AM9kXZ9jmf0iK5kwL+GveOeo9Gv58SRjeXrAGu8oWio4WZ.qGgBderAEZIeOT+66J185Ph+zWiMHlY6Cwz7MYWGRyeGLl4WA9wc86g066jNuxXCw47XLM+yAX8HTS8wFDIq3Mn922KsBrdjTzEiMzc12io4iZ2Kjleu0Dl+F3etGpZbuvSHoljIFRdhOho4mVBqGgxtbhAmDc5mP8ueUu.qGu.e8DCtlteESyWE.qGm+evDleH3GmppU+vS3t9nIFrS5Kmho4uFzOj3GjNg0+oDT+6QktEVONodwDSEek30Awz7Yaf0iY0sSX9mf+89chOg0iS5s.xe+nxuZio42ZBqGghuCxe7npbLMKx0CBI9qOB4OJuQkXZ9thAgD+iMSX9sferp5QX83P06f722T+P0XZ9u2f0iP86mv5aUK1gMUqAqGGJ9MH+8HECpGSyG1YXHwe4SH+wQAA+XSoICCOgC0VBxeb77Fwz7iqf0isRJOg4e2L1gf5uBqGGkrFj+X68Khc3UQKrd75YyIL+bSBc+rELqIdpElR82uA7iye98rnXqfVolcdPu2A+382ANFeMNk5+eYXBMeZpKbMNzWRJy+G7i2uu0w3ucRo4CJC9w4WuChONz1kolJdPmQsRn6+abL97Uoz7C6.+3nd6g3iCcccJquPTBUe7oiwu6mRyWLE7iy+VFhO1paPpoq+j5CvOV+zzw36tTZ9iqhSn4iiGEhHsaGkx5W.9w5qqFw3+SRo4SpB9w4mciBI9Ooolo9htwIIT8W9Ht+PdJM+xKfebT14P7wgNJRY8QZmP0mOLh6eLMkluYF3Gm+dKDerU9sv4u+R+Wfer983Ht+x7TZ9mq6jPymeBhO1zeQJq+B3GquqNh6+rJklOpN3GmeObbHwe6N372GozKSn5+Ni49SOjRyOsG7iip2eb3ZD0+wTVemtID9vjwb+qmRo4qlC9w4+mBwGaZtAN+8URm.+HohUi49aaSo4u5eUBwO3IH9XSucor9QfejTvqi49eulRym0.7iC8+ADeD0dOb962IxtNgveri49iGSo42N.9wxmFP7wlNukx5S0Kgvmhlv8O+HkluaI3mD8eRHwu8yT58SD.9Q7qgS39qmRo4+FzOg3mjMIbMB5WJk0+B7i3aylv8esoz7gW.9oWp.DeDztLb9ihlOHgv+ddB2etZJM+3aferp+.DeDzsVJqu1vDBe7qIb+6Foz7kq.+zKsXByO+B37GE0D7ifdlTt+tIil+z4RH9QsSY96sxX86.+HnQuTt+eTFMepYTBweZbJyuOIyLEE0D7iEc2jxyGzNile8CvOVTrLk4+eYFqO33D5MUsNkmenaFMe68fe5ktjx5CbclYGJpI3GOzeOkmunWFM+6nIID+rfTV+fAYr9ifebSqdJO+wvLZ93VoID+sVYr9BixLUPQMA+XPuLimOYbFM+7mfez3fLV+gzLVeyrDGNTRZFO+RVFMe8Cfe5kFkw5STjY5hhZB9wgJtKimu4lLZ96I4ID+vMYr9E2lw5mB9wgB1mwy+LKilOOpHg3O9YFquwB37GE0D7iM0KmwyGsLile+D3G29tHi0+3tLVe1af9y9p9jbd9o6yn46WC9oW5UNqOxiYz6upN3GE0bTNOe05LZ9+zoID+zhbV+jMYr9ufeTJpE477WOmQ7CRtMg3u9XNquxN37AE0D7ixisKmmO6kLh+PIvO109sbV+k8Yr9xyf9yd.rR477aGxH9Ea.+zKsKm0m4M37AE0D7iCkDVvy28dFw+HedBwOtSAqeymYr90ferod+Bd9uuxH9IsWjP7mmTv56TBNePQMA+XSwoE77gAYD+EK3GaZspf0+obFqO9Rn+rGU+oBd9wJYD+lmA+Hn+qEr9P0f5STTSvOBJ+QAOeY8Lh+SwpDhed4BV+nlYr96feDTqIDebW2jS7it7tDh+d7Mr9Rg4j9m2A9QPgqtIjzuOJm3OUF7i2zc2v5OEmy56eehCKpxuI7DFo14D+pcfe7R+7aX8o5jS5mF9.z+2eo7AH93p5lS7ulB9wKMaug0u5pb98G.9wC0iP78GZc5kS7y59XBoevoaX8s5mS5u9.3G2TpBwGKUGlS72pB9wGZyTV+KWN+9IVC8+8+nsmFdxunqFmS76dA7i5OzaJqO1jbR+1VOA8+8s5GOMjd+FY4D+uYfeDf+lor9Y4476+.7i+TKg3iUU2jS7CudSBoew5or9ZSyI8eeD7i+8O3EH9HTyrbh+XMvON086SY82lmyuekmg9+9GUKDe7uTFKyI9k6A+n9GMlx5ysJmzONdKz+2OpRzsgz6m49bh+IjCj9Hcuk0u6gb982.9wshg2FdxWdNYcNwOs2tDR+jraY88dJmze9IvO92efYfeDp74bh+ZCvOpux82x5+sMme+Pu.8+8a0OCOeHAqWxI9sG.+n9KGtk0G70bR+5jWg9+9p9uf3iEpGxI9uKA+n9LUtk0O7XN+9m.+3Q4EP7QTy2yI9wC1mP52jLi0W7ibR+6Mfe78Se8rP58W8UNwetI3GYUMZFq+3ob98ac.5+6upTLKbMpzVPNwu9MvOp+yhYr9j1bR+7NGg9+9lFOBwGq5qjS7uWA9Q8g1Mi0urZN+9y.+3Uw2f3iL8qmS7ycuw7yClw5a1Lm3muE72wuqWeFyO+hbhet4cledq4L+7vB98y8NyO+x4L+7VED+72em4mOXNyOOtf3me4GL+7z4L+7jBhe98ev7yucNyOuSA+9+9f4me2ble9kED+7Qex7y2Lm4meUAwOe2mL+78yY94WWP7yC+h4m+4bled+B98K9EyOu7ble9fBhe9mew7yaNm4m6JH94Wch4mGuf4mOpf3m+vIle9UKX94SJ32e4IletaAyOOsf3mOoDyOOeAyOOuf3m+ZIle97EL+7hBhedT.yO+gEL+7oE76GMf4mucAyO+1Bhe9WAL+7iKX94yKH948rL+7RKX94KJH94qsL+7ZKX94qJ32+pk4mGtj4meWAwOOsLyOuyRle9CED+78f+K7Sx0eIyO+wBhedbkDReuIKY94OUvueWvOBUNcIyOeSAwOuD3G0+a0Rle91Bhed+pL+7mVx7y2UP7yepJyO+0kL+7WK32ebUle9GKY946KH9440X941kL+7iED+7i0X94MVx7yeqf3m2tNyOOZEyO+iB98SWm4m2cEyO+yBhedPcle9vUL+7SED+7gMX94YqX94kJH94O2f4mOaEyO2VP7yunAyO+9UL+7xED+7hlL+7mWw7yqVP7yeqIyO+vJledcX+6OxNrZeza6ee0g+ye8G+G7u9mvmT+uis+5e8+CCUZ7B</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <PROCESSOR id="6" bypass="0" bypassSmoothing="0" prop_str_nodeName="To Global Rackspace"
+               prop_int_uiLastX="9" prop_int_uiLastY="443" prop_dbl_x="0.05908203125000000000"
+               prop_dbl_y="0.09570312500000000000" prop_int_MaxInputPins="256"
+               prop_int_MaxOutputPins="256" cmp="1">
+      <PLUGIN name="To Global Rackspace" format="Internal" category="Global"
+              manufacturer="Deskew Technologies, LLC" version="1.0" file="10104242"
+              uid="9a2db2" isInstrument="0" fileTime="0" infoUpdateTime="0"
+              numInputs="4" numOutputs="0" isShell="0" isEnabled="1" useDelayedLoading="0"
+              explicitWidgetRefresh="0" b64UserKeywords=""/>
+      <PROCESSORSTATEZ>8.3o8......D.</PROCESSORSTATEZ>
+    </PROCESSOR>
+    <CONNECTION srcID="4" srcChannel="0" dstID="6" dstChannel="0"/>
+    <CONNECTION srcID="4" srcChannel="1" dstID="6" dstChannel="1"/>
+    <CONNECTION srcID="5" srcChannel="4096" dstID="4" dstChannel="4096"/>
+    <RACKVIEW>
+      <RACKUNIT size="11" style="0" color="ff4682b4" ver="5.0"/>
+    </RACKVIEW>
+    <PRESET name="Default"/>
+    <SCRIPT_CONTENT></SCRIPT_CONTENT>
+  </RACKSPACE>
+  <SETLISTS activeSetlist="1">
+    <SONG songName="1 Welcome to% my word" songArtist="Pink FLoyd" overrideTime="0"
+          bpm="120.0" sigNum="4" sigDen="4" rootNote="0" usesMinorKey="0"
+          transpose="0" backingTrack="" uid="04976b3e6a964d0f92440b24f5f81345"
+          locked="0" sendPC="0" pcToSend="0" bankToSend="0" songCordsLyrics=""
+          scriptWindowPos="10 31 602 428">
+      <SONG_PART songPartName="Intro" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Verse" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Chorus" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SCRIPT_CONTENT></SCRIPT_CONTENT>
+    </SONG>
+    <SONG songName="2 Sinner in me" songArtist="REM" overrideTime="0" bpm="120.0"
+          sigNum="4" sigDen="4" rootNote="0" usesMinorKey="0" transpose="0"
+          backingTrack="" uid="a5c8a0a12f06484c9bd1c9278249b714" locked="0"
+          sendPC="0" pcToSend="0" bankToSend="0" songCordsLyrics="" scriptWindowPos="343 119 774 922">
+      <SONG_PART songPartName="Intro" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Verse" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Chorus" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Intro" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SCRIPT_CONTENT></SCRIPT_CONTENT>
+    </SONG>
+    <SONG songName="3 The Joshua%Tree" songArtist="U2" overrideTime="0"
+          bpm="120.0" sigNum="4" sigDen="4" rootNote="0" usesMinorKey="0"
+          transpose="0" backingTrack="" uid="f380cecedd914eebb9524df5a279423c"
+          locked="0" sendPC="0" pcToSend="0" bankToSend="0" songCordsLyrics=""
+          scriptWindowPos="10 31 602 428">
+      <SONG_PART songPartName="Intro: A# - Bm" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Verse" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Chorus" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Intro" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Bridge 1" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Versus 1" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Chourus 2" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Final" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SCRIPT_CONTENT></SCRIPT_CONTENT>
+    </SONG>
+    <SONG songName="10 Love Song" songArtist="DM" overrideTime="0" bpm="120.0"
+          sigNum="4" sigDen="4" rootNote="0" usesMinorKey="0" transpose="0"
+          backingTrack="" uid="fc321103943246cba6e9665c3586ebd5" locked="0"
+          sendPC="0" pcToSend="0" bankToSend="0" songCordsLyrics="" scriptWindowPos="10 31 602 428">
+      <SONG_PART songPartName="Intro" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Verse" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="1" rackspaceID="2a144656b9fd40a7adaefc97f6ef35dd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Chorus" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="2" rackspaceID="977aee624276480d83482e3c8078ec94"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Intro" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SCRIPT_CONTENT></SCRIPT_CONTENT>
+    </SONG>
+    <SONG songName="11 Another brick% in the wall" songArtist="" overrideTime="0"
+          bpm="120.0" sigNum="4" sigDen="4" rootNote="0" usesMinorKey="0"
+          transpose="0" backingTrack="" uid="6220a48f978e45b9b61bed1f98143683"
+          locked="0" sendPC="0" pcToSend="0" bankToSend="0" songCordsLyrics=""
+          scriptWindowPos="">
+      <SONG_PART songPartName="Intro" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Verse" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Chorus" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SCRIPT_CONTENT></SCRIPT_CONTENT>
+    </SONG>
+    <SONG songName="12 Roxanne" songArtist="" overrideTime="0" bpm="120.0"
+          sigNum="4" sigDen="4" rootNote="0" usesMinorKey="0" transpose="0"
+          backingTrack="" uid="968eb1ccfd534cb8b3e28d132ff1c669" locked="0"
+          sendPC="0" pcToSend="0" bankToSend="0" songCordsLyrics="" scriptWindowPos="">
+      <SONG_PART songPartName="Intro" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Verse" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SONG_PART songPartName="Chorus" overrideTime="0" bpm="120.0" sigNum="4"
+                 sigDen="4" rackspace="0" rackspaceID="abf5903b99e14b828334c8cefd7da0bd"
+                 variation="0" midiOut="">
+        <SFPMarkerTimeline_/>
+      </SONG_PART>
+      <SCRIPT_CONTENT></SCRIPT_CONTENT>
+    </SONG>
+    <SETLIST name="SETLIST 1" activeSong="0">
+      <SONG uid="04976b3e6a964d0f92440b24f5f81345"/>
+      <SONG uid="a5c8a0a12f06484c9bd1c9278249b714"/>
+      <SONG uid="f380cecedd914eebb9524df5a279423c"/>
+    </SETLIST>
+    <SETLIST name="SETLIST 2" activeSong="0">
+      <SONG uid="fc321103943246cba6e9665c3586ebd5"/>
+      <SONG uid="6220a48f978e45b9b61bed1f98143683"/>
+      <SONG uid="968eb1ccfd534cb8b3e28d132ff1c669"/>
+    </SETLIST>
+  </SETLISTS>
+</GIGRACK>
