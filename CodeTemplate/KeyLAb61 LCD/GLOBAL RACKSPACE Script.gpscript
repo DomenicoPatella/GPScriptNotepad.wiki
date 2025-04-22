@@ -1,0 +1,94 @@
+Include "$system$"
+
+/******************************************************
+//
+// Global Script
+//
+******************************************************/
+var 
+Arturia : MidiInBlock
+//ArturiaMidi : MidiInBlock
+//ArturiaOut : MidiOutBlock
+
+Initialization
+	
+End
+
+
+
+
+// On Activate Song 
+On Song(oldSongIndex : integer , newSongIndex : integer)
+	var sngArtist : string  
+	if (InSetlistMode()) then
+		SpiltStringArray(GetCurrentSongName())
+		SySx=KeylabLCD(LCDRows[1],LCDRows[2])
+		SendSysexInternalNow(Arturia,SySx)
+		//SendSysexInternalLater(Arturia,SySx,1000)
+		
+	end
+	
+	
+End
+
+// On Activate Song Part 
+On Songpart(oldSongpartIndex : integer, newSongpartIndex : integer)
+	var i : integer
+	
+	if (newSongpartIndex ==0 and InSetlistMode()) then
+		
+		SpiltStringArray(GetCurrentSongName())
+		SySx=KeylabLCD(LCDRows[1],LCDRows[2])
+		SendSysexInternalNow(Arturia,SySx)
+		
+		
+	end
+	
+	
+	
+	if (InSetlistMode()) and newSongpartIndex <> oldSongpartIndex then
+		// Called when you switch to another songpart
+		SpiltStringArray(GetSongPartName(newSongpartIndex))
+		SySx=KeylabLCD(LCDRows[1],LCDRows[2])
+		//SendSysexInternalNow(Arturia,SySx)
+		
+		SendSysexInternalLater(Arturia,SySx,1000)
+		For i = 0; i < KEYCOUNT; i = i + 1 Do
+			//statements here
+			SySx=SendCLEDSysEx(i,99)
+			SendSysexInternalNow(Arturia,SySx)
+		end 
+		
+		SySx=SendCLEDSysEx(newSongpartIndex,newSongpartIndex)
+		SendSysexInternalNow(Arturia,SySx)
+		
+	end
+End
+
+
+
+
+
+On OSCMessageReceived(message : OSCMessage) matching "/LCD"
+	var arg0,arg1 : string
+	var cnt : integer
+	
+	arg0= OSC_GetArgAsString(message,0)
+	arg1= OSC_GetArgAsString(message,1)
+	cnt= OSC_ArgCount(message)
+	
+	If cnt>1 Then
+		//statements here
+		SySx=KeylabLCD(arg0, arg1)
+		else
+		SpiltStringArray(arg0)
+		Print("OSC..split" + LCDRows[1] + LCDRows[2])
+		SySx=KeylabLCD(LCDRows[1], LCDRows[2])
+		
+	end	
+	
+	SendSysexInternalNow(Arturia,SySx)
+	
+End
+
+
