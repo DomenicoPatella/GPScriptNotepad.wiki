@@ -25,7 +25,7 @@ On Song(oldSongIndex : integer , newSongIndex : integer)
 		SySx=KeylabLCD(LCDRows[1],LCDRows[2])
 		SendSysexInternalNow(Arturia,SySx)
 		//SendSysexInternalLater(Arturia,SySx,1000)
-		
+		//CURR_PAGE=10
 	end
 	
 	
@@ -34,13 +34,14 @@ End
 // On Activate Song Part 
 On Songpart(oldSongpartIndex : integer, newSongpartIndex : integer)
 	var i : integer
+	var ccm :ControlChangeMessage
 	
 	if (newSongpartIndex ==0 and InSetlistMode()) then
 		
 		SpiltStringArray(GetCurrentSongName())
 		SySx=KeylabLCD(LCDRows[1],LCDRows[2])
 		SendSysexInternalNow(Arturia,SySx)
-		
+		//CURR_PAGE=10
 		
 	end
 	
@@ -61,7 +62,9 @@ On Songpart(oldSongpartIndex : integer, newSongpartIndex : integer)
 		
 		SySx=SendCLEDSysEx(newSongpartIndex,newSongpartIndex)
 		SendSysexInternalNow(Arturia,SySx)
-		
+		//CURR_PAGE=0
+		//ccm= MakeControlChangeMessageEx(60,0,1)
+		//SendNow(Arturia, ccm)
 	end
 End
 
@@ -70,16 +73,18 @@ End
 
 
 On OSCMessageReceived(message : OSCMessage) matching "/LCD"
-	var arg0,arg1 : string
+	var arg0,arg1,arg2 : string
 	var cnt : integer
 	
 	arg0= OSC_GetArgAsString(message,0)
 	arg1= OSC_GetArgAsString(message,1)
+	arg2= OSC_GetArgAsString(message,2)
+	
 	cnt= OSC_ArgCount(message)
 	
 	If cnt>1 Then
 		//statements here
-		SySx=KeylabLCD(arg0, arg1)
+		SySx=KeylabLCD(arg0, arg1+arg2)
 		else
 		SpiltStringArray(arg0)
 		Print("OSC..split" + LCDRows[1] + LCDRows[2])

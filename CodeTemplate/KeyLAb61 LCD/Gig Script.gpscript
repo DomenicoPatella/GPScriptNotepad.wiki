@@ -16,11 +16,14 @@ Include "$system$"
 var
 ArturiaMidiEx : MidiInDevice
 Arturia : MidiInDevice
-gv_KMenu : integer   // index of Program Chnage Number
-gv_Knob : integer   // index of Program Chnage Number
-gv_KBpm : integer   // index of Program Chnage Number
-gv_KTrans : integer   // index of Program Chnage Number
-gv_KRack : integer   // index of Program Chnage Number
+gv_KMenu 	: integer   
+
+gv_Knob 	: integer   
+gv_KBpm 	: integer   
+gv_KRack 	: integer   
+gv_KTrans	: integer                  
+gv_KNumerator : integer   
+gv_KDenominator : integer 
 
 sngCnt  : integer     //Max program number
 
@@ -29,7 +32,7 @@ KEYLAB_KNOB 	: integer = 60
 KEYLAB_KNOB_INC	: integer = 1 
 KEYLAB_KNOB_DEC	: integer = 65 
 KEYLAB_METRO    : integer = F5 
-KEYLAB_PLAY    : integer = A#5
+KEYLAB_PLAY     : integer = A#5
 
 KEYLAB_CAT      : integer = F6 
 KEYLAB_PRESET 	: integer = E6
@@ -40,13 +43,14 @@ KEYLAB_ENTER	: integer = C5
 
 // OSC internal 
 IP              : string = "127.0.0.1"
-PORT            : integer =11000     
+PORT            : integer = 11000     
 
 var 
-PAGE : string Array = ["SetList ","Rackspace","Set BPM" ,"Time%Signature" ,"Transp."]
+PAGE : string Array = ["SetList ","Rackspace","Set BPM" ,"Time%Signature Num." ,"Time%Signature Den."  ,"Transp."]
 
 Initialization
 	CURR_PAGE=0
+	gv_KMenu=0
 	SendOSCMessage   { /LCD, "## WELCOME TO ##"," #### GIG #####"  } to IP : PORT // Send the message to the specified IP address and port number
 	
 	
@@ -85,15 +89,16 @@ Function PageMenu()
 End
 
 // Program change from Knob CW=Inc CCW=Dec
-Function PageProgramChange(c : ControlChangeMessage)
-	var iVal: integer
-	var channel : integer
-	var pchange : ProgramChangeMessage
-	var ccm    : ControlChangeMessage
+Function PageSetlist(c : ControlChangeMessage)
+	var 
+	iVal: integer
+	channel : integer
+	pchange : ProgramChangeMessage
+	ccm    : ControlChangeMessage
 	
 	channel = GetChannel(c)
 	iVal= GetCCValue(c)
-	Print("PageProgramChange: " +iVal )
+	Print("PageSetlist: " +iVal )
 	//Get the numbere of songs in the  current list 
 	if InSetlistMode() then
 		sngCnt= GetSongCount()
@@ -112,81 +117,12 @@ Function PageProgramChange(c : ControlChangeMessage)
 	
 End
 
-// Page BPM 
-Function PageBPM(c : ControlChangeMessage)
-	var iVal, ret: integer
-	var setBpm,getBPM , mapBPM: double
-	var ccm    : ControlChangeMessage
-	var str    :string
-	
-	iVal= GetCCValue(c)
-	
-	if iVal==0 then 
-		getBPM= GetBPM()
-		mapBPM=Scale(getBPM,80.0,210.0,0,2048)
-		gv_KBpm= Ceiling(mapBPM)
-	end
-	Print("getBPM: " +gv_KBpm  + "iVal" + iVal )
-	gv_KBpm=Encoder(iVal , gv_KBpm  , 2048 ) 
-	
-	//setBpm= MidiToParam(gv_KBpm)  //0.0 1.0
-	setBpm= Scale(gv_KBpm,0,2048,80.0,210.0)
-	str= DoubleToString(setBpm,1)
-
-	
-	
-	Print("PageBPM: " +ret )
-	
-	SendOSCMessage   { /LCD, "BPM",str } to IP : PORT // Send the message to the specified IP address and port number
-	
-	//SetBPM(IntToFloat(ret))
-	SetBPM(StringToDouble(str))
-End	
-
-// Page Trasponse
-Function PageTransponse(c : ControlChangeMessage)
-	var iVal, ret: integer
-	var setTransponse: double
-	var ccm    : ControlChangeMessage
-	
-	
-	iVal= GetCCValue(c)
-	gv_KTrans=Encoder(iVal , gv_KTrans  , 127 ) 
-	
-	setTransponse=MidiToParam(gv_KTrans)  //0.0 1.0
-	setTransponse=Scale(setTransponse,0.0,1.0,-48.0,48.0)
-	ret=Ceiling(setTransponse)
-	
-	Print("PageTrasp: " +ret )
-	
-	SendOSCMessage   { /LCD, "TRANS.",ret } to IP : PORT // Send the message to the specified IP address and port number
-	
-	SetGlobalTranspose(ret)
-End	
-
-// Page Signature Numerator 
-Function PageSignNum (c : ControlChangeMessage)
-	var iVal, ret , num: integer
-	var setStign: double
-	var str : string
-	var ccm    : ControlChangeMessage
-	iVal= GetCCValue(c)
-	gv_KTrans=Encoder(iVal , gv_KTrans  , 32 ) 
-	
-	Print("PageSign: " +gv_KTrans )
-	
-	num= GetTimeSigDenominator()
-	str="/" + IntToString(num)
-	SendOSCMessage   { /LCD, "TIME SIGN. NUM", gv_KTrans,str} to IP : PORT // Send the message to the specified IP address and port number
-	SetTimeSignatureNumerator (gv_KTrans)
-	
-End	
 
 // Page Rackspace
 Function PageRackspace (c: ControlChangeMessage)
-	var iVal: integer
-	var ret : string
-	var ccm    : ControlChangeMessage
+	var 
+	iVal: integer
+	ret : string
 	
 	iVal= GetCCValue(c)
 	gv_KRack=Encoder(iVal , gv_KRack  , GetRackspaceCount()-1 ) 
@@ -199,8 +135,6 @@ Function PageRackspace (c: ControlChangeMessage)
 		SwitchToPanelView()
 	end	
 	
-	ret= GetRackspaceNameAtIndex(gv_KRack)
-	//GetVariationName(
 	ret= GetVariationNameForRackspaceAtIndex(gv_KRack,GetCurrentVariation())
 	
 	SendOSCMessage   { /LCD, "Rack:",ret } to IP : PORT // Send the message to the specified IP address and port number
@@ -209,15 +143,120 @@ Function PageRackspace (c: ControlChangeMessage)
 End
 
 
+// Page BPM 
+Function PageBPM(c : ControlChangeMessage)
+	var 
+	iVal : integer
+	setBpm,getBPM , mapBPM: double
+	str    : string
+	
+	iVal= GetCCValue(c)
+	
+	if iVal==0 then 
+		getBPM= GetBPM()
+		mapBPM= Scale(getBPM,80.0,210.0,0,2048)
+		gv_KBpm= Ceiling(mapBPM)
+	end
+	
+	Print("getBPM: " +gv_KBpm  + "iVal" + iVal )
+	gv_KBpm=Encoder(iVal , gv_KBpm  , 2048 ) 
+	setBpm= Scale(gv_KBpm,0,2048,80.0,210.0)
+	str= DoubleToString(setBpm,1)
+	
+	Print("PageBPM: " +str )
+	SendOSCMessage   { /LCD, "BPM",str } to IP : PORT // Send the message to the specified IP address and port number
+	SetBPM(StringToDouble(str))
+End	
+
+
+// Page Trasponse
+Function PageTransponse(c : ControlChangeMessage)
+	var 
+	iVal : integer
+	setTransponse , getTransponse: integer
+	
+	iVal= GetCCValue(c)
+	
+	if iVal==0 then 
+		getTransponse= GetGlobalTranspose()
+		setTransponse= ScaleInt(getTransponse,-48,48,0,127)
+		gv_KTrans= setTransponse
+	end
+	
+	gv_KTrans=Encoder(iVal , gv_KTrans  , 127 ) 
+	setTransponse= ScaleInt(gv_KTrans,0,127,-48,48)
+	
+	Print("PageTrasp: " +setTransponse )
+	
+	SendOSCMessage   { /LCD, "TRANS.",setTransponse } to IP : PORT // Send the message to the specified IP address and port number
+	
+	SetGlobalTranspose(setTransponse)
+End	
+
+
+// Page Signature Numerator 
+Function PageSignNum (c : ControlChangeMessage)
+	var 
+	iVal, getDen : integer
+	str : string
+
+	iVal= GetCCValue(c)
+	
+	if iVal==0 then 
+		gv_KNumerator= GetTimeSigNumerator()
+		
+	end
+	
+	gv_KNumerator=Encoder(iVal , gv_KNumerator  , 32 ) 
+	
+	Print("PageSignNum: " +gv_KNumerator )
+	
+	getDen= GetTimeSigDenominator()
+	str="/" + IntToString(getDen)
+	
+	SendOSCMessage   { /LCD, "TIME SIGN. NUM", gv_KNumerator,str} to IP : PORT // Send the message to the specified IP address and port number
+	SetTimeSignatureNumerator (gv_KNumerator)
+	
+End	
+
+
+// Page Signature Denominator 
+Function PageSignDen (c : ControlChangeMessage)
+	var 
+	iVal, getNum :integer
+	str : string
+	pow : integer Array [1,2,4,8,16,32]
+	
+	iVal= GetCCValue(c)
+	
+	if iVal==0 then 
+		gv_KDenominator= GetTimeSigDenominator()
+	
+	end
+	
+	gv_KDenominator=Encoder(iVal , gv_KDenominator  , 5 ) 
+	
+	Print("PageSignDen: " + gv_KDenominator )
+	
+	getNum= GetTimeSigNumerator()
+	str= IntToString(getNum) + "/" 
+	
+	SendOSCMessage   { /LCD, "TIME SIGN. DEN", str , pow[gv_KDenominator]} to IP : PORT // Send the message to the specified IP address and port number
+	SetTimeSignatureDenominator (pow[gv_KDenominator])
+	
+End	
+
+
 //Switch page from number 
 Function SwitchPage(page : integer , c: ControlChangeMessage)
 	if CURR_PAGE== 0 then 
 		Select
-			gv_KMenu==0 do  SendOSCMessage   { /LCD, PAGE[0] } to IP : PORT // Send the message to the specified IP address and port number   //PageProgramChange(c)
+			gv_KMenu==0 do  SendOSCMessage   { /LCD, PAGE[0] } to IP : PORT // Send the message to the specified IP address and port number   //PageSetlist(c)
 			gv_KMenu==1 do  SendOSCMessage   { /LCD, PAGE[1] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
 			gv_KMenu==2 do  SendOSCMessage   { /LCD, PAGE[2] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
 			gv_KMenu==3 do  SendOSCMessage   { /LCD, PAGE[3] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
 			gv_KMenu==4 do  SendOSCMessage   { /LCD, PAGE[4] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
+			gv_KMenu==5 do  SendOSCMessage   { /LCD, PAGE[5] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
 			
 			True do gv_KMenu=0
 		End	
@@ -225,11 +264,12 @@ Function SwitchPage(page : integer , c: ControlChangeMessage)
 	
 	if CURR_PAGE> 0 then 
 		Select
-			page==10 do PageProgramChange(c)
+			page==10 do PageSetlist(c)
 			page==11 do PageRackspace(c)
 			page==12 do PageBPM(c)
-			page==13 do PageSignNum(c) //PageBPM(c)
-			page==14 do PageTransponse(c)
+			page==13 do PageSignNum(c) 
+			page==14 do PageSignDen(c)
+			page==15 do PageTransponse(c)
 			
 			True do PageMenu()
 		End	
@@ -246,21 +286,7 @@ On ControlChangeEvent(c : ControlChangeMessage) matching KEYLAB_KNOB from Arturi
 	Print("ControlChangeEvent: " + gv_KMenu)
 	Print("CURR_PAGE: " + CURR_PAGE)
 	
-	if CURR_PAGE== 0 then 
-		Select
-			gv_KMenu==0 do  SendOSCMessage   { /LCD, PAGE[0] } to IP : PORT // Send the message to the specified IP address and port number   //PageProgramChange(c)
-			gv_KMenu==1 do  SendOSCMessage   { /LCD, PAGE[1] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
-			gv_KMenu==2 do  SendOSCMessage   { /LCD, PAGE[2] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
-			gv_KMenu==3 do  SendOSCMessage   { /LCD, PAGE[3] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
-			gv_KMenu==4 do  SendOSCMessage   { /LCD, PAGE[4] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
-			
-			True do gv_KMenu=0
-		End	
-	end
-	if CURR_PAGE > 0 then 
-		SwitchPage(CURR_PAGE,c)
-	end
-	
+	SwitchPage(CURR_PAGE,c)
 End
 
 
@@ -268,8 +294,10 @@ End
 /// Central Knob  Enter
 // Usage:  Menu
 On NoteOnEvent(m : NoteMessage) matching KEYLAB_ENTER from ArturiaMidiEx
-	var iVal: integer
-	var ccm    : ControlChangeMessage
+	var 
+	iVal: integer
+	ccm    : ControlChangeMessage
+	
 	iVal = GetVelocity(m)
 	
 	Print("KEYLAB_ENTER: " +iVal )
@@ -295,9 +323,11 @@ End
 //Switch to  Next/Prev SetList  
 //key [Preset] 
 On NoteOnEvent(m : NoteMessage) matching KEYLAB_PRESET from ArturiaMidiEx
-	var iVal: integer
-	var channel : integer
-	var index,count : integer
+	var 
+	iVal: integer
+	channel : integer
+	index,count : integer
+	
 	iVal = GetVelocity(m)
 	if InSetlistMode() and iVal>0  then
 		
@@ -318,9 +348,11 @@ end
 //Switch to  Next/Prev SetList  
 //key [Cat/Char]
 On NoteOnEvent(m : NoteMessage) matching KEYLAB_CAT from ArturiaMidiEx
-	var iVal: integer
-	var channel : integer
-	var index,count : integer
+	var 
+	iVal: integer
+	channel : integer
+	index,count : integer
+	
 	iVal = GetVelocity(m)
 	if InSetlistMode() and iVal>0  then 
 		index= GetCurrentSetlistIndex()
@@ -340,10 +372,11 @@ End
 //Switch to  Next/Prev SongPart  
 //key [->] 
 On NoteOnEvent(m : NoteMessage) matching KEYLAB_SHIFT_P from ArturiaMidiEx 
-	var iVal: integer
-	var channel : integer
-	var index,count :integer
-	var ccm    : ControlChangeMessage
+	var 
+	iVal: integer
+	channel : integer
+	index,count :integer
+	ccm    : ControlChangeMessage
 	
 	iVal= GetVelocity(m)
 	
@@ -377,10 +410,12 @@ End
 //Switch to  Next/Prev SongPart  
 //key [<-] 
 On NoteOnEvent(m : NoteMessage)  matching KEYLAB_SHIFT_M from ArturiaMidiEx 
-	var iVal: integer
-	var channel : integer
-	var index,count : integer
-	var ccm    : ControlChangeMessage
+	var 
+	iVal: integer
+	channel : integer
+	index,count : integer
+	ccm    : ControlChangeMessage
+	
 	iVal= GetVelocity(m)
 	
 	if InSetlistMode() then
@@ -415,9 +450,10 @@ End
 //Switch to  Next/Prev SongPart  
 //key Metro
 On NoteOnEvent(m : NoteMessage)  matching KEYLAB_METRO from ArturiaMidiEx 
-	var iVal: integer
-	var channel : integer
-	var index,count : integer
+	var 
+	iVal: integer
+	channel : integer
+	index,count : integer
 	
 	iVal= GetVelocity(m)
 	
