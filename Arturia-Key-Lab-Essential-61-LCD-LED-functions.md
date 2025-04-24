@@ -14,12 +14,12 @@ In sintesi tramite un attività di reverse engineering , analizzando il traffico
 * Monochrome LEDs (white)
 * LCD Display
 
-What Are SysEx Messages?
+### What Are SysEx Messages?  
 SysEx (System Exclusive) messages are a special type of MIDI message used to communicate device-specific data. Unlike standard MIDI messages (which are universal), SysEx messages are exclusive to a specific manufacturer or device model.
 
-Main Features
+### Main Features  
 Manufacturer-Specific:
 Every SysEx message starts with the byte F0 and includes a unique manufacturer ID, ensuring that only the intended device will respond to it.
 
-Flexible Structure:
+### Flexible Structure:
 SysEx messages can include a variable amount of data and always end with the byte F7
