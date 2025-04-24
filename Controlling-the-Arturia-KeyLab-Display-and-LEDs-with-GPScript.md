@@ -12,11 +12,9 @@ Here's the original thread in the Gig Performer community that started it all:
 Summary of Findings
 By analyzing MIDI traffic between the KeyLab and Arturia software, the following SysEx messages have been identified and decoded:
 
-Color LEDs
-
-Monochrome LEDs (white)
-
-LCD Display
+* Color LEDs
+* Monochrome LEDs (white)
+* LCD Display
 
 This reverse engineering effort has opened up the possibility to send custom messages from GPScript, allowing real-time updates on the hardware display and LED indicators — useful for live performance setups and dynamic feedback.
 ### What Are SysEx Messages?  
