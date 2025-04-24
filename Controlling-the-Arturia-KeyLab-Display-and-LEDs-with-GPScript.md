@@ -1,0 +1,30 @@
+
+In this article, I introduce a GPScript extension that enables control of the LCD display and LEDs of the Arturia KeyLab MkII master keyboard.
+
+This project is inspired by several posts shared in the community over the years, as well as a document that explains the SysEx messages used to control the display and LED feedback. These messages have been interpreted through reverse engineering to enable this functionality.
+
+The main reference document for implementing these features is:
+📄 [Arturia KeyLab MkII SysEx.pdf](https://github.com/user-attachments/files/19890958/Arturia.KeyLab.MkII.SysEx.pdf)
+
+Here's the original thread in the Gig Performer community that started it all:
+🌐 https://community.gigperformer.com/t/arturia-keylab-display-on-lcd-screen/4942
+
+Summary of Findings
+By analyzing MIDI traffic between the KeyLab and Arturia software, the following SysEx messages have been identified and decoded:
+
+Color LEDs
+
+Monochrome LEDs (white)
+
+LCD Display
+
+This reverse engineering effort has opened up the possibility to send custom messages from GPScript, allowing real-time updates on the hardware display and LED indicators — useful for live performance setups and dynamic feedback.
+### What Are SysEx Messages?  
+SysEx (System Exclusive) messages are a special type of MIDI message used to communicate device-specific data. Unlike standard MIDI messages (which are universal), SysEx messages are exclusive to a specific manufacturer or device model.
+
+### Main Features  
+Manufacturer-Specific:
+Every SysEx message starts with the byte F0 and includes a unique manufacturer ID, ensuring that only the intended device will respond to it.
+
+### Flexible Structure:
+SysEx messages can include a variable amount of data and always end with the byte F7
