@@ -46,5 +46,9 @@ ArturiaMidiEx  -> CH10 ( Controls with mode DAW/ANALOG LAB)
 ![image](https://github.com/user-attachments/assets/cb98e602-8229-45a7-848f-83751d878eae)
 
 
+
 Il "problema" di questa tastiera è che non è possibile utilizzare i controlli aggiuntivi , come ad e
+
+
+![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
 
