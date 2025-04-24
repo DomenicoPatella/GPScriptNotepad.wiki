@@ -28,3 +28,9 @@ Every SysEx message starts with the byte F0 and includes a unique manufacturer I
 SysEx messages can include a variable amount of data and always end with the byte F7
 
 
+> [!IMPORTANT]
+> I test sono stati fatti su una KeyLab Essential 61 firmware 1.1.0
+
+
+![image](https://github.com/user-attachments/assets/37f8c216-7e67-4937-bebe-381c09f960dc)
+
