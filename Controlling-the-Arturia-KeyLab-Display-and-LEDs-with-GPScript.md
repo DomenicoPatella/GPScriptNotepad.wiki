@@ -16,7 +16,7 @@ By analyzing MIDI traffic between the KeyLab and Arturia software, the following
 * Monochrome LEDs (white)
 * LCD Display
 
-This reverse engineering effort has opened up the possibility to send custom messages from GPScript, allowing real-time updates on the hardware display and LED indicators — useful for live performance setups and dynamic feedback.
+This reverse engineering effort has opened up the possibility to send custom messages from GPScript, allowing real-time updates on the hardware display and LED indicators 
 ### What Are SysEx Messages?  
 SysEx (System Exclusive) messages are a special type of MIDI message used to communicate device-specific data. Unlike standard MIDI messages (which are universal), SysEx messages are exclusive to a specific manufacturer or device model.
 
@@ -26,3 +26,5 @@ Every SysEx message starts with the byte F0 and includes a unique manufacturer I
 
 ### Flexible Structure:
 SysEx messages can include a variable amount of data and always end with the byte F7
+
+
