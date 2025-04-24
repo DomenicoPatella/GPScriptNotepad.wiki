@@ -34,9 +34,13 @@ SysEx messages can include a variable amount of data and always end with the byt
 
 
 # Keyboard
-La keyboard essential 61 , 
+La keyboard essential 61  utilizza due porte MIDI  
+Arturia        -> CH1  ( default piano keyobard )
+ArturiaMidiEx  -> CH10 ( Controls with mode DAW/ANALOG LAB) 
 
 
 
 ![image](https://github.com/user-attachments/assets/37f8c216-7e67-4937-bebe-381c09f960dc)
+
+Il "problema" di questa tastiera è che non è possibile utilizzare i controlli aggiuntivi , come ad e
 
