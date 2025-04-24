@@ -29,7 +29,13 @@ SysEx messages can include a variable amount of data and always end with the byt
 
 
 > [!IMPORTANT]
-> I test sono stati fatti su una KeyLab Essential 61 firmware 1.1.0
+> I test e le descrizioni sono stati fatti su una KeyLab Essential 61 firmware 1.1.0 
+> Ragionevolmente dovrebbero essere valide anche per la versione MKII ma non sono in grado di verificare la piena compatibilità
+
+
+# Keyboard
+La keyboard essential 61 , 
+
 
 
 ![image](https://github.com/user-attachments/assets/37f8c216-7e67-4937-bebe-381c09f960dc)
