@@ -51,16 +51,19 @@ I controlli raffigurati nei punti 1-2-3 vengono inviati tramite la porta ** Artu
 
 
 ## Rig  Manager
-La master keyboard deve essere associato tramite il Rig Manager per poter utilizzare il blocco 'MidiInDevice' all'interno di GiG Script 
+La master keyboard deve essere associato tramite il Rig Manager per poter utilizzare il blocco `MidiInDevice` all'interno di GiG Script 
 
 
 ![image](https://github.com/user-attachments/assets/130c64c6-7376-4121-91be-a59fb1b532d9)
 
-Nella configurazione creiamo due Alias  
-Arturia -> Arturia Key Lab Essential 61 ( default su CH1)
-ArturiaMidiEx-> MIDIIN2  ( default su CH10)
+Nella configurazione creiamo due Alias    
+Arturia -> Arturia Key Lab Essential 61 ( default su CH1)  
+ArturiaMidiEx-> MIDIIN2  ( default su CH10)  
 
  
+## Autoload Script
+Il primo scripr da copiare deve essere inserito nella cartella 
+
 
 
 
