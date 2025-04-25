@@ -81,7 +81,7 @@ Lo script utilizza OSC per inviare i messaggi di testo al Display e accendere/ s
 Questa tecnica rende possibile eventualmente di utilizzare  direttamente i Widget per poter inviare i messaggi alla keyboard
 
 
-Esempio in GiG tramite Widget
+Esempio in GiG tramite Widget per messaggi di testo 
 
 ![image](https://github.com/user-attachments/assets/eff7a602-fc07-43f6-872f-d1d02f24fa5b)
 
@@ -92,6 +92,13 @@ Script version for text
  // Syntax code  
  SendOSCMessage   { /LCD, "## WELCOME TO ##"," #### GIG #####"  } to IP : PORT // Send the message to the specified IP address and port number
 ```
+
+Esempio in GiG tramite Widget per accensione/spegnimento LED  
+Il valore numerico ha questo formato [num led][color]  (Led 1..8 ) (Color 0..8)   
+
+
+
+![image](https://github.com/user-attachments/assets/d1152685-92ce-4dec-a791-c820dd598b3e)
 
 
 I messaggi vengono inviati tramite l'indirizzo loopback del computer e la porta configurata nella sezione OSC
@@ -112,8 +119,28 @@ PORT            : integer = 11000
 Configurazione in OSC setup
 
 
-## GigScript 
+## GigScript/GlobalScript 
 Il file GiG script 
+
+
+
+## MENU E FUNZIONI
+Tramite il Knob centrale è possibile scorrere il menù che ha la seguente struttura 
+
+SETLIST->RACKSPACE->SET BPM->TIME SIGNATURE NUM->TIME SIGNATURE DEN -> TRANSPOSE
+
+Per poter entrare nel Menu bisogna premere il tasto Knob 
+Per uscire bisogna premere nuovamente il tasto Knob
+
+SETLIST 
+In questo menu tramite i tasti freccia <- -> è possibile scorrere le song part 
+Con la rotazione si scorre attraverso la setlist
+Per cambiare setlist si possono usare i tasti  Preset(Setlist + ) e Cat/Char ( Setlist -)
+
+RACKSPACE 
+In questo menu tramite i tasti freccia <- -> è possibile scorrere le variazioni
+Con la rotazione si scorre il rackspace
+
 
 
 ![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
