@@ -34,20 +34,33 @@ SysEx messages can include a variable amount of data and always end with the byt
 
 
 # Keyboard
+La master keyboard utilizza due modalitè di fabbrica AnalogLab e Daw     
+Per poter utilizzare i controlli presenti nella figura 5 dobbiamo usare una di queste perchè nelle modalità User questi controlli non sono disponibili  
+Per il funzionamento di questi script è stata utilizzata la modalità **DAW**
 
+Quando la  keyboard è collegata al computer vengono riconosciute due  porte MIDI tramite il collegamento USB   
+* Arturia Key Lab Essential 61   
+* MIDIIN2    
 
+I controlli raffigurati nei punti 4-5-6-7-8  vengono inviati tramite la porta **MIDIIN2**  
+I controlli raffigurati nei punti 1-2-3 vengono inviati tramite la porta ** Arturia Key Lab Essential 61**  
 
-![image](https://github.com/user-attachments/assets/37f8c216-7e67-4937-bebe-381c09f960dc)
 
 
 ![image](https://github.com/user-attachments/assets/cb98e602-8229-45a7-848f-83751d878eae)
 
-La keyboard essential 61  utilizza due porte MIDI  
-Arturia        -> CH1  ( default piano keyobard / Encoders/Faders )
-ArturiaMidiEx  -> CH10 ( Specific Controls for DAW/ANALOG LAB) 
 
-I controlli raffigurati nei punti 4-5-6-7-8  vengono inviati tramite la porta ArturiaMidiEx  
-Tutti gli altri sono inviati tramite la porta Arturia
+## Rig  Manager
+La master keyboard deve essere associato tramite il Rig Manager per poter utilizzare il blocco 'MidiInDevice' all'interno di GiG Script 
+
+
+![image](https://github.com/user-attachments/assets/130c64c6-7376-4121-91be-a59fb1b532d9)
+
+Nella configurazione creiamo due Alias  
+Arturia -> Arturia Key Lab Essential 61 ( default su CH1)
+ArturiaMidiEx-> MIDIIN2  ( default su CH10)
+
+ 
 
 
 
