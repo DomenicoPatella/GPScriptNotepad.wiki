@@ -34,9 +34,6 @@ SysEx messages can include a variable amount of data and always end with the byt
 
 
 # Keyboard
-La keyboard essential 61  utilizza due porte MIDI  
-Arturia        -> CH1  ( default piano keyobard / Encoders/Faders )
-ArturiaMidiEx  -> CH10 ( Specific Controls for DAW/ANALOG LAB) 
 
 
 
@@ -45,10 +42,12 @@ ArturiaMidiEx  -> CH10 ( Specific Controls for DAW/ANALOG LAB)
 
 ![image](https://github.com/user-attachments/assets/cb98e602-8229-45a7-848f-83751d878eae)
 
+La keyboard essential 61  utilizza due porte MIDI  
+Arturia        -> CH1  ( default piano keyobard / Encoders/Faders )
+ArturiaMidiEx  -> CH10 ( Specific Controls for DAW/ANALOG LAB) 
 
-
-Il "problema" di questa tastiera è che non è possibile personalizzare i controlli aggiuntivi , che sono solo attivi nelle modalità di fabbrica
-Nel mio caso ho scelto di utilizzare la modalità DAW 
+I controlli raffigurati nei punti 4-5-6-7-8  vengono inviati tramite la porta ArturiaMidiEx  
+Tutti gli altri sono inviati tramite la porta Arturia
 
 
 
