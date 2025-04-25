@@ -77,14 +77,9 @@ Il file da copiare è questo
 
 
 ## OSC Setup
-Lo script utilizza OSC per inviare i messaggi di testo al Display e accendere/ spegnere i PAD 
+Lo script utilizza OSC per inviare i messaggi di testo al Display e accendere/ spegnere i PAD   
 Questa tecnica rende possibile eventualmente di utilizzare  direttamente i Widget per poter inviare i messaggi alla keyboard
 
-Codice di esempio 
-```
- // Syntax code  
- SendOSCMessage   { /LCD, "## WELCOME TO ##"," #### GIG #####"  } to IP : PORT // Send the message to the specified IP address and port number
-```
 
 Esempio in GiG tramite Widget
 
@@ -92,6 +87,11 @@ Esempio in GiG tramite Widget
 
 
 
+Script version for text   
+```
+ // Syntax code  
+ SendOSCMessage   { /LCD, "## WELCOME TO ##"," #### GIG #####"  } to IP : PORT // Send the message to the specified IP address and port number
+```
 
 
 I messaggi vengono inviati tramite l'indirizzo loopback del computer e la porta configurata nella sezione OSC
