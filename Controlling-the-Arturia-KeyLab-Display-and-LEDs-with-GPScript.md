@@ -46,7 +46,6 @@ I controlli raffigurati nei punti 4-5-6-7-8  vengono inviati tramite la porta **
 I controlli raffigurati nei punti 1-2-3 vengono inviati tramite la porta ** Arturia Key Lab Essential 61**  
 
 
-
 ![image](https://github.com/user-attachments/assets/cb98e602-8229-45a7-848f-83751d878eae)
 
 
@@ -59,7 +58,6 @@ La master keyboard deve essere associato tramite il Rig Manager per poter utiliz
 Nella configurazione creiamo due Alias    
 Arturia -> Arturia Key Lab Essential 61 ( default su CH1)  
 ArturiaMidiEx-> MIDIIN2  ( default su CH10)  
-
  
 ## Autoload Script
 Il primo script da copiare deve essere inserito nella cartella dove GiG durante l'installazione ha creato le cartelle che solitamente si trovano sotto Documents (Win OS) 
@@ -69,12 +67,42 @@ Il primo script da copiare deve essere inserito nella cartella dove GiG durante 
 Il percorso completo è simile a questo 
 C:\Users\name\Documents\Gig Performer\Scripts\Autoload
 
-Il file da copiare è questo 
+Il file da copiare è questo  
 [Download GPSystemScript.gpscript](https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/GPSystemScript.gpscript)
 
 
 >[!IMPORTANT]
 >Se non presente la cartella Autolad deve essere creata
+
+
+
+## OSC Setup
+Lo script utilizza OSC per inviare i messaggi di testo al Display e accendere/ spegnere i PAD 
+Questa tecnica rende possibile eventualmente di utilizzare  direttamente i Widget per poter inviare i messaggi alla keyboard
+
+```
+ // Syntax code  
+ SendOSCMessage   { /LCD, "## WELCOME TO ##"," #### GIG #####"  } to IP : PORT // Send the message to the specified IP address and port number
+```
+
+I messaggi vengono inviati tramite l'indirizzo loopback del computer e la porta configurata nella sezione OSC
+Importante è quindi configurare questi parametri in GiG performer  
+La porta utilizzata e la 11000. Nel caso si intenda utilzzare un valore diverso bisogna andare nello script GiGScript e modificare la variabile PORT
+
+```
+// OSC internal 
+IP              : string = "127.0.0.1"
+PORT            : integer = 11000    
+```
+
+Configurazione in OSC setup
+
+![image](https://github.com/user-attachments/assets/73f2055f-bf25-42e4-93d2-82a2288d584c)
+
+
+## GigScript 
+Il file GiG script 
+
 
 
 ![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
