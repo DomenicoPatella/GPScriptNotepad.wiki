@@ -80,14 +80,25 @@ Il file da copiare è questo
 Lo script utilizza OSC per inviare i messaggi di testo al Display e accendere/ spegnere i PAD 
 Questa tecnica rende possibile eventualmente di utilizzare  direttamente i Widget per poter inviare i messaggi alla keyboard
 
+Codice di esempio 
 ```
  // Syntax code  
  SendOSCMessage   { /LCD, "## WELCOME TO ##"," #### GIG #####"  } to IP : PORT // Send the message to the specified IP address and port number
 ```
 
+Esempio in GiG
+
+
+
+
 I messaggi vengono inviati tramite l'indirizzo loopback del computer e la porta configurata nella sezione OSC
 Importante è quindi configurare questi parametri in GiG performer  
-La porta utilizzata e la 11000. Nel caso si intenda utilzzare un valore diverso bisogna andare nello script GiGScript e modificare la variabile PORT
+
+
+![image](https://github.com/user-attachments/assets/73f2055f-bf25-42e4-93d2-82a2288d584c)
+
+
+La porta utilizzata e la 11000 (Gig Performer Listening Port ). Nel caso si intenda utilzzare un valore diverso bisogna andare nello script GiGScript e modificare la variabile PORT
 
 ```
 // OSC internal 
@@ -96,8 +107,6 @@ PORT            : integer = 11000
 ```
 
 Configurazione in OSC setup
-
-![image](https://github.com/user-attachments/assets/73f2055f-bf25-42e4-93d2-82a2288d584c)
 
 
 ## GigScript 
