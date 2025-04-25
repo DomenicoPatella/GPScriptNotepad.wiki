@@ -129,8 +129,8 @@ Tramite il Knob centrale è possibile scorrere il menù che ha la seguente strut
 
 SETLIST->RACKSPACE->SET BPM->TIME SIGNATURE NUM->TIME SIGNATURE DEN -> TRANSPOSE
 
-Per poter entrare nel Menu bisogna premere il tasto Knob 
-Per uscire bisogna premere nuovamente il tasto Knob
+Per poter entrare nel Menu bisogna premere il tasto Knob   
+Per uscire bisogna premere nuovamente il tasto Knob  
 
 SETLIST 
 In questo menu tramite i tasti freccia <- -> è possibile scorrere le song part 
@@ -140,6 +140,18 @@ Per cambiare setlist si possono usare i tasti  Preset(Setlist + ) e Cat/Char ( S
 RACKSPACE 
 In questo menu tramite i tasti freccia <- -> è possibile scorrere le variazioni
 Con la rotazione si scorre il rackspace
+
+SET BPM
+In questo menu tramite lo scorrimento è possbile modificare il BPM 
+
+TIME SIGNATURE NUM
+In questo menu tramite lo scorrimento è possbile modificare il numeratore del Tempo
+
+TIME SIGNATURE DEN
+In questo menu tramite lo scorrimento è possbile modificare il denominatore del Tempo
+
+TRANSPOSE
+In questo menu tramite lo scorrimento è possbile modificare il trasporto delle note
 
 
 
