@@ -86,7 +86,10 @@ Codice di esempio
  SendOSCMessage   { /LCD, "## WELCOME TO ##"," #### GIG #####"  } to IP : PORT // Send the message to the specified IP address and port number
 ```
 
-Esempio in GiG
+Esempio in GiG tramite Widget
+
+![image](https://github.com/user-attachments/assets/eff7a602-fc07-43f6-872f-d1d02f24fa5b)
+
 
 
 
@@ -111,7 +114,6 @@ Configurazione in OSC setup
 
 ## GigScript 
 Il file GiG script 
-
 
 
 ![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
