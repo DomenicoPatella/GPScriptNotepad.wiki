@@ -70,7 +70,7 @@ Il percorso completo è simile a questo
 C:\Users\name\Documents\Gig Performer\Scripts\Autoload
 
 Il file da copiare è questo 
-
+[Download GPSystemScript.gpscript](https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/GPSystemScript.gpscript)
 
 
 >[!IMPORTANT]
