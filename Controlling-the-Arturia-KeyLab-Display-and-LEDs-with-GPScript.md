@@ -119,9 +119,10 @@ PORT            : integer = 11000
 Configurazione in OSC setup
 
 
-## GigScript/GlobalScript 
-Il file GiG script 
+## Progetto di esempio
+Qui potete scaricare il progetto per poter testare le funzioni 
 
+[Download KeyLab61_Daw.gig](https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/KeyLab61_Daw.gig)
 
 
 ## MENU E FUNZIONI
