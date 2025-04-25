@@ -62,9 +62,16 @@ ArturiaMidiEx-> MIDIIN2  ( default su CH10)
 
  
 ## Autoload Script
-Il primo scripr da copiare deve essere inserito nella cartella do
+Il primo script da copiare deve essere inserito nella cartella dove GiG durante l'installazione ha creato le cartelle che solitamente si trovano sotto Documents (Win OS) 
 
+![image](https://github.com/user-attachments/assets/ae062802-c744-4bc4-92ff-53ba7521c00d)
+
+Il percorso completo è simile a questo 
 C:\Users\name\Documents\Gig Performer\Scripts\Autoload
+
+Il file da copiare è questo 
+
+
 
 >[!IMPORTANT]
 >Se non presente la cartella Autolad deve essere creata
