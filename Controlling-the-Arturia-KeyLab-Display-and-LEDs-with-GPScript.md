@@ -29,38 +29,39 @@ SysEx messages can include a variable amount of data and always end with the byt
 
 
 > [!IMPORTANT]
-> I test e le descrizioni sono stati fatti su una KeyLab Essential 61 firmware 1.1.0 
-> Ragionevolmente dovrebbero essere valide anche per la versione MKII ma non sono in grado di verificare la piena compatibilità
+> The tests and descriptions were made using a KeyLab Essential 61 with firmware version 1.1.0.
+> They should reasonably apply to the MKII version as well, but I am not able to verify full compatibility.
 
 
 # Keyboard
-La master keyboard utilizza due modalitè di fabbrica AnalogLab e Daw     
-Per poter utilizzare i controlli presenti nella figura 5 dobbiamo usare una di queste perchè nelle modalità User questi controlli non sono disponibili  
-Per il funzionamento di questi script è stata utilizzata la modalità **DAW**
+The master keyboard operates in two factory modes: AnalogLab and DAW.
+To use the controls shown in Figure 5, one of these modes must be used, because in User modes these controls are not available.  
+For these scripts to work, **the DAW mode was used.**
 
-Quando la  keyboard è collegata al computer vengono riconosciute due  porte MIDI tramite il collegamento USB   
+When the keyboard is connected to the computer via USB, two MIDI ports are recognized:
 * Arturia Key Lab Essential 61   
 * MIDIIN2    
 
-I controlli raffigurati nei punti 4-5-6-7-8  vengono inviati tramite la porta **MIDIIN2**  
-I controlli raffigurati nei punti 1-2-3 vengono inviati tramite la porta ** Arturia Key Lab Essential 61**  
+The controls shown in points 4-5-6-7-8 are sent through the **MIDIIN2** port.
+The controls shown in points 1-2-3 are sent through the **Arturia KeyLab Essential 61** port.
 
 
 ![image](https://github.com/user-attachments/assets/cb98e602-8229-45a7-848f-83751d878eae)
 
 
 ## Rig  Manager
-La master keyboard deve essere associato tramite il Rig Manager per poter utilizzare il blocco `MidiInDevice` all'interno di GiG Script 
+The master keyboard must be associated via the Rig Manager in order to use the MidiInDevice block within GiG Script.
 
 
 ![image](https://github.com/user-attachments/assets/130c64c6-7376-4121-91be-a59fb1b532d9)
 
-Nella configurazione creiamo due Alias    
+n the configuration, we create two aliases:  
 Arturia -> Arturia Key Lab Essential 61 ( default su CH1)  
 ArturiaMidiEx-> MIDIIN2  ( default su CH10)  
  
 ## Autoload Script
-Il primo script da copiare deve essere inserito nella cartella dove GiG durante l'installazione ha creato le cartelle che solitamente si trovano sotto Documents (Win OS) 
+The first script to be copied must be placed in the folder where GiG, during installation, created its directories—usually located under Documents (on Windows OS).
+
 
 ![image](https://github.com/user-attachments/assets/ae062802-c744-4bc4-92ff-53ba7521c00d)
 
