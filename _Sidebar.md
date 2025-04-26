@@ -6,5 +6,5 @@
 * [How to use NOTE Functions](How-to-use--Note-Functions)
 * [Transponse note example](Transpose-notes-example)
 * [How to use MIDI Functions](How-to-use-Midi-Functions)
-* [Key Lab](Controlling-the-Arturia-KeyLab-Display-and-LEDs-with-GPScript)
+* [How to use MIDI Functions](How-to-use-Midi-Functions)
 * [System Function List ](System-Function-list)
