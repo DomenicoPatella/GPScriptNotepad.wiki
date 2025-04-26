@@ -211,3 +211,8 @@ MIDI Out  Device Arturia Key Lab Essential 61  ( The name of the device may be d
 [Download KeyLab61_Daw.gig](https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/KeyLab61_Daw.gig)
 
 
+## Video
+
+https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/KeyLabLCD.mp4
+
+
