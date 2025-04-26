@@ -73,28 +73,33 @@ In this menu, the arrow buttons <- -> let you scroll through variations
 SET BPM
 In this menu, rotating the knob allows you to change the BPM.
 
+<img src="https://github.com/user-attachments/assets/e92ccc95-7cb7-4bfe-98f5-8eb345b4b906" width="400" />
 
 
 TIME SIGNATURE NUM
 In this menu, rotating the knob changes the numerator of the time signature.
 
 
-TIME SIGNATURE DEN
-In this menu, rotating the knob changes the denominator of the time signature.
+<img src="https://github.com/user-attachments/assets/9a6a3892-e435-4898-bd22-ff87d15a3793" width="400" />
 
+TIME SIGNATURE DEN
+In this menu, rotating the knob changes the denominator of the time signature  
+
+
+<img src="https://github.com/user-attachments/assets/6c655761-55fb-49b5-8528-0d7e18302f22" width="400" />
 
 
 TRANSPOSE
-In this menu, rotating the knob changes the transpose value of the notes.
+In this menu, rotating the knob changes the transpose value of the notes  
 
+<img src="https://github.com/user-attachments/assets/1ab231b7-405e-41d5-b4f1-24dc055656ef" width="400" />
 
-
-
-![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
 
 
 
 # Keyboard
+
+
 The master keyboard can operates with factory preset ( AnalogLab and DAW )  or User preset  
 To use the controls shown in picture 5 ,  one of these modes must be used, because in User modes these controls are not available.  
 For these scripts to work, **the DAW mode was used.**
