@@ -85,6 +85,7 @@ This technique also makes it possible to use Widgets directly to send messages t
 
 Example in GiG using a Widget for text messages
 
+
 ![image](https://github.com/user-attachments/assets/eff7a602-fc07-43f6-872f-d1d02f24fa5b)
 
 
@@ -102,6 +103,7 @@ The numeric value has the following format: [LED number][color] (LEDs 1..8) (Col
 ![image](https://github.com/user-attachments/assets/d1152685-92ce-4dec-a791-c820dd598b3e)
 
 
+
 Messages are sent through the computer's loopback address and the port configured in the OSC section  
 Therefore, it is important to configure these parameters in Gig Performer  
 
@@ -109,7 +111,8 @@ Therefore, it is important to configure these parameters in Gig Performer
 ![image](https://github.com/user-attachments/assets/73f2055f-bf25-42e4-93d2-82a2288d584c)
 
 
-The default port used is 11000 (Gig Performer Listening Port)  
+
+The default port used is 11000 (**Gig Performer Listening Port**)  
 If you want to use a different value, you must edit the PORT variable inside the GiGScript  
 
 ```
@@ -125,35 +128,35 @@ PORT            : integer = 11000
 [Download KeyLab61_Daw.gig](https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/KeyLab61_Daw.gig)
 
 
-## MENU E FUNZIONI
-Tramite il Knob centrale è possibile scorrere il menù che ha la seguente struttura 
+# Menus and Functions
 
-SETLIST->RACKSPACE->SET BPM->TIME SIGNATURE NUM->TIME SIGNATURE DEN -> TRANSPOSE
+sing the central knob, you can navigate through the menu, which has the following structure:
 
-Per poter entrare nel Menu bisogna premere il tasto Knob   
-Per uscire bisogna premere nuovamente il tasto Knob  
+SETLIST → RACKSPACE → SET BPM → TIME SIGNATURE NUM → TIME SIGNATURE DEN → TRANSPOSE
 
-SETLIST 
-In questo menu tramite i tasti freccia <- -> è possibile scorrere le song part 
-Con la rotazione si scorre attraverso la setlist
-Per cambiare setlist si possono usare i tasti  Preset(Setlist + ) e Cat/Char ( Setlist -)
+To enter the menu, press the knob button.
+To exit, press the knob button again.
 
-RACKSPACE 
-In questo menu tramite i tasti freccia <- -> è possibile scorrere le variazioni
-Con la rotazione si scorre il rackspace
+SETLIST
+In this menu, you can scroll through song parts using the left/right arrow buttons <- ->.
+Rotating the knob scrolls through the setlist.
+To change the current setlist, use the Preset (Setlist +) and Cat/Char (Setlist -) buttons.
+
+RACKSPACE
+In this menu, the arrow buttons <- -> let you scroll through variations.
+Rotating the knob scrolls through the rackspaces.
 
 SET BPM
-In questo menu tramite lo scorrimento è possbile modificare il BPM 
+In this menu, rotating the knob allows you to change the BPM.
 
 TIME SIGNATURE NUM
-In questo menu tramite lo scorrimento è possbile modificare il numeratore del Tempo
+In this menu, rotating the knob changes the numerator of the time signature.
 
 TIME SIGNATURE DEN
-In questo menu tramite lo scorrimento è possbile modificare il denominatore del Tempo
+In this menu, rotating the knob changes the denominator of the time signature.
 
 TRANSPOSE
-In questo menu tramite lo scorrimento è possbile modificare il trasporto delle note
-
+In this menu, rotating the knob changes the transpose value of the notes.
 
 
 ![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
