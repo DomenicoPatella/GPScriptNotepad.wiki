@@ -34,28 +34,30 @@ SysEx messages can include a variable amount of data and always end with the byt
 
 
 # Keyboard
-The master keyboard operates in two factory modes: AnalogLab and DAW.
-To use the controls shown in Figure 5, one of these modes must be used, because in User modes these controls are not available.  
+The master keyboard can operates with factory preset ( AnalogLab and DAW )  or User preset  
+To use the controls shown in picture 5 ,  one of these modes must be used, because in User modes these controls are not available.  
 For these scripts to work, **the DAW mode was used.**
+ 
 
-When the keyboard is connected to the computer via USB, two MIDI ports are recognized:
-* Arturia Key Lab Essential 61   
-* MIDIIN2    
-
-The controls shown in points 4-5-6-7-8 are sent through the **MIDIIN2** port.
-The controls shown in points 1-2-3 are sent through the **Arturia KeyLab Essential 61** port.
+The controls shown in points 4-5-6-7-8 are sent through the port **MIDIIN2** 
+The controls shown in points 1-2-3 are sent through the port **Arturia KeyLab Essential 61**  
 
 
 ![image](https://github.com/user-attachments/assets/cb98e602-8229-45a7-848f-83751d878eae)
 
 
 ## Rig  Manager
-The master keyboard must be associated via the Rig Manager in order to use the MidiInDevice block within GiG Script.
 
+When the keyboard is connected to the computer via USB, two MIDI ports are recognized:
+
+* Arturia Key Lab Essential 61   
+* MIDIIN2   
+
+The master keyboard must be associated via the Rig Manager in order to use the `MidiInDevice` block within GiG Script  
 
 ![image](https://github.com/user-attachments/assets/130c64c6-7376-4121-91be-a59fb1b532d9)
 
-n the configuration, we create two aliases:  
+In the configuration, we create two aliases:  
 Arturia -> Arturia Key Lab Essential 61 ( default su CH1)  
 ArturiaMidiEx-> MIDIIN2  ( default su CH10)  
  
@@ -65,27 +67,25 @@ The first script to be copied must be placed in the folder where GiG, during ins
 
 ![image](https://github.com/user-attachments/assets/ae062802-c744-4bc4-92ff-53ba7521c00d)
 
-Il percorso completo è simile a questo 
+The full path is similar to this:
 C:\Users\name\Documents\Gig Performer\Scripts\Autoload
 
-Il file da copiare è questo  
 [Download GPSystemScript.gpscript](https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/GPSystemScript.gpscript)
 
 
 >[!IMPORTANT]
->Se non presente la cartella Autolad deve essere creata
+>If not present, the Autolad folder must be created
 
 
 
 ## OSC Setup
-Lo script utilizza OSC per inviare i messaggi di testo al Display e accendere/ spegnere i PAD   
-Questa tecnica rende possibile eventualmente di utilizzare  direttamente i Widget per poter inviare i messaggi alla keyboard
+The script uses OSC to send text messages to the display and to turn the PADs on/off  
+This technique also makes it possible to use Widgets directly to send messages to the keyboard  
 
 
-Esempio in GiG tramite Widget per messaggi di testo 
+Example in GiG using a Widget for text messages
 
 ![image](https://github.com/user-attachments/assets/eff7a602-fc07-43f6-872f-d1d02f24fa5b)
-
 
 
 Script version for text   
@@ -94,30 +94,30 @@ Script version for text
  SendOSCMessage   { /LCD, "## WELCOME TO ##"," #### GIG #####"  } to IP : PORT // Send the message to the specified IP address and port number
 ```
 
-Esempio in GiG tramite Widget per accensione/spegnimento LED  
-Il valore numerico ha questo formato [num led][color]  (Led 1..8 ) (Color 0..8)   
+Example in GiG using a Widget to turn LEDs on/off 
+The numeric value has the following format: [LED number][color] (LEDs 1..8) (Colors 0..8)  
 
 
 
 ![image](https://github.com/user-attachments/assets/d1152685-92ce-4dec-a791-c820dd598b3e)
 
 
-I messaggi vengono inviati tramite l'indirizzo loopback del computer e la porta configurata nella sezione OSC
-Importante è quindi configurare questi parametri in GiG performer  
+Messages are sent through the computer's loopback address and the port configured in the OSC section  
+Therefore, it is important to configure these parameters in Gig Performer  
 
 
 ![image](https://github.com/user-attachments/assets/73f2055f-bf25-42e4-93d2-82a2288d584c)
 
 
-La porta utilizzata e la 11000 (Gig Performer Listening Port ). Nel caso si intenda utilzzare un valore diverso bisogna andare nello script GiGScript e modificare la variabile PORT
+The default port used is 11000 (Gig Performer Listening Port)  
+If you want to use a different value, you must edit the PORT variable inside the GiGScript  
 
 ```
 // OSC internal 
 IP              : string = "127.0.0.1"
 PORT            : integer = 11000    
 ```
-
-Configurazione in OSC setup
+OSC setup
 
 
 ## Progetto di esempio
