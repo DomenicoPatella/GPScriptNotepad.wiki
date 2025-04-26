@@ -103,14 +103,14 @@ Function PageSetlist(c : ControlChangeMessage)
 	
 	channel = GetChannel(c)
 	iVal= GetCCValue(c)
-	Print("PageSetlist: " +iVal )
+	Console("PageSetlist: " +iVal )
 	//Get the numbere of songs in the  current list 
 	if InSetlistMode() then
 		sngCnt= GetSongCount()
-		Print("Song Count" + sngCnt)
+		Console("Song Count" + sngCnt)
 		gv_Knob=Encoder(iVal , gv_Knob  , sngCnt-1 ) 
 	end
-	Print("Knob: " +gv_Knob )
+	Console("Knob: " +gv_Knob )
 	
 	pchange = MakeProgramChangeMessageEx(gv_Knob ,1)
 	// Send a PC to Arturia MidiInDevice
@@ -136,8 +136,8 @@ Function PageRackspace (c: ControlChangeMessage)
 	
 	iVal= GetCCValue(c)
 	gv_KRack=Encoder(iVal , gv_KRack  , GetRackspaceCount()-1 ) 
-	Print("PageRackspace: " +gv_KRack )
-	Print("RackspaceCnt: " +GetRackspaceCount() )
+	Console("PageRackspace: " +gv_KRack )
+	Console("RackspaceCnt: " +GetRackspaceCount() )
 	
 	If InPanelView()== true Then
 		SwitchToRackspace(gv_KRack,GetCurrentVariation())
@@ -146,7 +146,7 @@ Function PageRackspace (c: ControlChangeMessage)
 	end	
 	
 	ret= "Rack: "+GetRackspaceNameAtIndex(gv_KRack) +"%" + GetVariationNameForRackspaceAtIndex(gv_KRack,GetCurrentVariation())
-	Print(ret)
+	Console(ret)
 	SendOSCMessage   { /LCD, ret } to IP : PORT // Send the message to the specified IP address and port number
 	
 	
@@ -169,12 +169,12 @@ Function PageBPM(c : ControlChangeMessage)
 		gv_KBpm= Ceiling(mapBPM-1)
 	end
 	
-	Print("getBPM: " +gv_KBpm  + "mapBPM" + mapBPM )
+	Console("getBPM: " +gv_KBpm  + "mapBPM" + mapBPM )
 	gv_KBpm=Encoder(iVal , gv_KBpm  , 2048 ) 
 	setBpm= Scale(gv_KBpm,0,2048,80.0,210.0)
 	str= DoubleToString(setBpm,1)
 	
-	Print("PageBPM: " +str )
+	Console("PageBPM: " +str )
 	SendOSCMessage   { /LCD, "BPM",str } to IP : PORT // Send the message to the specified IP address and port number
 	SetBPM(StringToDouble(str))
 End	
@@ -192,14 +192,14 @@ Function PageTransponse(c : ControlChangeMessage)
 		getTransponse= GetGlobalTranspose()
 		setTransponse= ScaleInt(getTransponse,-48,48,0,97)
 		gv_KTrans= setTransponse
-		Print("iVal: " +iVal )
+		Console("iVal: " +iVal )
 	end
-	Print("gv_KTrans: " +gv_KTrans )
+	Console("gv_KTrans: " +gv_KTrans )
 	
 	gv_KTrans=Encoder(iVal , gv_KTrans  , 97 ) 
 	setTransponse= ScaleInt(gv_KTrans,0,97,-48,48)
 
-	Print("PageTrasp: " +setTransponse )
+	Console("PageTrasp: " +setTransponse )
 	
 	SendOSCMessage   { /LCD, "TRANS.",setTransponse } to IP : PORT // Send the message to the specified IP address and port number
 	
@@ -222,7 +222,7 @@ Function PageSignNum (c : ControlChangeMessage)
 	
 	gv_KNumerator=Encoder(iVal , gv_KNumerator  , 32 ) 
 	
-	Print("PageSignNum: " +gv_KNumerator )
+	Console("PageSignNum: " +gv_KNumerator )
 	
 	getDen= GetTimeSigDenominator()
 	str="/" + IntToString(getDen)
@@ -249,7 +249,7 @@ Function PageSignDen (c : ControlChangeMessage)
 	
 	gv_KDenominator=Encoder(iVal , gv_KDenominator  , 5 ) 
 	
-	Print("PageSignDen: " + gv_KDenominator )
+	Console("PageSignDen: " + gv_KDenominator )
 	
 	getNum= GetTimeSigNumerator()
 	str= IntToString(getNum) + "/" 
@@ -294,17 +294,16 @@ End
 
 // Central Knob 
 // Usage:  Program Change
-/*
 On ControlChangeEvent(c : ControlChangeMessage) matching KEYLAB_KNOB from ArturiaMidiEx 
 	var iVal: integer
 	iVal= GetCCValue(c)
 	gv_KMenu=Encoder(iVal , gv_KMenu  , Size(PAGE)-1 )
-	Print("ControlChangeEvent: " + gv_KMenu)
-	Print("CURR_PAGE: " + CURR_PAGE)
+	Console("ControlChangeEvent: " + gv_KMenu)
+	Console("CURR_PAGE: " + CURR_PAGE)
 	
 	SwitchPage(CURR_PAGE,c)
 End
-*/
+
 
 
 
@@ -318,21 +317,21 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_ENTER from ArturiaMidiEx
 	
 	iVal = GetVelocity(m)
 	
-	Print("KEYLAB_ENTER: " +iVal )
+	Console("KEYLAB_ENTER: " +iVal )
 	if iVal==127 and CURR_PAGE < 10 then 
 		//CURR_PAGE=gv_KMenu
 		CURR_PAGE =gv_KMenu +10
 		gv_KHoldMenu=gv_KMenu
 		//ccm= MakeControlChangeMessageEx(KEYLAB_KNOB,0,1)
 		//InjectMidiEventViaRigManager(Arturia ,ccm) 
-		Print("CURR_PAGE: " +CURR_PAGE )
+		Console("CURR_PAGE: " +CURR_PAGE )
 		SwitchPage(CURR_PAGE ,ccm )
 		else
 		CURR_PAGE=0
 		gv_KMenu=gv_KHoldMenu
 		//ccm= MakeControlChangeMessageEx(KEYLAB_KNOB,0,1)
 		//InjectMidiEventViaRigManager(Arturia ,ccm) 
-		Print("gv_KMenu: " +gv_KMenu )
+		Console("gv_KMenu: " +gv_KMenu )
 		SwitchPage(CURR_PAGE ,ccm )
 	end
 	
@@ -353,12 +352,12 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_PRESET from ArturiaMidiEx
 		
 		index= GetCurrentSetlistIndex()
 		count = GetSetlistCount()
-		Print("setlist" + index)
+		Console("setlist" + index)
 		If  index<count  and index<>-1 Then
 			//Inc Knob
 			index=index +1 
 			SwitchToSetlistByIndex(index)
-			Print("setlist +" + index)
+			Console("setlist +" + index)
 			
 		end	
 	end
@@ -381,7 +380,7 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_CAT from ArturiaMidiEx
 			//Inc Knob
 			index=index -1 
 			SwitchToSetlistByIndex(index)
-			Print("setlist -" + index)
+			Console("setlist -" + index)
 		end
 	end
 End
@@ -400,10 +399,10 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_SHIFT_P from ArturiaMidiEx
 	if InSetlistMode() then
 		index= GetCurrentSongPartIndex()
 		count = GetCurrentSongPart()
-		Print("GetCurrentSongPart" + count)
+		Console("GetCurrentSongPart" + count)
 		If iVal== 127  Then
 			SongNextPart()
-			Print("SongNextPart" + index)
+			Console("SongNextPart" + index)
 			
 		end	
 	end
@@ -411,10 +410,10 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_SHIFT_P from ArturiaMidiEx
 	if InPanelView() then
 		index= GetCurrentVariation()
 		count = GetVariationCount()
-		Print("GetVariationCount" + count)
+		Console("GetVariationCount" + count)
 		If iVal== 127  Then
 			NextVariation()
-			Print("NextVar" + index)
+			Console("NextVar" + index)
 			
 		end
 		if CURR_PAGE > 0 then 
@@ -438,21 +437,21 @@ On NoteOnEvent(m : NoteMessage)  matching KEYLAB_SHIFT_M from ArturiaMidiEx
 	if InSetlistMode() then
 		index= GetCurrentSongPartIndex()
 		count = GetCurrentSongPart()
-		Print("GetCurrentSongPart" + count)
+		Console("GetCurrentSongPart" + count)
 		If iVal== 127  Then
 			index=index -1 
 			SongPrevPart()
-			Print("PrevPart" + index)
+			Console("PrevPart" + index)
 		end
 	end	
 	
 	if InPanelView() then
 		index= GetCurrentVariation()
 		count = GetVariationCount()
-		Print("GetVariationCount" + count)
+		Console("GetVariationCount" + count)
 		If iVal== 127  Then
 			PreviousVariation()
-			Print("SongNextPart" + index)
+			Console("SongNextPart" + index)
 			
 		end
 		if CURR_PAGE > 0 then 

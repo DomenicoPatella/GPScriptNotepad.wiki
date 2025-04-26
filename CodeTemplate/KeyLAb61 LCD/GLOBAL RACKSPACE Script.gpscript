@@ -7,25 +7,15 @@ Include "$system$"
 ******************************************************/
 var 
 Arturia : MidiInBlock
-//ArturiaMidi : MidiInBlock
-//ArturiaOut : MidiOutBlock
-RED,GREEN,BLUE  : string
-txtLedR,txtLedG,txtLedB : Widget
-btnCatch,btnLed1,btnLed2 ,btnLed3 ,btnLed4 : Widget
-btnLed5,btnLed6 ,btnLed7 ,btnLed8 : Widget
 
-txtLed1,txtLed2 ,txtLed3 ,txtLed4 : Widget
-txtLed5,txtLed6 ,txtLed7 ,txtLed8 : Widget
+const
+TIMETRS : integer= 4000  // ms Transintion time to display song part 
 
-btnLedM1 : Widget
-
-
-txtLed : Widget Array = [txtLed1,txtLed2,txtLed3,txtLed4,txtLed5,txtLed6,txtLed7,txtLed8]
 
 
 Initialization
 	var i : integer
-	SetWidgetLabel(txtLed1,RGB[0])
+	//SetWidgetLabel(txtLed1,RGB[0])
 	//Init set Pad Led ON 
 	For i=0;i<LEDCOUNT ; i=i+1 Do
 		SySx=KeylabLED(i,i)
@@ -34,8 +24,6 @@ Initialization
 	
 	
 End
-
-
 
 
 // On Activate Song 
@@ -84,7 +72,7 @@ On Songpart(oldSongpartIndex : integer, newSongpartIndex : integer)
 		//First song part index
 		if newSongpartIndex==0 then 
 			// Delay display song part name 
-			SendSysexInternalLater(Arturia,SySx,2000)
+			SendSysexInternalLater(Arturia,SySx,TIMETRS)
 			else
 			SendSysexInternalNow(Arturia,SySx)
 		end
@@ -114,8 +102,10 @@ On OSCMessageReceived(message : OSCMessage) matching "/LCD"
 	
 	If cnt>1 Then
 		//statements here
+		Console(arg0)
 		SySx=KeylabLCD(arg0, arg1+arg2)
 		else
+		Console(arg0)
 		SpiltStringArray(arg0)
 		SySx=KeylabLCD(LCDRows[1], LCDRows[2])
 	end	
@@ -125,95 +115,31 @@ On OSCMessageReceived(message : OSCMessage) matching "/LCD"
 End
 
 
-//Configuration Color RED 
-On OSCMessageReceived(message : OSCMessage) matching "/LEDR"
-	var arg0,arg1,arg2 : integer
-	var color : string
+//Set Led1..8  Color 1..8  {/LED , 11 }   Type LED,COLOR
+On OSCMessageReceived(message : OSCMessage) matching "/LED"
+	var 
+	arg0 : string
+	color : string
+	val : integer
+	led : string
 	
-	arg0= OSC_GetArgAsInteger(message,0)
-	RED= IntToHexString(arg0)
-	Print("color" + RED)
-	SetWidgetLabel(txtLedR,RED)
-	SySx=KeylabLEDOSC(0,RED,GREEN,BLUE)
-	Print ("LED" + SySx )
-	SendSysexInternalNow(Arturia,SySx)
+	arg0= OSC_GetArgAsString(message,0)
+	val =StringToInt(arg0)
 	
-	
-	
-End
-
-
-//Configuration Color GREEN 
-On OSCMessageReceived(message : OSCMessage) matching "/LEDG"
-	var arg0,arg1,arg2 : integer
-	var color : string
-	
-	arg0= OSC_GetArgAsInteger(message,0)
-	GREEN= IntToHexString(arg0)
-	Print("color" + GREEN)
-	SetWidgetLabel(txtLedG,GREEN)
-	SySx=KeylabLEDOSC(0,RED,GREEN,BLUE)
-	Print ("LED" + SySx )
-	SendSysexInternalNow(Arturia,SySx)
-	
-End
-
-//Configuration Color BLUE
-On OSCMessageReceived(message : OSCMessage) matching "/LEDB"
-	var arg0,arg1,arg2 : integer
-	var color : string
-	
-	arg0= OSC_GetArgAsInteger(message,0)
-	BLUE= IntToHexString(arg0)
-	Print("color" + BLUE)
-	SetWidgetLabel(txtLedB,BLUE)
-	SySx=KeylabLEDOSC(0,RED,GREEN,BLUE)
-	Print ("LED" + SySx )
-	SendSysexInternalNow(Arturia,SySx)
-	
-End
-
-
-//Test Configuration Colors 
-On WidgetValueChanged(w:Widget,i:integer ,v:double ) from btnLed1,btnLed2,btnLed3,btnLed4,btnLed5,btnLed6,btnLed7,btnLed8
-	
-	If i<LEDCOUNT Then
-		if (GetWidgetValue(btnCatch) > 0 )Then
-			RGB[i]= GetWidgetLabel(txtLedR) + GetWidgetLabel(txtLedG) + GetWidgetLabel(txtLedB)  
-			SetWidgetLabel(txtLed[i],RGB[i])
-			else 
-			SySx=KeylabLED(i,i)
-			SendSysexInternalNow(Arturia,SySx)
-			SetWidgetLabel(txtLed[i],RGB[i])
-			
+	If val>=10 and val <=88 Then
+		//statements here
+		color = CopySubstring(arg0,1,1)
+		
+		led = CopySubstring(arg0,0,1)
+		if color==0 then 
+			color=99
 		end
+		Console("val " + val)
+		Console("color " + color)
+		Console("led " + StringToInt(led))
+		
+		SySx=KeylabLED(StringToInt(led)-1,StringToInt(color)-1)
+		SendSysexInternalNow(Arturia,SySx)
 	end	
-	
 	
 End
-
-
-
-On WidgetValueChanged(newValue : double) from btnLedM1
-	var i : integer
-	If newValue>0 Then
-		//statements here
-		For i = 90; i <= 96; i = i + 1 Do
-		//statements here
-		SySx=KeylabLEDmono(i,127)
-		SendSysexInternalNow(Arturia,SySx)
-		end 	
-		
-	end	
-	
-	If newValue==0 Then
-		//statements here
-		For i = 70; i <= 100; i = i + 1 Do
-		//statements here
-		SySx=KeylabLEDmono(i,0)
-		SendSysexInternalNow(Arturia,SySx)
-		end 	
-		
-	end	
-End
-
