@@ -1,7 +1,12 @@
 /* Include the GPSystemScript if defined in the AutoLoad subdirectory of your scripts folder
-//Fuction KeylabLCD(rowStr1 : string ,rowStr2 :string) returns String  //Write Text to LCD
-//Function SpiltStringArray(str : string) (internal)  Split a string in two strings array of 16 char or with a separator %
-//Function SendCLEDSysEx(i : integer, colour : integer ) returns String	//Led PAD On/Off 
+** Write Text to LCD
+//Function KeylabLCD(rowStr1 : string ,rowStr2 :string) returns String for SysexMessage
+
+** Split a string in two strings array of 16 char or with a separator % (if string >16 char last char will be '*'  
+//Function SpiltStringArray(str : string) (internal)  
+
+** Write Led PAD Color/Off 
+//Function KeylabLED(i : integer, colour : integer ) returns String	for SysexMessage 
 */
 Include "$system$"
 
@@ -17,13 +22,13 @@ var
 ArturiaMidiEx : MidiInDevice
 Arturia : MidiInDevice
 gv_KMenu 	: integer   
-
 gv_Knob 	: integer   
 gv_KBpm 	: integer   
 gv_KRack 	: integer   
 gv_KTrans	: integer                  
 gv_KNumerator : integer   
 gv_KDenominator : integer 
+gv_KHoldMenu   :integer
 
 sngCnt  : integer     //Max program number
 
@@ -117,12 +122,17 @@ Function PageSetlist(c : ControlChangeMessage)
 	
 End
 
-
 // Page Rackspace
 Function PageRackspace (c: ControlChangeMessage)
 	var 
 	iVal: integer
 	ret : string
+	getRack,setRack: integer
+	
+	If InPanelView()== true Then
+		getRack= GetCurrentRackspaceIndex()
+		gv_KRack= getRack
+	end	
 	
 	iVal= GetCCValue(c)
 	gv_KRack=Encoder(iVal , gv_KRack  , GetRackspaceCount()-1 ) 
@@ -135,12 +145,13 @@ Function PageRackspace (c: ControlChangeMessage)
 		SwitchToPanelView()
 	end	
 	
-	ret= GetVariationNameForRackspaceAtIndex(gv_KRack,GetCurrentVariation())
-	
-	SendOSCMessage   { /LCD, "Rack:",ret } to IP : PORT // Send the message to the specified IP address and port number
+	ret= "Rack: "+GetRackspaceNameAtIndex(gv_KRack) +"%" + GetVariationNameForRackspaceAtIndex(gv_KRack,GetCurrentVariation())
+	Print(ret)
+	SendOSCMessage   { /LCD, ret } to IP : PORT // Send the message to the specified IP address and port number
 	
 	
 End
+
 
 
 // Page BPM 
@@ -155,10 +166,10 @@ Function PageBPM(c : ControlChangeMessage)
 	if iVal==0 then 
 		getBPM= GetBPM()
 		mapBPM= Scale(getBPM,80.0,210.0,0,2048)
-		gv_KBpm= Ceiling(mapBPM)
+		gv_KBpm= Ceiling(mapBPM-1)
 	end
 	
-	Print("getBPM: " +gv_KBpm  + "iVal" + iVal )
+	Print("getBPM: " +gv_KBpm  + "mapBPM" + mapBPM )
 	gv_KBpm=Encoder(iVal , gv_KBpm  , 2048 ) 
 	setBpm= Scale(gv_KBpm,0,2048,80.0,210.0)
 	str= DoubleToString(setBpm,1)
@@ -179,13 +190,15 @@ Function PageTransponse(c : ControlChangeMessage)
 	
 	if iVal==0 then 
 		getTransponse= GetGlobalTranspose()
-		setTransponse= ScaleInt(getTransponse,-48,48,0,127)
+		setTransponse= ScaleInt(getTransponse,-48,48,0,97)
 		gv_KTrans= setTransponse
+		Print("iVal: " +iVal )
 	end
+	Print("gv_KTrans: " +gv_KTrans )
 	
-	gv_KTrans=Encoder(iVal , gv_KTrans  , 127 ) 
-	setTransponse= ScaleInt(gv_KTrans,0,127,-48,48)
-	
+	gv_KTrans=Encoder(iVal , gv_KTrans  , 97 ) 
+	setTransponse= ScaleInt(gv_KTrans,0,97,-48,48)
+
 	Print("PageTrasp: " +setTransponse )
 	
 	SendOSCMessage   { /LCD, "TRANS.",setTransponse } to IP : PORT // Send the message to the specified IP address and port number
@@ -225,7 +238,7 @@ Function PageSignDen (c : ControlChangeMessage)
 	var 
 	iVal, getNum :integer
 	str : string
-	pow : integer Array [1,2,4,8,16,32]
+	pow : integer Array = [1,2,4,8,16,32]
 	
 	iVal= GetCCValue(c)
 	
@@ -258,7 +271,9 @@ Function SwitchPage(page : integer , c: ControlChangeMessage)
 			gv_KMenu==4 do  SendOSCMessage   { /LCD, PAGE[4] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
 			gv_KMenu==5 do  SendOSCMessage   { /LCD, PAGE[5] } to IP : PORT // Send the message to the specified IP address and port number   //PageBPM(c)
 			
-			True do gv_KMenu=0
+			True do 
+			gv_KMenu=0
+			SendOSCMessage   { /LCD, "Gig Menu%<- Knob -> " } to IP : PORT // Send the message to the specified IP address and port number
 		End	
 	end
 	
@@ -279,6 +294,7 @@ End
 
 // Central Knob 
 // Usage:  Program Change
+/*
 On ControlChangeEvent(c : ControlChangeMessage) matching KEYLAB_KNOB from ArturiaMidiEx 
 	var iVal: integer
 	iVal= GetCCValue(c)
@@ -288,6 +304,8 @@ On ControlChangeEvent(c : ControlChangeMessage) matching KEYLAB_KNOB from Arturi
 	
 	SwitchPage(CURR_PAGE,c)
 End
+*/
+
 
 
 
@@ -302,17 +320,18 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_ENTER from ArturiaMidiEx
 	
 	Print("KEYLAB_ENTER: " +iVal )
 	if iVal==127 and CURR_PAGE < 10 then 
-		CURR_PAGE=gv_KMenu
-		CURR_PAGE =CURR_PAGE +10
-		ccm= MakeControlChangeMessageEx(KEYLAB_KNOB,0,1)
-		InjectMidiEventViaRigManager(Arturia ,ccm) 
+		//CURR_PAGE=gv_KMenu
+		CURR_PAGE =gv_KMenu +10
+		gv_KHoldMenu=gv_KMenu
+		//ccm= MakeControlChangeMessageEx(KEYLAB_KNOB,0,1)
+		//InjectMidiEventViaRigManager(Arturia ,ccm) 
 		Print("CURR_PAGE: " +CURR_PAGE )
 		SwitchPage(CURR_PAGE ,ccm )
 		else
 		CURR_PAGE=0
-		//gv_KMenu=0
-		ccm= MakeControlChangeMessageEx(KEYLAB_KNOB,0,1)
-		InjectMidiEventViaRigManager(Arturia ,ccm) 
+		gv_KMenu=gv_KHoldMenu
+		//ccm= MakeControlChangeMessageEx(KEYLAB_KNOB,0,1)
+		//InjectMidiEventViaRigManager(Arturia ,ccm) 
 		Print("gv_KMenu: " +gv_KMenu )
 		SwitchPage(CURR_PAGE ,ccm )
 	end
@@ -320,7 +339,8 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_ENTER from ArturiaMidiEx
 	
 End
 
-//Switch to  Next/Prev SetList  
+
+//Switch to  Next SetList  
 //key [Preset] 
 On NoteOnEvent(m : NoteMessage) matching KEYLAB_PRESET from ArturiaMidiEx
 	var 
@@ -345,7 +365,7 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_PRESET from ArturiaMidiEx
 	
 end
 
-//Switch to  Next/Prev SetList  
+//Switch to  Prev SetList  
 //key [Cat/Char]
 On NoteOnEvent(m : NoteMessage) matching KEYLAB_CAT from ArturiaMidiEx
 	var 
@@ -359,9 +379,6 @@ On NoteOnEvent(m : NoteMessage) matching KEYLAB_CAT from ArturiaMidiEx
 		count = GetSetlistCount()
 		If    index<count  and index<>-1 Then
 			//Inc Knob
-			index= GetCurrentSetlistIndex()
-			count = GetSetlistCount()
-			Print("setlist" + index)
 			index=index -1 
 			SwitchToSetlistByIndex(index)
 			Print("setlist -" + index)
@@ -464,3 +481,11 @@ On NoteOnEvent(m : NoteMessage)  matching KEYLAB_METRO from ArturiaMidiEx
 	end
 	
 End
+
+// Prrogram Change event 
+// Only to block program change message from PAD 
+On ProgramChangeEvent(p : ProgramChangeMessage) from Arturia
+  
+End
+
+	
