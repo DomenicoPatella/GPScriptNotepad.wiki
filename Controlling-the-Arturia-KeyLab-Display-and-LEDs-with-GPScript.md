@@ -117,11 +117,10 @@ If you want to use a different value, you must edit the PORT variable inside the
 IP              : string = "127.0.0.1"
 PORT            : integer = 11000    
 ```
-OSC setup
 
 
-## Progetto di esempio
-Qui potete scaricare il progetto per poter testare le funzioni 
+## Sample Project
+
 
 [Download KeyLab61_Daw.gig](https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/KeyLab61_Daw.gig)
 
