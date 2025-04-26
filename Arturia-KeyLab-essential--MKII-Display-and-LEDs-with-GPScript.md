@@ -213,6 +213,9 @@ MIDI Out  Device Arturia Key Lab Essential 61  ( The name of the device may be d
 
 ## Video
 
-https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/KeyLabLCD.mp4
 
+<video width="640" height="360" controls>
+  <source src="https://raw.githubusercontent.com/DomenicoPatella/GPScriptNotepad/main/GPScript/KeyLabLCD.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
