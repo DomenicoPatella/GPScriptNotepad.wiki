@@ -146,7 +146,9 @@ C:\Users\name\Documents\Gig Performer\Scripts\Autoload
 ## GiG/Global Script
 
 [Download GiGScript.gpscript]https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/Gig%20Script.gpscript  
+
 [Download Global.gpscript]https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/GLOBAL%20RACKSPACE%20Script.gpscript  
+
 
 
 ## OSC Setup
