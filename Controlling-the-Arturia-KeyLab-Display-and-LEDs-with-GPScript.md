@@ -143,6 +143,11 @@ C:\Users\name\Documents\Gig Performer\Scripts\Autoload
 >If not present, the Autolad folder must be created
 
 
+## GiG/Global Script
+
+[Download GiGScript.gpscript]https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/Gig%20Script.gpscript
+[Download Global.gpscript]https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/GLOBAL%20RACKSPACE%20Script.gpscript
+
 
 ## OSC Setup
 The script uses OSC to send text messages to the display and to turn the PADs on/off  
