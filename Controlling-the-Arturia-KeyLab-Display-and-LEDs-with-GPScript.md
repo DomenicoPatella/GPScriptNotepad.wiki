@@ -48,29 +48,46 @@ To enter the menu, press the knob button.
 To exit, press the knob button again.
 
 SETLIST
-Rotating the knob scrolls through the setlist  
-In this menu, you can scroll through song parts using the left/right arrow buttons <- ->.
 
-To change the current setlist, use the key Preset (Setlist +) and key Cat/Char (Setlist -) 
+Rotating the knob scrolls through the setlist  
 
 <img src="https://github.com/user-attachments/assets/ff0e5b30-3e00-4e7f-ba84-df234e9e1803" width="400" />
 
+In this menu, you can scroll through song parts using the left/right arrow buttons <- ->.
+
+<img src="https://github.com/user-attachments/assets/2f69ea64-ada8-4ff8-b931-39e2c009a69f" width="400" />
+
+
+To change the current setlist, use the key Preset (Setlist +) and key Cat/Char (Setlist -) 
+
+
+
 
 RACKSPACE
-In this menu, the arrow buttons <- -> let you scroll through variations.
-Rotating the knob scrolls through the rackspaces.
+Rotating the knob scrolls through the rackspaces  
+In this menu, the arrow buttons <- -> let you scroll through variations  
+
+<img src="https://github.com/user-attachments/assets/8df7b8d3-bad7-4bb1-b561-39e6e1efa7b1" width="400" />
+
 
 SET BPM
 In this menu, rotating the knob allows you to change the BPM.
 
+
+
 TIME SIGNATURE NUM
 In this menu, rotating the knob changes the numerator of the time signature.
+
 
 TIME SIGNATURE DEN
 In this menu, rotating the knob changes the denominator of the time signature.
 
+
+
 TRANSPOSE
 In this menu, rotating the knob changes the transpose value of the notes.
+
+
 
 
 ![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
