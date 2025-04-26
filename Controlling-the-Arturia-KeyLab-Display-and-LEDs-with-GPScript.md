@@ -1,3 +1,5 @@
+![IMG_20250425_165503](https://github.com/user-attachments/assets/dde16375-c742-43c5-988d-c10b4d9ccd48)
+
 
 In this article, I introduce a GPScript extension that enables control of the LCD display and LEDs of the Arturia KeyLab MkII master keyboard.
 
@@ -31,6 +33,48 @@ SysEx messages can include a variable amount of data and always end with the byt
 > [!IMPORTANT]
 > The tests and descriptions were made using a KeyLab Essential 61 with firmware version 1.1.0.
 > They should reasonably apply to the MKII version as well, but I am not able to verify full compatibility.
+
+
+
+
+# Menus and Functions
+
+Using the central knob, you can navigate through the menu, which has the following structure:
+
+SETLIST → RACKSPACE → SET BPM → TIME SIGNATURE NUM → TIME SIGNATURE DEN → TRANSPOSE
+
+
+To enter the menu, press the knob button.
+To exit, press the knob button again.
+
+SETLIST
+Rotating the knob scrolls through the setlist  
+In this menu, you can scroll through song parts using the left/right arrow buttons <- ->.
+
+To change the current setlist, use the key Preset (Setlist +) and key Cat/Char (Setlist -) 
+
+<img src="https://github.com/user-attachments/assets/ff0e5b30-3e00-4e7f-ba84-df234e9e1803" width="400" />
+
+
+RACKSPACE
+In this menu, the arrow buttons <- -> let you scroll through variations.
+Rotating the knob scrolls through the rackspaces.
+
+SET BPM
+In this menu, rotating the knob allows you to change the BPM.
+
+TIME SIGNATURE NUM
+In this menu, rotating the knob changes the numerator of the time signature.
+
+TIME SIGNATURE DEN
+In this menu, rotating the knob changes the denominator of the time signature.
+
+TRANSPOSE
+In this menu, rotating the knob changes the transpose value of the notes.
+
+
+![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
+
 
 
 # Keyboard
@@ -127,37 +171,4 @@ PORT            : integer = 11000
 
 [Download KeyLab61_Daw.gig](https://github.com/DomenicoPatella/GPScriptNotepad/blob/main/GPScript/KeyLab61_Daw.gig)
 
-
-# Menus and Functions
-
-sing the central knob, you can navigate through the menu, which has the following structure:
-
-SETLIST → RACKSPACE → SET BPM → TIME SIGNATURE NUM → TIME SIGNATURE DEN → TRANSPOSE
-
-To enter the menu, press the knob button.
-To exit, press the knob button again.
-
-SETLIST
-In this menu, you can scroll through song parts using the left/right arrow buttons <- ->.
-Rotating the knob scrolls through the setlist.
-To change the current setlist, use the Preset (Setlist +) and Cat/Char (Setlist -) buttons.
-
-RACKSPACE
-In this menu, the arrow buttons <- -> let you scroll through variations.
-Rotating the knob scrolls through the rackspaces.
-
-SET BPM
-In this menu, rotating the knob allows you to change the BPM.
-
-TIME SIGNATURE NUM
-In this menu, rotating the knob changes the numerator of the time signature.
-
-TIME SIGNATURE DEN
-In this menu, rotating the knob changes the denominator of the time signature.
-
-TRANSPOSE
-In this menu, rotating the knob changes the transpose value of the notes.
-
-
-![image](https://github.com/user-attachments/assets/2cccb754-6ef0-47c4-9264-5c82bf4cdf7a)
 
