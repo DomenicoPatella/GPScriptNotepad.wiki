@@ -193,6 +193,16 @@ If you want to use a different value, you must edit the PORT variable inside the
 IP              : string = "127.0.0.1"
 PORT            : integer = 11000    
 ```
+## Global Rackspace
+In order to send messages, it is necessary to add two blocks  in Global Rackspace
+MIDI in Device Arturia   with  Handle "Arturia"  
+
+![image](https://github.com/user-attachments/assets/c62c428f-09a7-4709-a568-52874d6da375)
+
+
+MIDI Out  Device Arturia Key Lab Essential 61  ( The name of the device may be different )  
+
+![image](https://github.com/user-attachments/assets/c0932bfe-eaa0-4267-88bb-b39fcbb36002)
 
 
 ## Sample Project
