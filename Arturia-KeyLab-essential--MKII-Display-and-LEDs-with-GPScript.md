@@ -200,9 +200,10 @@ MIDI in Device Arturia   with  Handle "Arturia"
 ![image](https://github.com/user-attachments/assets/c62c428f-09a7-4709-a568-52874d6da375)
 
 
-MIDI Out  Device Arturia Key Lab Essential 61  ( The name of the device may be different )  
+MIDIOUT2  Device Arturia Key Lab Essential 61  ( The name of the device may be different )  
 
-![image](https://github.com/user-attachments/assets/c0932bfe-eaa0-4267-88bb-b39fcbb36002)
+
+![image](https://github.com/user-attachments/assets/84e42f8e-912a-4c26-8277-820156857c6a)
 
 
 ## Sample Project
