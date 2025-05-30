@@ -1,7 +1,8 @@
-Abbiamo visto che in GPScript , abbiamo delle funzioni specifiche che trattano i messaggi di tipo NOTE e MIDI
-In realtà MIDI message contiene tutte le informazioni , quindi può essere utilizzato anche per leggere/scrivere note
+We have seen that in GPScript , we have specific functions that deal with NOTE and MIDI type messages.
+Actually MIDI message contains all the information , so it can also be used to read/write notes
 
-Vediamo più in dettagli i tipi di messaggi MIDI che possono essere elaborati   
+Let us look in detail at the types of MIDI messages that can be processed  
+      
 PROGRAM CHANGE (PC)   
 CONTROL CHANGE (CC)  
 PITCHBEND         
@@ -10,10 +11,10 @@ CHANNELL PRESSURE
 
 
 # Program Change
-Il messaggio program change viene utilizzato in GIG ed associato automaticamente per cambiare la selezione dei Rackspace e delle Song nella SetList
-I messaggi PC vengono indicizzati con offset, questo significa che se riceviamo un messaggio PC con valore zero si attiva il primo rackspace o Song presente nella lista 
+The program change message is used in GIG and associated automatically to change the selection of Rackspaces and Songs in the SetList
+PC messages are indexed with offset, this means that if we receive a PC message with value zero the first Rackspace or Song in the list is activated 
 
-La numerazione dell'ordine Rackspace/Songs viene cambiata con l'impostazione  Option->General->Global Midi
+Rackspace/Songs order numbering is changed with the Option->General->Global Midi setting
 
 ![image](https://github.com/user-attachments/assets/6302c4d7-c297-488f-b836-014fa9c5cd8c)
 
@@ -89,20 +90,22 @@ PC 99 | Rackspace 99 | Song 99
 </html>
 
 
-Un esempio di applicazione che prevede di intercettare i program change message e manipolarli   
-Supponiamo di usare una tastiera che ha un range di programmi da P001 -- P256  ( esempio con Numa X Piano )  
-Abbiamo deciso di mantenere i programmi da P001 - P099 con i suoni interni e  utilizza un range da utilizzare con GIG (P100-P130)  
-Per default il controller invierà il PC selezionato corrispondente. Noi vogliamo attivare la nostra setlist sono con il programmi  compresi 101-130  
+An example of an application that includes intercepting program change messages and manipulating them   
+Suppose we use a keyboard that has a program range from P001 -- P256 ( example with Numa X Piano )  
+We decided to keep the programs from P001 - P099 with internal sounds and uses a range to be used with GIG ( P100-P130 )  
+By default the controller will send the corresponding selected PC. We want to activate our setlist are with the programs including 101-130  
+
+
 
 
 ![image](https://github.com/user-attachments/assets/5d187192-fa11-40dd-8274-e0a900529917)
 
-Lo scopo è di scrivere uno script che sia in grado di:
+The purpose is to write a script that is able to:
 
-1. Intercettare i messaggi PC provenienti dal controller
-2. Cambiare il messaggio PC a livello alto per convertirlo nel range (0-30) per GiG
+1. Intercept PC messages coming from the controller
+2. Change the PC message to high level to convert it into the range (0-30) for GiG
 
-Scriviamo il codice in GiG Script
+Let's write the code in GiG Script
 
 ```
 
@@ -131,17 +134,17 @@ End
 
 ```
 
-La callback `ProgramChangeEvent` viene attivata alla ricezione del messaggio PC da parte del controller MIDI collegato  ( touch) 
-L'argomento contiene il messaggio MIDI  `ProgramChangeMessage`
+The `ProgramChangeEvent` callback is triggered upon receiving the PC message from the connected MIDI controller ( touch) 
+The argument contains the MIDI message `ProgramChangeMessage`.
 
-Con la funzione `GetProgramChangeNumber` otteniamo il numero del programma ricevuto 
+With the function `GetProgramChangeNumber` we get the number of the received program
 
 
 ![PC_base](https://github.com/user-attachments/assets/ec2c62a8-9cf6-492a-8384-cfb8cfd59b5a)
 
-Possiamo notare che la songlist non riceve l'evento perchè è stato "bloccato" in GiG script  
-Per poter reinviare dobbiamo utilizzare un metodo appropiato. In questo caso dobbiamo utilizzare  `InjectMidiEventViaRigManager`
-Con questa funzione viene inviato il messaggio contenuto nella variabile `p` tramite l'alias del device presente nel Rig manager `touch`
+We can see that the songlist does not receive the event because it was “blocked” in GiG script  
+In order to resend we have to use an appropiate method. In this case we have to use `InjectMidiEventViaRigManager`.
+With this function the message contained in the variable `p` is sent via the device alias present in the Rig manager `touch`
 
 <details>
   <summary><code>InjectMidiEventViaRigManager</code></summary>
@@ -167,11 +170,11 @@ Con questa funzione viene inviato il messaggio contenuto nella variabile `p` tra
 
 
 >💡 **Tip:** 
-> E' possibile utilizzare la funzione `InjectMidiEvent` che ha come parametro il nome del dispositivo fisico collegato 
+> It is possible to use the `InjectMidiEvent` function, which has the name of the connected physical device as a paramete 
 
 ![image](https://github.com/user-attachments/assets/240270f8-4cb8-4e77-91c1-6972ba262725)
 
-In questo la funzione verrà utilzzata in questo modo
+In this case the function will be used in this way
 ```
 InjectMidiEvent("TouchOSC Bridge", p)
 
@@ -192,9 +195,9 @@ InjectMidiEvent("TouchOSC Bridge", p)
 ```
 </details>
 
-Proseguendo nell'esempio ora andiamo a filtrare i messaggi e cambieremo il numero del programma in base al range ricevuto
-Se il numero programma è compreso tra 100-130 , all'interno di GIG invieremo il programma 0-30
-Con la funzione `WithProgramChangeNumber` sostituiremo il mumero programma con quello calcolato 
+Continuing in the example we are now going to filter the messages and change the program number according to the range received
+If the program number is between 100-130 , within GIG we will send the program 0-30
+With the function `WithProgramChangeNumber` we will replace the program number with the one calculated 
 
 
 ```
@@ -221,7 +224,7 @@ End
 
 
 > [!IMPORTANT]
-> In questo modo tutti gli altri valori di program change vberranno ingnorati 
+> In this way all other program change values will be ignored 
 
 
 
@@ -229,4 +232,4 @@ End
 
 
 > [!TIP]
-> Da GiG impostiamo in trasmissione il Program Change verso il MIDI Out con lo stesso valore per essere sincronizzati con il dispositivo esterno
+> From GiG we set the Program Change to MIDI Out with the same value in transmission to be synchronized with the external device
